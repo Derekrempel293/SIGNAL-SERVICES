@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "STONE & SIGNAL | Winnipeg Jobs, Services & Local Marketplaces",
     description: "One connected network for local work, services, creative talent and mobility in Winnipeg, Manitoba.",
     locale: "en_CA",
-    url: "https://signal-services-marketplace.vercel.app",
+    url: siteUrl,
   },
   twitter: {
     card: "summary",
