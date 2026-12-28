@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { neon } from "@neondatabase/serverless";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -5,6 +6,8 @@ import { auth } from "@/lib/auth/server";
 import SignOutButton from "@/app/account/sign-out-button";
 import JobStatusControl from "./job-status-control";
 import ApplicationStatusControl from "./application-status-control";
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
 export const dynamic="force-dynamic";
 type Job= {id:string;title:string;status:string;created_at:string;location:string;application_count:number};
 type Application={id:string;job_title:string;applicant_name:string;applicant_email:string;applicant_phone:string|null;message:string;status:string;created_at:string};
