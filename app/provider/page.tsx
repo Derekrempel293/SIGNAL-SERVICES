@@ -28,7 +28,7 @@ export default async function ProviderPage() {
       JOIN public.provider_profiles p ON p.user_id = u.id
       LEFT JOIN public.service_listings l ON l.provider_id = p.id
       LEFT JOIN public.service_categories c ON c.id = l.category_id
-      WHERE lower(au.email) = lower(${data.user.email})
+      WHERE lower(au.email) = lower(${data.user.email}) AND au."emailVerified" = true
       ORDER BY l.created_at DESC
     `;
     if (rows.length) {
@@ -44,7 +44,7 @@ export default async function ProviderPage() {
     <nav className="nav wrap"><Link className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></Link><div className="navlinks"><Link href="/services">Browse services</Link><SignOutButton /></div></nav>
     <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">PROVIDER WORKSPACE</div><h1>Your services.<br/><em>Your business.</em></h1><p>Manage the public visibility of your approved STONE &amp; SIGNAL service listings.</p></div></section>
     <section className="wrap adminContent">
-      {failed ? <div className="emptyState"><h3>Workspace unavailable.</h3><p>Please try again later.</p></div> : !profile ? <div className="emptyState"><h3>Your provider profile is not published yet.</h3><p>Submit an application, receive approval and opt in to public directory display. Use the same email address for your account and application.</p><Link className="button primary" href="/join">Apply to join the directory ↗</Link></div> : <>
+      {failed ? <div className="emptyState"><h3>Workspace unavailable.</h3><p>Please try again later.</p></div> : !profile ? <div className="emptyState"><h3>Your provider profile is not published yet, or your email is not verified.</h3><p>Verify your account email, submit an application, receive approval and opt in to public directory display. Use the same email address for your account and application.</p><Link className="button primary" href="/join">Apply to join the directory ↗</Link></div> : <>
         <div className="adminSectionHead"><h2>{String(profile.business_name || data.user.name || "Your provider profile")}</h2><span>{profile.is_verified ? "Verified provider" : "Not verified"}</span></div>
         <p className="requestNotice">{String(profile.bio || "")}</p>
         <p className="requestNotice">Service area: {String(profile.profile_area || "Not set")}. Verification is separate from application approval.</p>
