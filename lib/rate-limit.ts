@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 
 export async function consumeSubmissionLimit(
-  endpoint: "customer-request" | "provider-application",
+  endpoint: "customer-request" | "provider-application" | "job-posting" | "job-application",
   sourceIp: string,
   limit: number,
 ) {
