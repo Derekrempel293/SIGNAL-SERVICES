@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
 import SignOutButton from "@/app/account/sign-out-button";
+import ProviderApplicationStatusControl from "./provider-application-status-control";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export default async function AdminPage() {
           <div className="adminSectionHead"><h2>Customer requests</h2><span>{requests.length} recent</span></div>
           {requests.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Job</th><th>Customer</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{requests.map(row => <tr key={String(row.id)}><td><strong>{String(row.title)}</strong></td><td>{String(row.customer_name)}<small>{String(row.customer_email)}</small></td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td>{String(row.status)}</td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No customer requests have been received.</p>}
           <div className="adminSectionHead"><h2>Provider applications</h2><span>{applications.length} recent</span></div>
-          {applications.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Applicant</th><th>Business</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{applications.map(row => <tr key={String(row.id)}><td><strong>{String(row.full_name)}</strong><small>{String(row.email)}</small></td><td>{String(row.business_name ?? "—")}</td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td>{String(row.status)}</td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No provider applications have been received.</p>}
+          {applications.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Applicant</th><th>Business</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{applications.map(row => <tr key={String(row.id)}><td><strong>{String(row.full_name)}</strong><small>{String(row.email)}</small></td><td>{String(row.business_name ?? "—")}</td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td><ProviderApplicationStatusControl id={String(row.id)} status={String(row.status) as "new" | "reviewing" | "approved" | "declined"} /></td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No provider applications have been received.</p>}
         </>}
       </section>
       <footer className="wrap footer"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><p>Private operations workspace.</p><small>© {new Date().getFullYear()} Signal Services</small></footer>
