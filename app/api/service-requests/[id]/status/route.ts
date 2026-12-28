@@ -1,0 +1,39 @@
+import { neon } from "@neondatabase/serverless";
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth/server";
+
+export const runtime = "nodejs";
+const allowedStatuses = ["new", "reviewing", "matched", "closed", "spam"] as const;
+
+export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const { data } = await auth.getSession();
+  const adminEmail = process.env.SIGNAL_ADMIN_EMAIL?.toLowerCase();
+  if (!data?.user || !adminEmail || data.user.email.toLowerCase() !== adminEmail) {
+    return NextResponse.json({ error: "Not authorized." }, { status: 403 });
+  }
+
+  const { id } = await context.params;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+    return NextResponse.json({ error: "Invalid request ID." }, { status: 400 });
+  }
+
+  let body: { status?: unknown };
+  try { body = await request.json(); }
+  catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  if (typeof body.status !== "string" || !allowedStatuses.includes(body.status as typeof allowedStatuses[number])) {
+    return NextResponse.json({ error: "Choose a valid request status." }, { status: 400 });
+  }
+
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) return NextResponse.json({ error: "Database unavailable." }, { status: 503 });
+  try {
+    const sql = neon(databaseUrl);
+    const rows = await sql`UPDATE customer_service_requests SET status = ${body.status}
+      WHERE id = ${id}::uuid RETURNING id::text AS id, status`;
+    if (!rows.length) return NextResponse.json({ error: "Request not found." }, { status: 404 });
+    return NextResponse.json({ ok: true, request: rows[0] });
+  } catch (error) {
+    console.error("Customer request status update failed:", error);
+    return NextResponse.json({ error: "Could not update request status." }, { status: 503 });
+  }
+}
