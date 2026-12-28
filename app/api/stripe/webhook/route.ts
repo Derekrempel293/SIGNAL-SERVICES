@@ -2,7 +2,6 @@ import { neon } from "@neondatabase/serverless";
 import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 
-export const runtime = "nodejs";
 const PRICE_PER_LISTING_CENTS = 1500;
 
 export async function POST(request: NextRequest) {
