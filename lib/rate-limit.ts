@@ -32,11 +32,12 @@ export async function consumeSubmissionLimit(
 }
 
 export function getRequestIp(headers: Headers) {
-  // Prefer Cloudflare's authoritative client IP when running on Workers.
-  const cloudflare = headers.get("cf-connecting-ip")?.trim();
-  if (cloudflare) return cloudflare;
+  // Prefer the hosting platform's normalized client IP. Cloudflare's
+  // edge-provided address is the fallback for Worker requests.
   const direct = headers.get("x-real-ip")?.trim();
   if (direct) return direct;
+  const cloudflare = headers.get("cf-connecting-ip")?.trim();
+  if (cloudflare) return cloudflare;
   const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
   return forwarded || "unknown";
 }
