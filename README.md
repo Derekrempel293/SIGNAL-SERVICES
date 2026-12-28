@@ -61,7 +61,7 @@ npm run build
 npm run preview
 ```
 
-GitHub Actions runs the Next.js build on branch and pull-request updates. A successful build does not mean the app has been deployed or that external services are configured.
+GitHub Actions runs the OpenNext Cloudflare build on branch and pull-request updates. This validates both the Next.js build and Cloudflare Worker adaptation. A successful build does not mean the app has been deployed or that external services are configured.
 
 ## Cloudflare Workers deployment
 
