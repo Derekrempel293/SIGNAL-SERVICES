@@ -24,7 +24,7 @@ const categories = [
 
 export default function FreelancePage() {
   return <main className="newDivisionPage freelanceTheme">
-    <header className="newDivisionNav"><Link href="/" className="newDivisionBrand">STONE <b>&amp; SIGNAL</b></Link><Link href="/">All divisions ↗</Link></header>
+    <header className="newDivisionNav"><Link href="/" className="newDivisionBrand"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/>STONE <b>&amp; SIGNAL</b></Link><Link href="/">All divisions ↗</Link></header>
     <section className="newDivisionHero">
       <div className="newDivisionEyebrow">DIVISION 05 · FREELANCE, SKILLS &amp; LIFESTYLE · WINNIPEG</div>
       <h1>Share what you do.<br/><em>Learn what you love.</em></h1>
