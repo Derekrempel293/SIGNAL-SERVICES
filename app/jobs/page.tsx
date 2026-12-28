@@ -1,9 +1,11 @@
 import { getJobListings } from "@/lib/db";
 import JobsBoard from "./jobs-board";
 export const revalidate=60;
+const industries=["Construction & Trades","Warehousing & Logistics","Manufacturing","Hospitality & Food Service","Retail","Healthcare Support","Transportation","Cleaning & Facilities","Administration","Landscaping & Seasonal","Security","Events"];
 export default async function JobsPage() {
  const jobs=await getJobListings();
- return <main className="directoryPage jobsMarketplace"><nav className="nav wrap"><a className="brand brandLockup" href="/"><img src="/signal-services-mark.svg" alt=""/><span className="brandWords">SIGNAL <b>SERVICES</b></span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Services Offered</a><a href="/employer">For Employers</a><a className="navcta" href="/jobs/post">Post a job</a></div></nav>
- <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">LOCAL WORK OPPORTUNITIES</div><h1>Find work that<br/><em>moves you forward.</em></h1><p>Browse daily shifts and weekly opportunities in your community.</p></div></section>
- <section className="wrap directoryContent"><JobsBoard jobs={jobs}/></section><footer className="wrap footer"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><p>Local connections. Work that gets done.</p></footer></main>;
+ return <main className="directoryPage jobsMarketplace"><nav className="nav wrap"><a className="brand brandLockup" href="/"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/">Choose division</a><a href="/employer">For Employers</a><a className="navcta" href="/jobs/post">Post a shift</a></div></nav>
+ <section className="directoryHero"><div className="wrap"><div className="eyebrow">EMPLOYERS &amp; STAFFING</div><h1>Find the people.<br/><em>Find the work.</em></h1><p>A dedicated staffing marketplace for daily shifts and weekly opportunities across Winnipeg industries.</p></div></section>
+ <section className="industryBand"><div className="wrap"><div className="industryLabel">EXPLORE INDUSTRIES</div><div className="industryChips">{industries.map(x=><span key={x}>{x}</span>)}</div></div></section>
+ <section className="wrap directoryContent"><JobsBoard jobs={jobs}/></section><footer className="wrap footer"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><p>Employers &amp; Staffing</p></footer></main>;
 }
