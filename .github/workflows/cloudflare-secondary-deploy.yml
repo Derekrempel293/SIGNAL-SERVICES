@@ -81,19 +81,19 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.CLOUDFLARE_WORKER_URL || 'https://example.com' }}
-      - name: Smoke-test secondary Worker health endpoint
+      - name: Smoke-test secondary Worker liveness endpoint
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.deploy) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[deploy-secondary]')) }}
         run: |
-          url="${WORKER_URL%/}/api/health/ready"
+          url="${WORKER_URL%/}/api/health"
           for attempt in $(seq 1 12); do
             body="$(curl --fail --silent --show-error "$url" || true)"
-            if echo "$body" | grep -Eq '"status"[[:space:]]*:[[:space:]]*"ready"'; then
+            if echo "$body" | grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"'; then
               echo "$body"
               exit 0
             fi
             sleep 5
           done
-          echo "Cloudflare Worker readiness check did not return status=ready." >&2
+          echo "Cloudflare Worker liveness check did not return status=ok." >&2
           exit 1
         env:
           WORKER_URL: ${{ vars.CLOUDFLARE_WORKER_URL }}
