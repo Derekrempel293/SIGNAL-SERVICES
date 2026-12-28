@@ -2,10 +2,33 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "STONE & SIGNAL | Operations & Marketing Studio",
-  description: "STONE & SIGNAL is a Winnipeg operations and marketing studio connecting people with local jobs, shifts and dependable services.",
+  metadataBase: new URL("https://signal-services-marketplace.vercel.app"),
+  title: {
+    default: "STONE & SIGNAL | Winnipeg Jobs, Services & Local Marketplaces",
+    template: "%s | STONE & SIGNAL Winnipeg",
+  },
+  description: "Discover Winnipeg jobs and daily shifts, find local service providers, and explore creative, delivery, mobility and freelance opportunities with STONE & SIGNAL.",
+  applicationName: "STONE & SIGNAL",
+  keywords: [
+    "Winnipeg jobs", "Winnipeg daily jobs", "Winnipeg shift work", "Winnipeg staffing",
+    "Winnipeg local services", "Winnipeg service providers", "Winnipeg freelance",
+    "Winnipeg marketing services", "Winnipeg delivery", "Manitoba marketplace"
+  ],
+  openGraph: {
+    type: "website",
+    siteName: "STONE & SIGNAL",
+    title: "STONE & SIGNAL | Winnipeg Jobs, Services & Local Marketplaces",
+    description: "One connected network for local work, services, creative talent and mobility in Winnipeg, Manitoba.",
+    locale: "en_CA",
+    url: "https://signal-services-marketplace.vercel.app",
+  },
+  twitter: {
+    card: "summary",
+    title: "STONE & SIGNAL | Winnipeg",
+    description: "Local jobs, services, creative talent and mobility in one connected network.",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en-CA"><body>{children}</body></html>;
 }
