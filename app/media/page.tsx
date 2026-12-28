@@ -4,6 +4,8 @@ export const metadata: Metadata = {
   title: "Winnipeg Marketing, Branding & Web Design Services",
   description: "Explore branding, graphic design, website development, social media marketing, advertising campaigns and lead-generation services for Winnipeg businesses.",
   keywords: ["Winnipeg marketing agency", "Winnipeg web design", "branding Winnipeg", "graphic design Winnipeg", "social media marketing Winnipeg", "advertising Winnipeg", "lead generation Winnipeg"],
+  openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Marketing, Branding & Web Design | STONE & SIGNAL", description: "Branding, websites, advertising, social media and creative services for Winnipeg businesses." },
+  twitter: { card: "summary", title: "Winnipeg Marketing, Branding & Web Design | STONE & SIGNAL", description: "Branding, websites, advertising, social media and creative services for Winnipeg businesses." },
 };
 const offerings = [
   { code:"01 / BRAND", title:"Identity & design", detail:"Logos, visual systems, brand guidelines and marketing materials for Winnipeg organizations.", category:"Creative & design" },
