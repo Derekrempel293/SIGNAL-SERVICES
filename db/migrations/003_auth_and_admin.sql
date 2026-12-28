@@ -81,3 +81,11 @@ CREATE TABLE IF NOT EXISTS customer_service_requests (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_customer_service_requests_status_created ON customer_service_requests(status, created_at DESC);
+
+-- Atomic per-IP rate-limit buckets. Only SHA-256 hashes of source IPs are stored.
+CREATE TABLE IF NOT EXISTS api_rate_limits (
+  bucket_key TEXT PRIMARY KEY,
+  window_start TIMESTAMPTZ NOT NULL,
+  request_count INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_api_rate_limits_window ON api_rate_limits(window_start);
