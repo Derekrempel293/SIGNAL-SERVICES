@@ -13,7 +13,8 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "@neondatabase/serverless": "^1.0.2",
-    "@neon/auth": "latest"
+    "@neon/auth": "latest",
+    "stripe": "^18.5.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
