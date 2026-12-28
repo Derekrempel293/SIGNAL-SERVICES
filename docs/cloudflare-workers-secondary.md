@@ -70,7 +70,7 @@ Do not infer runtime compatibility solely from the static `vinext check` result 
 
 ## Cloudflare runtime variables
 
-Configure these as Worker environment variables/secrets in the Cloudflare dashboard. Never commit their values.
+Configure server-only values as Worker environment variables/secrets in the Cloudflare dashboard. Never commit their values. Also provide `NEXT_PUBLIC_SITE_URL` to the build environment before running the vinext build/deploy, because public variables are inlined at build time.
 
 | Variable | Configuration |
 |---|---|
@@ -78,7 +78,7 @@ Configure these as Worker environment variables/secrets in the Cloudflare dashbo
 | `NEON_AUTH_BASE_URL` | The matching Neon Auth project URL. |
 | `NEON_AUTH_COOKIE_SECRET` | A newly generated strong secret for this deployment. |
 | `SIGNAL_ADMIN_EMAIL` | The intended admin account email. |
-| `NEXT_PUBLIC_SITE_URL` | The Cloudflare Worker preview URL after it exists. |
+| `NEXT_PUBLIC_SITE_URL` | The Cloudflare Worker preview URL after it exists. Because this is a `NEXT_PUBLIC_*` value, also provide it to the vinext build/deploy process at build time; setting it only as a runtime Worker variable is not sufficient. |
 | `STRIPE_SECRET_KEY` | Stripe test-mode secret key for preview testing. |
 | `STRIPE_WEBHOOK_SECRET` | A separate webhook signing secret for the Cloudflare preview endpoint. |
 
