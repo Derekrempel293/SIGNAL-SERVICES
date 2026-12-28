@@ -1,4 +1,5 @@
 name: Prepare Cloudflare secondary configuration
+# Re-run after syncing the latest marketplace source into the standby branch.
 
 on:
   workflow_dispatch:
