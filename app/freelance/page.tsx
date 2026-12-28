@@ -1,9 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+
 export const metadata: Metadata = {
-  title: "Winnipeg Freelancers, Music Lessons & Skill Coaching",
-  description: "Discover Winnipeg freelancers, creative professionals, tutors, music teachers, fitness coaches, dance instructors and wellness educators through STONE & SIGNAL.",
-  keywords: ["Winnipeg freelancers", "freelance services Winnipeg", "music lessons Winnipeg", "guitar lessons Winnipeg", "piano lessons Winnipeg", "tutoring Winnipeg", "personal trainer Winnipeg", "dance lessons Winnipeg", "skills coaching Winnipeg"],
+  title: "Winnipeg Freelancers, Music Lessons, Fitness & Dance",
+  description: "Find Winnipeg freelancers, creative professionals, music teachers, tutors, fitness coaches, dance instructors and wellness providers. Request a service or apply to offer your skills.",
+  keywords: ["Winnipeg freelancers", "freelance services Winnipeg", "music lessons Winnipeg", "guitar lessons Winnipeg", "piano lessons Winnipeg", "tutoring Winnipeg", "fitness coach Winnipeg", "dance lessons Winnipeg", "meditation Winnipeg", "skills coaching Winnipeg"],
 };
-export default function FreelancePage(){return <main className="newDivisionPage freelanceTheme"><header className="newDivisionNav"><Link href="/" className="newDivisionBrand">STONE <b>&amp; SIGNAL</b></Link><Link href="/">All divisions ↗</Link></header><section className="newDivisionHero"><div className="newDivisionEyebrow">DIVISION 05 · FREELANCE, SKILLS & LIFESTYLE · WINNIPEG</div><h1>Share what you do.<br/><em>Learn what you love.</em></h1><p>Find Winnipeg independent professionals, book creative services, learn new skills and connect with instructors and coaches for online or in-person learning.</p><div className="newDivisionTags"><span>Creative & design</span><span>Technology</span><span>Business</span><span>Music lessons</span><span>Tutoring</span><span>Fitness</span><span>Dance</span><span>Wellness</span></div><div className="newDivisionStatus">DIVISION PREVIEW · PROVIDER PROFILES, PACKAGES AND BOOKING COMING NEXT</div></section><section className="newDivisionSections"><h2>More than gigs. <em>A place to grow.</em></h2><div className="newDivisionTiles"><article><b>01 / FREELANCE</b><h3>Projects & services</h3><p>Explore independent creative, technology, writing, marketing and business professionals in Winnipeg.</p></article><article><b>02 / TEACH</b><h3>Lessons & coaching</h3><p>Discover music lessons, tutoring, technology training, business skills and one-to-one instruction.</p></article><article><b>03 / LIFESTYLE</b><h3>Movement & wellbeing</h3><p>Explore fitness coaching, dance lessons, mindfulness and other skills taught online or in person.</p></article></div></section><DivisionLinks/></main>}
-function DivisionLinks(){return <nav className="divisionCrossLinks"><span>Explore the STONE &amp; SIGNAL network</span><Link href="/jobs">Staffing</Link><Link href="/services">Services</Link><Link href="/media">Media</Link><Link href="/mobility">Mobility</Link></nav>}
+
+const categories = [
+  { title: "Creative & design", detail: "Graphic design, illustration, logos and creative projects.", label: "DESIGN" },
+  { title: "Technology & digital", detail: "Websites, software help, digital setup and technical support.", label: "TECH" },
+  { title: "Writing & translation", detail: "Copywriting, editing, resumes and translation projects.", label: "WORDS" },
+  { title: "Marketing & social media", detail: "Content, social media support, campaigns and promotion.", label: "GROWTH" },
+  { title: "Photography & video", detail: "Portraits, events, product photos and video editing.", label: "MEDIA" },
+  { title: "Music lessons", detail: "Guitar, piano, voice, drums, theory and other instruments.", label: "MUSIC" },
+  { title: "Tutoring & education", detail: "School subjects, languages, exam preparation and practical skills.", label: "LEARN" },
+  { title: "Fitness coaching", detail: "Personal training, group fitness and movement coaching.", label: "FITNESS" },
+  { title: "Dance instruction", detail: "Private lessons, group classes and choreography.", label: "DANCE" },
+  { title: "Meditation & mindfulness", detail: "Guided meditation, mindfulness sessions and relaxation skills.", label: "WELLNESS" },
+  { title: "Personal coaching", detail: "Goal setting, accountability and personal development.", label: "COACHING" },
+  { title: "Business & admin", detail: "Virtual assistance, bookkeeping support and business organization.", label: "BUSINESS" },
+];
+
+export default function FreelancePage() {
+  return <main className="newDivisionPage freelanceTheme">
+    <header className="newDivisionNav"><Link href="/" className="newDivisionBrand">STONE <b>&amp; SIGNAL</b></Link><Link href="/">All divisions ↗</Link></header>
+    <section className="newDivisionHero">
+      <div className="newDivisionEyebrow">DIVISION 05 · FREELANCE, SKILLS &amp; LIFESTYLE · WINNIPEG</div>
+      <h1>Share what you do.<br/><em>Learn what you love.</em></h1>
+      <p>Discover independent professionals, book creative help, learn a new skill or connect with instructors and coaches for online or in-person sessions.</p>
+      <div className="newDivisionTags"><span>Creative services</span><span>Technology</span><span>Music lessons</span><span>Tutoring</span><span>Fitness</span><span>Dance</span><span>Mindfulness</span></div>
+      <div className="newDivisionActions"><Link href="/join">Offer your skills ↗</Link><Link href="/request">Request a service ↗</Link></div>
+    </section>
+    <section className="newDivisionSections">
+      <h2>Find your next <em>good connection.</em></h2>
+      <div className="newDivisionTiles">{categories.map((category) => <article key={category.title}>
+        <b>{category.label}</b><h3>{category.title}</h3><p>{category.detail}</p>
+        <Link href={`/request?category=${encodeURIComponent(category.title)}&title=${encodeURIComponent(category.title)}&area=Winnipeg`}>Request this service ↗</Link>
+      </article>)}</div>
+    </section>
+    <nav className="divisionCrossLinks"><span>Explore the STONE &amp; SIGNAL network</span><Link href="/jobs">Staffing</Link><Link href="/services">Services</Link><Link href="/media">Media</Link><Link href="/mobility">Mobility</Link></nav>
+  </main>;
+}
