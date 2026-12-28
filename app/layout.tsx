@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://signal-services-marketplace.vercel.app";
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://signal-services-marketplace.vercel.app"),
   title: {
@@ -29,7 +31,6 @@ export const metadata: Metadata = {
   },
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://signal-services-marketplace.vercel.app";
 
 const structuredData = {
   "@context": "https://schema.org",
