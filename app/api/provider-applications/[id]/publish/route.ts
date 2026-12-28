@@ -53,18 +53,17 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
         SELECT * FROM public.provider_applications WHERE id = ${id}::uuid AND status = 'approved' AND public_listing_consent = true
       ),
       member AS (
-        SELECT u.id, u.email, u.name, a.full_name
+        SELECT u.email, u.name, a.full_name
         FROM neon_auth."user" u JOIN application a ON lower(u.email) = lower(a.email)
       ),
       app_user AS (
-        INSERT INTO public.users (id, email, full_name, role)
-        SELECT m.id, m.email, COALESCE(NULLIF(a.full_name, ''), m.name), 'provider'
+        INSERT INTO public.users (email, full_name, role)
+        SELECT m.email, COALESCE(NULLIF(a.full_name, ''), m.name), 'provider'
         FROM member m CROSS JOIN application a
         ON CONFLICT (email) DO UPDATE SET
           full_name = EXCLUDED.full_name,
           role = CASE WHEN public.users.role = 'admin' THEN 'admin' ELSE 'provider' END,
           updated_at = now()
-        WHERE public.users.id = EXCLUDED.id
         RETURNING id
       ),
       category AS (
