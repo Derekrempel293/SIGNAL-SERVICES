@@ -36,11 +36,11 @@ jobs:
       - name: Scan Next.js compatibility with vinext
         run: npx --yes vinext check
       - name: Initialize Cloudflare Workers configuration in the temporary CI workspace
-        run: npx --yes vinext init --platform=cloudflare --name=signal-services-secondary --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none --image-optimization=none
+        run: npx --yes vinext init --platform=cloudflare --name=stone-and-signal --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none --image-optimization=none
       - name: Build the Cloudflare Worker bundle
         run: npm run build:vinext
         env:
           NEON_AUTH_BASE_URL: https://example.neon.tech
           NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
           DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
-          NEXT_PUBLIC_SITE_URL: https://signal-services-secondary.workers.dev
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal.workers.dev
