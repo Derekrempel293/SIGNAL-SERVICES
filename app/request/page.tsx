@@ -41,7 +41,7 @@ export default function RequestPage() {
 
   return (
     <main>
-      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Browse services</a><a className="navcta" href="/join">Join as a provider</a></div></nav>
+      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Browse services</a><a href="/account">Account</a><a className="navcta" href="/join">Join as a provider</a></div></nav>
       <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">TELL US WHAT YOU NEED</div><h1>Describe the job.<br/><em>Find your help.</em></h1><p>Share a few details about the service you need. This sends a request to Signal Services for review; it is not yet a confirmed booking or a guarantee that a provider is available.</p></div></section>
       <section className="wrap joinContent">
         <div className="joinIntro"><div className="eyebrow muted">CUSTOMER REQUEST</div><h2>Start with the <em>details.</em></h2><p>Include the type of work, your general area and your preferred timing. Do not include payment card details, passwords or other sensitive information.</p></div>
