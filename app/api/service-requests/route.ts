@@ -4,6 +4,12 @@ import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
+function isValidDateOnly(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
 export async function POST(request: NextRequest) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > 16_000) return NextResponse.json({ error: "The request is too large." }, { status: 413 });
@@ -32,12 +38,8 @@ export async function POST(request: NextRequest) {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
       !category || category.length > 80 || !serviceArea || serviceArea.length > 120 ||
       title.length < 4 || title.length > 120 || details.length < 20 || details.length > 2500 ||
-      !consent || (preferredDate && !/^\d{4}-\d{2}-\d{2}$/.test(preferredDate))) {
+      !consent || (preferredDate && !isValidDateOnly(preferredDate))) {
     return NextResponse.json({ error: "Please check the required fields and try again." }, { status: 400 });
-  }
-
-  if (preferredDate && Number.isNaN(Date.parse(preferredDate))) {
-    return NextResponse.json({ error: "Please enter a valid preferred date." }, { status: 400 });
   }
 
   const connectionString = process.env.DATABASE_URL;
