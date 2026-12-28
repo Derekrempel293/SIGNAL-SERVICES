@@ -25,5 +25,16 @@ export default async function ApplyPage({ params }: { params: Promise<{ id: stri
   `;
   if (!rows.length) notFound();
 
-  return <JobApplicationForm job={rows[0]} />;
+  const row = rows[0];
+  const job = {
+    id: String(row.id),
+    title: String(row.title),
+    employer_name: String(row.employer_name),
+    location: String(row.location),
+    schedule_type: row.schedule_type === "weekly" ? "weekly" as const : "daily" as const,
+    pay_amount_cents: row.pay_amount_cents == null ? null : Number(row.pay_amount_cents),
+    pay_unit: String(row.pay_unit),
+  };
+
+  return <JobApplicationForm job={job} />;
 }
