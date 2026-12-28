@@ -26,7 +26,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
         u.id::text AS user_id, c.id::text AS category_id,
         COALESCE(NULLIF(a.business_name, ''), a.category || ' services') AS listing_title
       FROM public.provider_applications a
-      LEFT JOIN public.users u ON lower(u.email) = lower(a.email)
+      LEFT JOIN neon_auth."user" u ON lower(u.email) = lower(a.email)
       LEFT JOIN public.service_categories c ON
         (lower(c.name) = lower(a.category) OR
          (a.category ILIKE '%mobility%' AND c.slug = 'moving-delivery'))
@@ -53,7 +53,18 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
         SELECT * FROM public.provider_applications WHERE id = ${id}::uuid AND status = 'approved' AND public_listing_consent = true
       ),
       member AS (
-        SELECT u.id FROM public.users u JOIN application a ON lower(u.email) = lower(a.email)
+        SELECT u.id, u.email, u.name, a.full_name
+        FROM neon_auth."user" u JOIN application a ON lower(u.email) = lower(a.email)
+      ),
+      app_user AS (
+        INSERT INTO public.users (id, email, full_name, role)
+        SELECT m.id, m.email, COALESCE(NULLIF(a.full_name, ''), m.name), 'provider'
+        FROM member m CROSS JOIN application a
+        ON CONFLICT (email) DO UPDATE SET
+          full_name = EXCLUDED.full_name,
+          role = CASE WHEN public.users.role = 'admin' THEN 'admin' ELSE 'provider' END,
+          updated_at = now()
+        RETURNING id
       ),
       category AS (
         SELECT c.id FROM public.service_categories c JOIN application a ON
@@ -63,7 +74,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
       profile AS (
         INSERT INTO public.provider_profiles (user_id, business_name, bio, service_area, is_verified, is_active)
         SELECT m.id, NULLIF(a.business_name, ''), a.details, a.service_area, false, true
-        FROM member m CROSS JOIN application a
+        FROM app_user m CROSS JOIN application a
         ON CONFLICT (user_id) DO UPDATE SET
           business_name = EXCLUDED.business_name,
           bio = EXCLUDED.bio,
