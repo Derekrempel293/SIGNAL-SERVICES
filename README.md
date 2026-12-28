@@ -74,7 +74,7 @@ The isolated `cloudflare-secondary-prep` branch uses vinext and the Cloudflare V
 - Run the normal Next.js build with `npm run build`.
 - Check compatibility and build the Worker through `.github/workflows/cloudflare-compatibility.yml`.
 - Read `docs/cloudflare-workers-secondary.md` for compatibility review, required secrets, preview tests, and rollback.
-- The manual workflow `.github/workflows/cloudflare-secondary-deploy.yml` defaults to a non-deploying test run. Actual Worker deployment requires an explicit `deploy=true` input and the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- The workflow `.github/workflows/cloudflare-secondary-deploy.yml` runs only when explicitly dispatched or when a preparation-branch commit message contains `[deploy-secondary]`. A marked commit deploys only after the Cloudflare URL and credentials are configured; ordinary pushes do not deploy.
 
 A successful build or a deployed `workers.dev` URL does not configure automatic failover. Do not switch DNS or production traffic until authentication, Neon, Stripe test webhooks, application flows, monitoring, and rollback have all been verified. Keep Vercel primary.
 
