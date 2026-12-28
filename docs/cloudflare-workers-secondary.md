@@ -25,13 +25,13 @@ Use Node.js 22 or later and a clean working tree.
 
    Review every reported unsupported feature. Do not proceed if authentication, route handlers, server actions, or required Next.js APIs are reported as incompatible.
 
-2. Initialize Cloudflare Workers support non-destructively:
+2. Initialize Cloudflare Workers support non-destructively. The repository currently has a page-level `revalidate = 60` setting, so the Cloudflare Response Store is required to preserve that revalidation behavior. Use the non-interactive command below (the current Cloudflare guide requires the cache and image choices when no terminal is available):
 
    ```bash
-   npx vinext init --platform=cloudflare
+   npx vinext init --platform=cloudflare --name=signal-services-secondary --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none --image-optimization=none
    ```
 
-   Follow the initializer's prompts for the Worker name and optional caching/image services. Do not guess configuration flags: use the options offered by the installed initializer. Review generated configuration before committing it.
+   The main division pages inspected do not import `next/image`; keep image optimization set to `none` unless a repository-wide check finds raster/remote images rendered through `next/image`. Review generated configuration before committing it.
 
 3. Review and commit the initializer's generated source configuration and package changes. The Cloudflare initializer should add the vinext/Vite dependencies and scripts, plus the Cloudflare/Vite configuration files required by the installed vinext release. Current Cloudflare documentation describes `cloudflare.config.ts`; verify the generated output rather than hand-authoring a Wrangler file. Keep the existing `next dev` and `next build` scripts intact.
 
@@ -46,9 +46,11 @@ Use Node.js 22 or later and a clean working tree.
 
    Do not merge the Cloudflare setup into the production branch until both build paths and the checks below pass.
 
-5. Authenticate the deployment operator with Cloudflare, then deploy the Worker as a preview/secondary endpoint using the generated vinext Cloudflare deployment command:
+5. Authenticate the deployment operator with Cloudflare and dry-run before deploying the Worker as a preview/secondary endpoint:
 
    ```bash
+   npx cf auth login
+   npx @vinext/cloudflare deploy --dry-run
    npx @vinext/cloudflare deploy
    ```
 
