@@ -384,3 +384,71 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
  .newDivisionHeroPhoto{position:relative;top:auto;right:auto;transform:none;width:100%;height:210px;margin:0 0 28px;opacity:.9}
  .photoNewDivisionHero{display:flex;flex-direction:column}
 }
+
+/* Services & Customers: household trades photography and slate editorial panels */
+.servicesTradesExperience{background:#e8e9e7;color:#252c31}
+.servicesTradesHero{min-height:540px;background:#303b42}
+.servicesTradesHero:after{background:linear-gradient(90deg,rgba(17,25,31,.91) 0%,rgba(22,31,37,.72) 48%,rgba(22,31,37,.12) 100%)}
+.servicesTradesHero .wrap{position:relative;z-index:2}
+.servicesTradesHero h1{max-width:680px}
+.servicesTradesHero h1 em{color:#d4d0c5}
+.servicesTradesHero p{max-width:610px}
+.servicesHeroCta{display:inline-flex;gap:34px;align-items:center;margin-top:18px;padding:14px 17px;background:#d7d2c5;color:#20282d;text-decoration:none;font-size:12px;font-weight:900}
+.servicesHeroCta span{font-size:17px}
+.servicesTradeShowcase{padding-top:70px;padding-bottom:75px;display:grid;grid-template-columns:.65fr 1.35fr;gap:45px;align-items:start}
+.servicesTradeIntro{position:sticky;top:30px}
+.servicesTradeIntro .eyebrow{color:#69767a}
+.servicesTradeIntro h2,.staffingShowcaseIntro h2{font:800 clamp(34px,4vw,52px)/1.04 Manrope,sans-serif;letter-spacing:-.05em;margin:15px 0}
+.servicesTradeIntro h2 em,.staffingShowcaseIntro h2 em{font-style:normal;color:#7b898a}
+.servicesTradeIntro p{color:#687276;font-size:13px;line-height:1.8}
+.servicesTradeGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.servicesTradeCard{background:#f7f7f4;border:1px solid #d5d8d5;min-width:0}
+.servicesTradePhoto{height:185px;position:relative;overflow:hidden}
+.servicesTradePhoto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.servicesTradeCard:hover img{transform:scale(1.04)}
+.servicesTradePhoto span{position:absolute;top:12px;left:12px;background:#27343a;color:#e4e1d7;padding:7px 9px;font-size:9px}
+.servicesTradeCard>div:last-child{padding:15px 16px 18px}
+.servicesTradeCard h3{font:750 17px Manrope,sans-serif;margin:0 0 7px}
+.servicesTradeCard p{font-size:11px;color:#6c7778;line-height:1.6;margin:0}
+.servicesTradesExperience .directoryContent{padding-top:32px;padding-bottom:50px}
+.servicesTradesExperience .servicesCrossLink{margin-bottom:55px}
+.servicesTradesExperience .divisionCrossLinks{background:#303b42;color:#f4f2eb}
+.servicesTradesExperience .divisionCrossLinks a{color:#f4f2eb}
+.servicesTradesExperience .footer{color:#465157}
+@media(max-width:850px){.servicesTradeShowcase{grid-template-columns:1fr;gap:24px}.servicesTradeIntro{position:static}.servicesTradesHero{min-height:480px}}
+@media(max-width:600px){.servicesTradesHero{min-height:470px}.servicesTradeGrid{grid-template-columns:1fr 1fr;gap:9px}.servicesTradePhoto{height:130px}.servicesTradeCard>div:last-child{padding:12px}.servicesTradeCard h3{font-size:14px}.servicesTradeCard p{font-size:10px}}
+/* Employers & Staffing: authentic workplace photography and category storytelling */
+.staffingProfessionalExperience{background:#111315;color:#f4f0e8}
+.staffingProfessionalHero{min-height:555px;background:#16191b}
+.staffingProfessionalHero:after{background:linear-gradient(90deg,rgba(12,14,15,.92) 0%,rgba(12,14,15,.72) 48%,rgba(12,14,15,.08) 100%)}
+.staffingProfessionalHero .wrap{position:relative;z-index:2}
+.staffingProfessionalHero h1{max-width:720px}
+.staffingProfessionalHero h1 em{color:#f1a34a}
+.staffingProfessionalHero p{max-width:610px}
+.staffingHeroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
+.staffingHeroActions a{padding:14px 17px;background:#e78b32;color:#17191a;text-decoration:none;font-size:11px;font-weight:900}
+.staffingHeroActions a+ a{background:transparent;border:1px solid #f0b16e;color:#fff}
+.staffingWorkplaceShowcase{padding:70px 0 75px;background:#1a1d1f}
+.staffingShowcaseIntro{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:27px}
+.staffingShowcaseIntro .eyebrow{color:#ef9b47}
+.staffingShowcaseIntro h2{margin-bottom:0}
+.staffingShowcaseIntro h2 em{color:#ef9b47}
+.staffingShowcaseIntro>p{max-width:380px;color:#b8b6b0;font-size:12px;line-height:1.8}
+.staffingWorkplaceGrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}
+.staffingWorkplaceGrid article{height:260px;position:relative;overflow:hidden;background:#272a2b}
+.staffingWorkplaceGrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s}
+.staffingWorkplaceGrid article:hover img{transform:scale(1.045)}
+.staffingWorkplaceGrid article:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#101213e8)}
+.staffingWorkplaceGrid article>div{position:absolute;z-index:1;left:17px;right:17px;bottom:17px}
+.staffingWorkplaceGrid article span{font-size:9px;letter-spacing:.14em;color:#ffb76d;font-weight:900}
+.staffingWorkplaceGrid article h3{font:750 18px Manrope,sans-serif;margin:7px 0 0;color:#fff}
+.staffingProfessionalExperience .industryBand{background:#242729;border-color:#ffffff22}
+.staffingProfessionalExperience .industryLabel{color:#efa04e}
+.staffingProfessionalExperience .industryChips span{border-color:#54585a;color:#eee9df}
+.staffingProfessionalExperience .directoryContent{padding-top:34px;padding-bottom:55px}
+.staffingProfessionalExperience .staffingCrossLink{margin-bottom:50px}
+.staffingProfessionalExperience .divisionCrossLinks{background:#0b0d0e;color:#eee9df;border-color:#ffffff20}
+.staffingProfessionalExperience .divisionCrossLinks a{color:#eee9df}
+.staffingProfessionalExperience .footer{color:#c9c4ba}
+@media(max-width:750px){.staffingShowcaseIntro{display:block}.staffingShowcaseIntro>p{margin-top:14px}.staffingWorkplaceGrid{grid-template-columns:1fr 1fr}.staffingWorkplaceGrid article:first-child{grid-column:span 2}}
+@media(max-width:600px){.staffingProfessionalHero{min-height:470px}.staffingWorkplaceShowcase{padding:50px 0}.staffingWorkplaceGrid{gap:9px}.staffingWorkplaceGrid article{height:190px}.staffingWorkplaceGrid article h3{font-size:14px}.staffingWorkplaceGrid article>div{left:11px;bottom:11px}.staffingWorkplaceGrid article span{font-size:8px}}
