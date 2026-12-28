@@ -1,4 +1,6 @@
-const categories = [
+import { getServiceCategories } from "@/lib/db";
+
+const fallbackCategories = [
   { icon: "🔧", name: "Home repairs", detail: "Repairs, fixtures and general maintenance" },
   { icon: "🧹", name: "Cleaning", detail: "Home, office and move-out cleaning" },
   { icon: "🌿", name: "Yard & outdoor", detail: "Lawn care, seasonal cleanup and snow" },
@@ -7,7 +9,16 @@ const categories = [
   { icon: "🚿", name: "Plumbing", detail: "Leaks, installations and plumbing repairs" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const dbCategories = await getServiceCategories();
+  const categories = dbCategories.length
+    ? dbCategories.map((item) => ({
+        icon: fallbackCategories.find((fallback) => fallback.name === item.name)?.icon ?? "🛠️",
+        name: item.name,
+        detail: item.description ?? "Find local professionals for this service.",
+      }))
+    : fallbackCategories;
+
   return (
     <main>
       <nav className="nav wrap"><a className="brand" href="#">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="#services">Services</a><a href="#how">How it works</a><a className="navcta" href="mailto:hello@signal-services.ca">Get in touch</a></div></nav>
