@@ -1,15 +1,23 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
+import { isVerifiedAdmin } from "@/lib/auth/admin";
 
 export const runtime = "nodejs";
 
 export async function POST(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
   const { data } = await auth.getSession();
-  const adminEmail = process.env.SIGNAL_ADMIN_EMAIL?.toLowerCase();
-  if (!data?.user || !adminEmail || data.user.email.toLowerCase() !== adminEmail) {
+  if (!data?.user?.email) {
     return NextResponse.json({ error: "Not authorized." }, { status: 403 });
   }
+  let authorized = false;
+  try {
+    authorized = await isVerifiedAdmin(data.user.email);
+  } catch (error) {
+    console.error("Admin identity verification failed:", error);
+    return NextResponse.json({ error: "Admin verification unavailable." }, { status: 503 });
+  }
+  if (!authorized) return NextResponse.json({ error: "Not authorized." }, { status: 403 });
 
   const { id } = await context.params;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
