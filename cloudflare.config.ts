@@ -2,14 +2,14 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflare/cache/config";
 
 const cache = await createWorkersResponseStoreSelfContainedConfig({
-  worker: "signal-services-secondary",
-  bucket: "signal-services-secondary-response-store-cache-bodies",
+  worker: "stone-and-signal",
+  bucket: "stone-and-signal-response-store-cache-bodies",
 });
 
 export default defineConfig({
   worker: defineWorker({
     ...cache,
-    name: "signal-services-secondary",
+    name: "stone-and-signal",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-28",
     assets: {
