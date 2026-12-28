@@ -41,7 +41,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
         updated_at = now()
       FROM public.provider_profiles p
       JOIN public.users u ON u.id = p.user_id
-      JOIN neon_auth."user" au ON lower(au.email) = lower(u.email)
+      JOIN neon_auth."user" au ON lower(au.email) = lower(u.email) AND au."emailVerified" = true
       WHERE l.id = ${id}::uuid AND l.provider_id = p.id
         AND lower(au.email) = lower(${data.user.email})
       RETURNING l.id::text AS id, l.title, l.description, l.service_area, l.is_active
