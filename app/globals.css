@@ -203,6 +203,20 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 
+/* Signal Services: shared slate-and-stone logo; Staffing uses black, orange and cream */
+.brandLockup img{filter:grayscale(1) contrast(1.08) brightness(1.08) drop-shadow(0 3px 5px #0008)}
+.brandWords,.brandWords b{color:#d8d2c8!important}
+.jobsMarketplace .brand span,.employerWorkspace .brand span{color:#d8d2c8}
+.jobsMarketplace .directoryHero .eyebrow,.employerWorkspace .directoryHero .eyebrow{color:#ed8740}
+.jobsMarketplace .directoryHero h1 em,.employerWorkspace .directoryHero h1 em{color:#ed8740}
+.jobsMarketplace .jobSchedule,.jobsMarketplace .verified{color:#ed8740}
+.jobsMarketplace .listingContact,.employerWorkspace .listingContact{color:#ed8740;border-color:#554033}
+.jobsMarketplace .listingCard,.employerWorkspace .listingCard{border-color:#45413c}
+.jobsMarketplace .directoryTools input,.jobsMarketplace .directoryTools select{border-color:#51463c}
+.employerWorkspace .adminTable th{color:#ed8740}
+.jobsMarketplace .navcta,.employerWorkspace .navcta{border-color:#51463c}
+.jobsMarketplace .navcta:hover,.employerWorkspace .navcta:hover{border-color:#ed8740;color:#f4eadf}
+
 /* Jobs & Employers: dedicated black-and-signal visual identity */
 .jobsMarketplace,.employerWorkspace{min-height:100vh;background:#090b0a;color:#f5f7f2}
 .jobsMarketplace .nav,.employerWorkspace .nav{background:#090b0a}
