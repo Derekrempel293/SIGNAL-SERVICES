@@ -31,6 +31,9 @@ export async function consumeSubmissionLimit(
 }
 
 export function getRequestIp(headers: Headers) {
+  // Prefer Cloudflare's authoritative client IP when running on Workers.
+  const cloudflare = headers.get("cf-connecting-ip")?.trim();
+  if (cloudflare) return cloudflare;
   const direct = headers.get("x-real-ip")?.trim();
   if (direct) return direct;
   const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
