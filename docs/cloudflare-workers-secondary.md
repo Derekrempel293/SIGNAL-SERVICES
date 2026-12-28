@@ -54,6 +54,18 @@ Use Node.js 22 or later and a clean working tree.
 
    The command requires Cloudflare authentication. Do not put an API token in source control, a README, a chat message, or a committed `.env` file.
 
+## Runtime-specific checks for this application
+
+The current source includes `runtime = "nodejs"` in the Stripe webhook route. With vinext, Next.js route runtime declarations do not select a separate Node.js server runtime; the deployed server code runs in the Cloudflare Workers runtime. Cloudflare's Node.js compatibility layer may cover required Node APIs, but the Stripe webhook must be exercised on the actual Worker before it is trusted.
+
+During preview testing, explicitly verify:
+- The Stripe package imports and webhook signature verification work in Workers.
+- The webhook request body is read exactly once and signature verification succeeds for a Stripe test event.
+- Neon database access from the Worker succeeds against the dedicated preview database.
+- A failed database write returns a retryable error and a duplicate event does not create duplicate fulfillment.
+
+Do not infer runtime compatibility solely from the static `vinext check` result or a normal Next.js build. The Cloudflare preview smoke test is required.
+
 ## Cloudflare runtime variables
 
 Configure these as Worker environment variables/secrets in the Cloudflare dashboard. Never commit their values.
