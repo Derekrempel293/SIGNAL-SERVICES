@@ -1,0 +1,76 @@
+# STONE & SIGNAL
+
+STONE & SIGNAL is a Winnipeg-focused local marketplace with five connected divisions:
+
+- Employers & Staffing
+- Services & Customers
+- Media & Advertising
+- Mobility & Delivery
+- Freelance, Skills & Lifestyle
+
+Each division has its own visual identity and links back into the shared marketplace.
+
+## Local development
+
+Requirements: Node.js 22 or later and npm.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Environment variables
+
+Set these in `.env.local` for local work and in the Vercel project for each deployed environment:
+
+- `DATABASE_URL`: Neon Postgres connection string.
+- `NEON_AUTH_BASE_URL`: Neon Auth base URL for the project.
+- `NEON_AUTH_COOKIE_SECRET`: long, random cookie-signing secret.
+- `SIGNAL_ADMIN_EMAIL`: email address allowed to access the admin workspace.
+- `NEXT_PUBLIC_SITE_URL`: canonical public website origin.
+- `STRIPE_SECRET_KEY`: Stripe secret key; keep server-side only.
+- `STRIPE_WEBHOOK_SECRET`: signing secret for the Stripe webhook endpoint.
+
+Never commit `.env.local`, production credentials, API keys or webhook secrets. Do not send secrets through chat or issue comments.
+
+## Database migrations
+
+Run the SQL files against the intended Neon branch, in dependency order. Review the target branch before applying any migration:
+
+1. `db/migrations/001_provider_applications.sql`
+2. `db/migrations/002_customer_service_requests.sql`
+3. `db/migrations/002_job_marketplace.sql`
+4. `db/migrations/003_job_applications.sql`
+5. `db/migrations/003_auth_and_admin.sql`
+6. `db/migrations/003_form_submission_limits.sql`
+7. `db/migrations/004_provider_public_listing_consent.sql`
+8. `db/migrations/004_stripe_job_payments.sql`
+9. `db/migrations/005_allow_bundle_checkout_sessions.sql`
+
+Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The fifth migration replaces a unique checkout-session index with a non-unique index because one Stripe Checkout Session can pay for several job listings. Confirm it has been applied to the same database used by the deployed app before enabling multi-listing purchases.
+
+The application also expects the Neon Auth managed schema and the public provider/service tables described in `db/schema.sql`.
+
+## Build and checks
+
+```bash
+npm run build
+```
+
+GitHub Actions runs the Next.js build on branch and pull-request updates. A successful build does not mean the app has been deployed or that external services are configured.
+
+## Marketplace operating boundaries
+
+- Employer job listings cost CAD $15 per listing. Volume tiers are displayed, but no discount or points system is active yet.
+- Job listings remain unpublished until Stripe confirms payment through the signed webhook.
+- Provider approval and identity/credential verification are separate. Public directory publication requires the applicant's separate consent.
+- Mobility is enquiry-only. Passenger bookings, driver dispatch and live delivery booking are not enabled.
+- Employers remain responsible for wages and their employment-law obligations.
+- Licensing, insurance, privacy terms, consumer disclosures and other launch requirements must be checked for the actual services and locations before public launch.
+
+## Deployment
+
+Connect the GitHub repository to the Vercel project. Configure the environment variables above in Vercel, apply the required migrations to the correct Neon branch, configure the Stripe webhook, and verify a production build before promoting a deployment. Do not treat a draft pull request or a GitHub build as a live deployment.
