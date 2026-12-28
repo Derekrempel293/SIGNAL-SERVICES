@@ -1,9 +1,15 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
+import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 16_000) {
+    return NextResponse.json({ error: "The application is too large." }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -11,7 +17,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please submit a valid form." }, { status: 400 });
   }
 
-  // Quietly accept bot submissions without storing them.
   if (typeof body.website === "string" && body.website.trim()) {
     return NextResponse.json({ ok: true });
   }
@@ -38,6 +43,13 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const rate = await consumeSubmissionLimit("provider-application", getRequestIp(request.headers), 3);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many applications from this connection. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } },
+      );
+    }
     const sql = neon(connectionString);
     await sql`
       INSERT INTO provider_applications
