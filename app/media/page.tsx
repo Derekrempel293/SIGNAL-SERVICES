@@ -19,7 +19,7 @@ const showcase = [
   { title:"Behind the lens", label:"PHOTOGRAPHY", image:"https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=1200&q=82", alt:"Camera and photography equipment" },
   { title:"Digital experiences", label:"WEB & DIGITAL", image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=82", alt:"Digital analytics dashboard" },
   { title:"Stories in motion", label:"VIDEO & CONTENT", image:"https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1200&q=82", alt:"Video camera filming a creative production" },
-  { title:"Campaign thinking", label:"ADVERTISING", image:"https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=82", alt:"Creative event and campaign production" },
+  { title:"Creative leadership", label:"CAMPAIGN DIRECTION", image:"https://images.unsplash.com/photo-1521737711867-e3b97375b481?auto=format&fit=crop&w=1200&q=82", alt:"Creative professionals collaborating on a campaign in a modern studio" },
   { title:"The creative process", label:"PRODUCTION", image:"https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1200&q=82", alt:"Designer workspace with creative materials" },
 ];
 export default function MediaPage(){return <main className="newDivisionPage mediaTheme mediaExperience">
