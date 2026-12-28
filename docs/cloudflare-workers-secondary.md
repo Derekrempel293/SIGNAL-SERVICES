@@ -98,6 +98,18 @@ If Neon Auth requires an allowed-origin or callback URL, add the Cloudflare prev
 - [ ] Error logs, request limits, and performance are reviewed.
 - [ ] Existing Vercel production site and DNS remain unchanged throughout testing.
 
+## Optional GitHub Actions deployment
+
+A manual deployment workflow is prepared at `.github/workflows/cloudflare-secondary-deploy.yml`. It always rebuilds and checks the app first. Deployment is an explicit manual input and defaults to **false**; when enabled, it performs a dry run before deploying.
+
+To authorize that workflow, add these two repository Actions secrets (Settings → Secrets and variables → Actions):
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Use a dedicated account-owned API token for CI rather than a global API key. Creating a brand-new Worker requires the Workers product-level **Admin** role; deploying an already-created Worker requires **Editor**. The CLI may also need Account Settings read access. Because this configuration uses the self-contained Response Store, review any R2 permission request from Cloudflare during setup. Scope the token to this Cloudflare account only. Never paste the token into chat or commit it.
+
+The first deploy creates only the secondary Worker. It does not change Vercel, production DNS, or the primary domain. The Worker still needs its separate runtime environment variables/secrets configured before authenticated, database, and Stripe flows can pass.
+
 ## Rollback
 
 The Cloudflare Worker is additive. If any test fails, stop using the preview URL and leave Vercel and its DNS/webhook configuration unchanged. Do not promote Cloudflare or change the primary domain until the full verification checklist passes.
