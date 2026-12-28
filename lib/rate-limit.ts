@@ -13,15 +13,6 @@ export async function consumeSubmissionLimit(
   const bucket = createHash("sha256").update(`${endpoint}:${sourceIp}`).digest("hex");
   const sql = neon(connectionString);
 
-  // Prune expired buckets once per hour, on the first minute of the hour.
-  // The indexed timestamp keeps this cleanup bounded to stale rows.
-  if (minute % 60 === 0) {
-    await sql`
-      DELETE FROM api_rate_limits
-      WHERE window_start < now() - interval '24 hours'
-    `;
-  }
-
   const rows = await sql`
     INSERT INTO api_rate_limits (bucket_key, window_start, request_count)
     VALUES (${bucket}, to_timestamp(${minute} * 60), 1)
