@@ -16,7 +16,7 @@ concurrency:
 jobs:
   vinext-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,5 +26,12 @@ jobs:
           node-version: 22
       - name: Install application dependencies
         run: npm install --no-audit --no-fund
+      - name: Build the existing Next.js application
+        run: npm run build
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          NEXT_PUBLIC_SITE_URL: https://example.com
       - name: Scan Next.js compatibility with vinext
         run: npx --yes vinext check
