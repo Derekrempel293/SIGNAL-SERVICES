@@ -50,7 +50,7 @@ export default async function ProviderPage() {
           <div className="eyebrow muted">{String(row.category_name || "SERVICE")}</div>
           <h3>{String(row.title)}</h3><p>{String(row.description)}</p>
           <small>{String(row.service_area)} · {row.price_unit === "quote" ? "Quote on request" : "Price shown on listing"}</small>
-          <ProviderListingControl id={String(row.listing_id)} initialActive={row.is_active === true} />
+          <ProviderListingControl id={String(row.listing_id)} initialTitle={String(row.title)} initialDescription={String(row.description)} initialArea={String(row.service_area)} initialActive={row.is_active === true} />
         </article>)}</div> : <p className="requestNotice">No service listings are attached to this profile yet. Contact STONE &amp; SIGNAL to add another category.</p>}
       </>}
     </section>
