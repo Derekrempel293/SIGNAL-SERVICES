@@ -4,6 +4,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth/server";
 import SignOutButton from "@/app/account/sign-out-button";
 import JobStatusControl from "./job-status-control";
+import ApplicationStatusControl from "./application-status-control";
 export const dynamic="force-dynamic";
 type Job= {id:string;title:string;status:string;created_at:string;location:string;application_count:number};
 type Application={id:string;job_title:string;applicant_name:string;applicant_email:string;applicant_phone:string|null;message:string;status:string;created_at:string};
@@ -23,6 +24,6 @@ export default async function EmployerPage(){
  <div className="adminSectionHead"><h2>Your job listings</h2><span>{jobs.length} total</span></div>
  {jobs.length?<div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Job</th><th>Location</th><th>Status</th><th>Applications</th><th>Posted</th></tr></thead><tbody>{jobs.map(j=><tr key={j.id}><td><strong>{j.title}</strong></td><td>{j.location}</td><td><JobStatusControl id={j.id} status={j.status}/></td><td>{j.application_count}</td><td>{new Date(j.created_at).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div>:<div className="emptyState"><h3>No jobs posted under this email yet.</h3><p>Use the same email address when posting a job and signing in.</p><Link className="button primary" href="/jobs/post">Post your first job ↗</Link></div>}
  <div className="adminSectionHead"><h2>Applications received</h2><span>{applications.length} recent</span></div>
- {applications.length?<div className="applicationCards">{applications.map(a=><article className="listingCard" key={a.id}><div className="listingMeta"><span>{a.job_title}</span><span>{a.status}</span></div><h3>{a.applicant_name}</h3><p>{a.message}</p><div className="jobDetails"><a href={`mailto:${a.applicant_email}`}>{a.applicant_email}</a>{a.applicant_phone?<span>{a.applicant_phone}</span>:null}</div><small>{new Date(a.created_at).toLocaleString("en-CA")}</small></article>)}</div>:<p className="requestNotice">Applications will appear here when workers apply.</p>}
+ {applications.length?<div className="applicationCards">{applications.map(a=><article className="listingCard" key={a.id}><div className="listingMeta"><span>{a.job_title}</span><ApplicationStatusControl id={a.id} status={a.status}/></div><h3>{a.applicant_name}</h3><p>{a.message}</p><div className="jobDetails"><a href={`mailto:${a.applicant_email}`}>{a.applicant_email}</a>{a.applicant_phone?<span>{a.applicant_phone}</span>:null}</div><small>{new Date(a.created_at).toLocaleString("en-CA")}</small></article>)}</div>:<p className="requestNotice">Applications will appear here when workers apply.</p>}
  </>}</section></main>;
 }
