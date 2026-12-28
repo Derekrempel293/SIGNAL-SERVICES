@@ -78,7 +78,7 @@ Configure server-only values as Worker environment variables/secrets in the Clou
 | `NEON_AUTH_BASE_URL` | The matching Neon Auth project URL. |
 | `NEON_AUTH_COOKIE_SECRET` | A newly generated strong secret for this deployment. |
 | `SIGNAL_ADMIN_EMAIL` | The intended admin account email. |
-| `NEXT_PUBLIC_SITE_URL` | The Cloudflare Worker preview URL after it exists. Because this is a `NEXT_PUBLIC_*` value, also provide it to the vinext build/deploy process at build time; setting it only as a runtime Worker variable is not sufficient. |
+| `NEXT_PUBLIC_SITE_URL` | The actual Cloudflare Worker origin. Set the repository Actions variable `CLOUDFLARE_WORKER_URL` to the real `workers.dev` origin (including the account subdomain). The deployment workflow uses it at build time and smoke-tests `/api/health`; a missing value blocks deployment. Setting this only as a runtime Worker variable is not sufficient. |
 | `STRIPE_SECRET_KEY` | Stripe test-mode secret key for preview testing. |
 | `STRIPE_WEBHOOK_SECRET` | A separate webhook signing secret for the Cloudflare preview endpoint. |
 
@@ -101,6 +101,8 @@ If Neon Auth requires an allowed-origin or callback URL, add the Cloudflare prev
 ## Optional GitHub Actions deployment
 
 A manual deployment workflow is prepared at `.github/workflows/cloudflare-secondary-deploy.yml`. It always rebuilds and checks the app first. Deployment is an explicit manual input and defaults to **false**; when enabled, it performs a dry run before deploying.
+
+Before deploying, add the repository Actions variable `CLOUDFLARE_WORKER_URL` with the exact Worker origin shown by your Cloudflare account (for example, `https://signal-services-secondary.YOUR-ACCOUNT-SUBDOMAIN.workers.dev`; replace the placeholder with the real subdomain). The workflow uses this value for `NEXT_PUBLIC_SITE_URL` and verifies `/api/health` after deployment.
 
 To authorize that workflow, add these two repository Actions secrets (Settings → Secrets and variables → Actions):
 - `CLOUDFLARE_API_TOKEN`
