@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { id:"rides", number:"01", title:"Passenger rides", detail:"Airport transfers, appointments, business travel and local trip enquiries. Passenger trips are not bookable until all operating requirements are confirmed.", category:"Passenger ride enquiry", image:"https://atatrans.cl/hero.png", alt:"Professional chauffeur in a dark suit standing beside a black executive SUV" },
+  { id:"rides", number:"01", title:"Passenger rides", detail:"Airport transfers, appointments, business travel and local trip enquiries. Passenger trips are not bookable until all operating requirements are confirmed.", category:"Passenger ride enquiry", image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1600&q=88", alt:"Professional chauffeur in a dark suit standing beside a black executive SUV" },
   { id:"delivery", number:"02", title:"Packages & delivery", detail:"Local parcel runs, store pickups and business deliveries. Tell us what needs to move and where it needs to go.", category:"Moving & delivery", image:"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=82", alt:"Delivery truck on the road" },
   { id:"moving", number:"03", title:"Furniture & moving", detail:"Furniture pickups, larger purchases, cargo van requests and local moving enquiries.", category:"Moving & delivery", image:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1000&q=82", alt:"Moving boxes prepared for transport" },
 ];
@@ -34,7 +34,7 @@ export default function MobilityPage() {
         <div className="mobilityHeroTrust"><span>01 / Choose a service</span><span>02 / Tell us the route</span><span>03 / Provider follow-up</span></div>
       </div>
       <figure className="mobilityHeroVisual">
-        <img src="https://atatrans.cl/hero.png" alt="Professional chauffeur in a dark suit standing confidently beside a black executive SUV" fetchPriority="high"/>
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1600&q=88" alt="Professional chauffeur in a dark suit standing confidently beside a black executive SUV" fetchPriority="high"/>
         <figcaption><b>Professional service.</b><span>Illustrative chauffeur photography · Fleet availability not yet confirmed</span></figcaption>
       </figure>
       <div className="mobilityHeroFoot"><span>STONE &amp; SIGNAL / MOBILITY</span><span>LOCAL MOVEMENT, MADE SIMPLE</span></div>
