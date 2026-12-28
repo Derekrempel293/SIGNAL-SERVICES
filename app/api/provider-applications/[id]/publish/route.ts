@@ -64,6 +64,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
           full_name = EXCLUDED.full_name,
           role = CASE WHEN public.users.role = 'admin' THEN 'admin' ELSE 'provider' END,
           updated_at = now()
+        WHERE public.users.id = EXCLUDED.id
         RETURNING id
       ),
       category AS (
