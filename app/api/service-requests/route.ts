@@ -1,9 +1,13 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
+import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 16_000) return NextResponse.json({ error: "The request is too large." }, { status: 413 });
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -42,6 +46,13 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const rate = await consumeSubmissionLimit("customer-request", getRequestIp(request.headers), 5);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests from this connection. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } },
+      );
+    }
     const sql = neon(connectionString);
     await sql`
       INSERT INTO customer_service_requests
