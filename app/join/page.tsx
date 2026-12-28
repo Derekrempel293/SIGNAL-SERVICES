@@ -32,7 +32,7 @@ export default function JoinPage() {
 
   return (
     <main>
-      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Services</a><a href="/request">Post a job</a></div></nav>
+      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Services</a><a href="/account">Account</a><a href="/request">Post a job</a><a href="/account">Account</a></div></nav>
       <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">GROW YOUR LOCAL BUSINESS</div><h1>Bring your work<br/><em>to the community.</em></h1><p>Tell us about your services. Our team will review your information and contact you about joining the Signal Services directory.</p></div></section>
       <section className="wrap joinContent">
         <div className="joinIntro"><div className="eyebrow muted">PROVIDER APPLICATION</div><h2>Let's get you <em>listed.</em></h2><p>Submitting this form is an expression of interest, not a guarantee of approval or a paid booking. You remain responsible for your licensing, insurance, qualifications and the work you perform.</p></div>
