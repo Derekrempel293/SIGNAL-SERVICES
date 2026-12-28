@@ -781,3 +781,136 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 @media(prefers-reduced-motion:reduce){
   .mediaExperience img,.mobilityExperience img,.staffingProfessionalExperience img,.servicesTradesExperience img,.freelanceExperience img{transition:none!important}
 }
+
+
+/* =========================================================
+   STONE & SIGNAL — METALLIC CYBERPUNK DESIGN SYSTEM
+   One shared visual universe; each division keeps its own signal colour.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --ss-bg:#080b10;
+  --ss-panel:#101720;
+  --ss-panel-2:#151e29;
+  --ss-metal:#cbd3dc;
+  --ss-muted:#9aa8b8;
+  --ss-line:rgba(180,205,225,.22);
+  --ss-glow:rgba(95,205,255,.2);
+  --ss-accent:#ff762e;
+}
+html{background:var(--ss-bg);scrollbar-color:#536578 #080b10}
+body{
+  background:
+    radial-gradient(ellipse at 14% 0%,rgba(46,105,145,.18),transparent 34rem),
+    radial-gradient(ellipse at 92% 22%,rgba(255,103,43,.09),transparent 30rem),
+    linear-gradient(145deg,#080b10 0%,#0c121b 52%,#080b10 100%);
+  color:#e9eef4;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+  background-image:linear-gradient(rgba(145,190,220,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(145,190,220,.11) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+h1,h2,h3,h4{color:#eef3f8;text-shadow:0 0 24px rgba(145,205,255,.08)}
+a{transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
+.brand,.brandLockup,.newDivisionBrand{
+  color:var(--ss-metal)!important;
+  text-shadow:0 0 12px rgba(190,220,245,.22),0 1px 0 #fff;
+}
+.brand img,.brandLockup img,.newDivisionBrand img{filter:drop-shadow(0 0 8px rgba(130,205,255,.32))}
+.nav,.newDivisionNav,.divisionHeader,.divisionFooter,.footer{
+  border-color:var(--ss-line)!important;
+}
+.navlinks a,.newDivisionNav a,.divisionTag,.divisionFooter,.footer{color:#b9c7d5}
+.navcta,.button,.divisionButton,.servicesHeroCta,.mobilityPrimaryAction,.freelanceJoinBand>a{
+  border-radius:2px!important;
+  border:1px solid rgba(177,218,245,.45)!important;
+  box-shadow:0 0 16px rgba(70,180,255,.12),inset 0 0 14px rgba(140,205,255,.05);
+  text-transform:uppercase;letter-spacing:.07em;
+}
+.navcta:hover,.button:hover,.divisionButton:hover,.servicesHeroCta:hover{
+  box-shadow:0 0 22px var(--ss-glow),inset 0 0 18px rgba(120,205,255,.12);
+}
+.eyebrow,.divisionEyebrow,.newDivisionEyebrow,.mediaEyebrow,.freelanceEyebrow,.mobilitySectionLabel{
+  letter-spacing:.22em!important;text-transform:uppercase;
+  text-shadow:0 0 12px currentColor;
+}
+.directoryPage,.newDivisionPage,.divisionHome{background:transparent!important;color:#e9eef4}
+.directoryPage p,.newDivisionPage p{color:inherit}
+.directoryHero,.directoryContent,.services,.joinContent,.servicesTradeShowcase,.staffingWorkplaceShowcase,.mediaShowcase,.freelanceDiscover{
+  background-color:transparent!important;
+}
+.listingCard,.joinForm,.directoryTools,.emptyState,.service,.servicesTradeCard,
+.staffingWorkplaceGrid article,.divisionCard,.mediaMosaicCard,.freelanceArtCard,
+.mobilityServiceCard{
+  background:linear-gradient(145deg,rgba(25,37,51,.96),rgba(11,17,25,.98))!important;
+  border:1px solid var(--ss-line)!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.36),inset 0 1px rgba(225,242,255,.08);
+}
+.listingCard h3,.service h3,.servicesTradeCard h3,.staffingWorkplaceGrid h3{color:#edf4fa}
+.listingCard p,.service p,.servicesTradeCard p,.staffingWorkplaceGrid p{color:#aab8c6}
+.listingBottom,.listingContact,.steps>div{border-color:var(--ss-line)!important}
+.joinForm label,.directoryTools label{color:#d4e0eb}
+.joinForm input,.joinForm select,.joinForm textarea,.directoryTools input,.directoryTools select{
+  color:#eef5fb!important;background:#080f18!important;border:1px solid rgba(155,198,225,.32)!important;border-radius:2px!important;
+}
+.joinForm input:focus,.joinForm select:focus,.joinForm textarea:focus,.directoryTools input:focus,.directoryTools select:focus{
+  border-color:var(--division-accent,var(--ss-accent))!important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--division-accent,var(--ss-accent)) 24%,transparent),0 0 18px color-mix(in srgb,var(--division-accent,var(--ss-accent)) 18%,transparent)!important;
+}
+.how,.industryBand,.mediaManifesto,.mediaOfferSection,.mobilityNotice,.freelanceManifesto,.freelanceJoinBand{
+  background:linear-gradient(120deg,#111c28,#0b111a)!important;
+  border-color:var(--ss-line)!important;color:#eaf2f8;
+}
+.crossLinkBanner,.divisionCrossLinks{
+  background:linear-gradient(100deg,#101b28,#0a111a)!important;
+  border-color:var(--ss-line)!important;color:#dce8f2;
+}
+.crossLinkBanner h2,.crossLinkBanner p,.divisionCrossLinks a{color:#e5edf5}
+.photoDirectoryHero:before{background:linear-gradient(90deg,rgba(4,9,15,.94),rgba(4,9,15,.65) 52%,rgba(4,9,15,.18))!important}
+.photoDirectoryHero h1 em{color:var(--division-accent,var(--ss-accent))!important;text-shadow:0 0 24px color-mix(in srgb,var(--division-accent,var(--ss-accent)) 55%,transparent)!important}
+.photoDirectoryHero .eyebrow{color:var(--division-accent,var(--ss-accent))!important}
+.directoryPage img,.newDivisionPage img{filter:contrast(1.12) saturate(.82)}
+.directoryPage img:hover,.newDivisionPage img:hover{filter:contrast(1.16) saturate(.98)}
+/* Staffing — signal orange over gunmetal */
+.staffingProfessionalExperience{--division-accent:#ff762e;background:transparent!important}
+.staffingProfessionalExperience .eyebrow,.staffingProfessionalExperience .industryLabel{color:#ff9258}
+.staffingProfessionalExperience .industryBand{background:linear-gradient(90deg,#1a1718,#111820)!important}
+/* Services — cold steel and cyan diagnostics */
+.servicesTradesExperience{--division-accent:#62d8ed;background:transparent!important}
+.servicesTradesExperience .eyebrow,.servicesTradesExperience .servicesTradeIntro .eyebrow{color:#75e7f5}
+.servicesTradesExperience .servicesTradeCard{border-color:rgba(98,216,237,.24)!important}
+.servicesTradesExperience .servicesTradePhoto span{background:#0b1d26;color:#8ceeff}
+/* Media — electric blue / ultraviolet */
+.mediaExperience{--division-accent:#63a9ff;background:transparent!important;color:#edf4ff}
+.mediaExperience .mediaEyebrow,.mediaExperience .mediaNavLabel{color:#8fc1ff}
+.mediaExperience .mediaManifesto,.mediaExperience .mediaOfferSection{background:linear-gradient(120deg,#10172c,#0a1020)!important}
+.mediaExperience .mediaMosaicCard{border:1px solid rgba(99,169,255,.28)}
+/* Mobility — emerald signal with acid-lime highlights */
+.mobilityExperience{--division-accent:#83f0b0;background:transparent!important;color:#eafff1}
+.mobilityExperience .mobilitySectionLabel,.mobilityExperience .newDivisionEyebrow{color:#8fffc0}
+.mobilityExperience .mobilityNotice{border:1px solid rgba(131,240,176,.28)}
+/* Freelance — ultraviolet / magenta signal */
+.freelanceExperience{--division-accent:#c28aff;background:transparent!important;color:#f5edff}
+.freelanceExperience .freelanceEyebrow,.freelanceExperience .newDivisionEyebrow{color:#d3a5ff}
+.freelanceExperience .freelanceManifesto,.freelanceExperience .freelanceJoinBand{background:linear-gradient(120deg,#211333,#100d1c)!important}
+.freelanceExperience .freelanceArtCard{border:1px solid rgba(194,138,255,.3)!important}
+/* Home page — five portal cards, each carrying its division accent */
+.divisionHome{background:transparent!important}
+.divisionHome:before{opacity:.3;background-image:linear-gradient(rgba(145,190,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(145,190,220,.08) 1px,transparent 1px),radial-gradient(ellipse at 80% 12%,#ff6a2a35,transparent 36%);background-size:44px 44px,44px 44px,auto}
+.divisionHome .divisionIntro h1 em{color:#ff8a4c;text-shadow:0 0 24px rgba(255,118,46,.35)}
+.divisionChoicesFive .staffingCard{--division-accent:#ff762e}
+.divisionChoicesFive .servicesCard{--division-accent:#62d8ed}
+.divisionChoicesFive .mediaCard{--division-accent:#63a9ff}
+.divisionChoicesFive .mobilityCard{--division-accent:#83f0b0}
+.divisionChoicesFive .freelanceCard{--division-accent:#c28aff}
+.divisionChoicesFive .divisionCard{border-top:2px solid var(--division-accent)!important}
+.divisionChoicesFive .divisionCard .divisionEyebrow{color:var(--division-accent)}
+.divisionChoicesFive .divisionCard:hover{box-shadow:0 0 30px color-mix(in srgb,var(--division-accent) 22%,transparent),0 20px 55px #000a}
+@media(max-width:700px){
+  .nav{height:auto;min-height:72px}
+  .navlinks{gap:10px}
+  .divisionHome .divisionIntro h1{font-size:clamp(42px,13vw,64px)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
