@@ -201,3 +201,42 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .jobStatusControl select:disabled{opacity:.6;cursor:wait}
 .jobStatusControl small{color:#d99a53;font-size:.75rem}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Jobs & Employers: dedicated black-and-signal visual identity */
+.jobsMarketplace,.employerWorkspace{min-height:100vh;background:#090b0a;color:#f5f7f2}
+.jobsMarketplace .nav,.employerWorkspace .nav{background:#090b0a}
+.jobsMarketplace .brand,.employerWorkspace .brand{color:#f5f7f2}
+.jobsMarketplace .brand span,.employerWorkspace .brand span{color:#aab4aa}
+.jobsMarketplace .navlinks a,.employerWorkspace .navlinks a{color:#e8eee8}
+.jobsMarketplace .navcta,.employerWorkspace .navcta{border-color:#465247}
+.jobsMarketplace .directoryHero,.employerWorkspace .directoryHero{background:linear-gradient(135deg,#111713 0%,#090b0a 72%);border-top:1px solid #202820;border-bottom:1px solid #273128}
+.jobsMarketplace .directoryHero .eyebrow,.employerWorkspace .directoryHero .eyebrow{color:#b8ef75}
+.jobsMarketplace .directoryHero h1,.employerWorkspace .directoryHero h1{color:#f5f7f2}
+.jobsMarketplace .directoryHero h1 em,.employerWorkspace .directoryHero h1 em{color:#b8ef75}
+.jobsMarketplace .directoryHero p,.employerWorkspace .directoryHero p{color:#b5c0b6}
+.jobsMarketplace .directoryContent,.employerWorkspace .adminContent{color:#f5f7f2}
+.jobsMarketplace .directoryHeading h2,.employerWorkspace .adminSectionHead h2{color:#f5f7f2}
+.jobsMarketplace .muted,.jobsMarketplace .resultCount,.employerWorkspace .muted{color:#9aa69b}
+.jobsMarketplace .directoryTools label{color:#dce5dc}
+.jobsMarketplace .directoryTools input,.jobsMarketplace .directoryTools select{background:#141a15;color:#f5f7f2;border:1px solid #39463a}
+.jobsMarketplace .listingCard,.employerWorkspace .listingCard{background:#121713;border:1px solid #303c31;color:#f5f7f2}
+.jobsMarketplace .listingCard h3,.employerWorkspace .listingCard h3{color:#f5f7f2}
+.jobsMarketplace .listingCard>p,.employerWorkspace .listingCard>p{color:#b2bdb3}
+.jobsMarketplace .listingMeta,.employerWorkspace .listingMeta{color:#aebcae}
+.jobsMarketplace .jobSchedule,.jobsMarketplace .verified{color:#b8ef75}
+.jobsMarketplace .jobDetails,.employerWorkspace .jobDetails{color:#c2cdc2}
+.jobsMarketplace .listingBottom,.employerWorkspace .listingBottom{border-color:#303c31}
+.jobsMarketplace .listingBottom small,.employerWorkspace .listingBottom small{color:#9eaa9f}
+.jobsMarketplace .listingContact,.employerWorkspace .listingContact{border-color:#303c31;color:#b8ef75}
+.jobsMarketplace .emptyState,.employerWorkspace .emptyState{background:#121713;border-color:#303c31;color:#f5f7f2}
+.jobsMarketplace .emptyState p,.employerWorkspace .emptyState p{color:#b2bdb3}
+.employerWorkspace .adminTableWrap{overflow-x:auto;border:1px solid #303c31;background:#121713}
+.employerWorkspace .adminTable{color:#edf2ec}
+.employerWorkspace .adminTable th,.employerWorkspace .adminTable td{border-color:#303c31}
+.employerWorkspace .adminTable th{color:#b8ef75}
+.employerWorkspace .requestNotice{color:#aeb9ae}
+.employerWorkspace .dashboardActions .textlink{color:#dce5dc}
+.jobsMarketplace .footer,.employerWorkspace .footer{color:#aeb9ae}
+.jobsMarketplace .footer p,.jobsMarketplace .footer small,.employerWorkspace .footer p,.employerWorkspace .footer small{color:#89968b}
+@media(max-width:700px){.jobsMarketplace .navlinks,.employerWorkspace .navlinks{gap:12px}}
