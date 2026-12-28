@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Winnipeg Jobs & Daily Shift Work | Find Local Employment",
   description: "Browse daily jobs, weekly shifts and local employment opportunities in Winnipeg, Manitoba. Explore construction, warehouse, hospitality, retail, trades and more.",
   keywords: ["Winnipeg jobs", "jobs in Winnipeg", "Winnipeg daily jobs", "Winnipeg shift work", "part-time jobs Winnipeg", "weekly jobs Winnipeg", "Winnipeg staffing", "Manitoba employment"],
+  alternates: { canonical: "/jobs" },
   openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Jobs & Daily Shift Work | STONE & SIGNAL", description: "Browse daily jobs, weekly shifts and local employment opportunities across Winnipeg, Manitoba." },
   twitter: { card: "summary", title: "Winnipeg Jobs & Daily Shift Work | STONE & SIGNAL", description: "Browse daily jobs, weekly shifts and local employment opportunities across Winnipeg, Manitoba." },
 };
