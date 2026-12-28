@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Local Services in Winnipeg | Find Trusted Service Providers",
   description: "Find local service providers in Winnipeg for home repairs, cleaning, yard care, moving, plumbing, electrical work and business services. Explore providers and request help.",
   keywords: ["Winnipeg services", "local services Winnipeg", "Winnipeg service providers", "handyman Winnipeg", "cleaning services Winnipeg", "yard care Winnipeg", "moving services Winnipeg", "plumber Winnipeg", "electrician Winnipeg"],
+  openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Local Services | STONE & SIGNAL", description: "Explore Winnipeg service providers for home repairs, cleaning, moving, plumbing, electrical and more." },
+  twitter: { card: "summary", title: "Winnipeg Local Services | STONE & SIGNAL", description: "Explore Winnipeg service providers for home repairs, cleaning, moving, plumbing, electrical and more." },
 };
 export const revalidate = 60;
 export default async function ServicesPage() {
