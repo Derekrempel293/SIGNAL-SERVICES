@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
             updated_at = now()
         WHERE stripe_checkout_session_id = ${session.id}
           AND lower(employer_email) = lower(${email})
-          AND payment_status = 'unpaid'
+          AND payment_status IN ('unpaid', 'paid')
         RETURNING id
       `;
       if (updated.length !== count) {
