@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Signal Services | Find trusted local help",
-  description: "Discover dependable local service professionals for repairs, maintenance, and everyday jobs.",
+  title: "STONE & SIGNAL | Operations & Marketing Studio",
+  description: "STONE & SIGNAL is a Winnipeg operations and marketing studio connecting people with local jobs, shifts and dependable services.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
