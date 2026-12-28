@@ -11,7 +11,7 @@ export default async function ServicesPage() {
   const listings = await getServiceListings();
   return (
     <main className="directoryPage">
-      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a className="navcta" href="/join">List your services</a></div></nav>
+      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a href="/request">Post a job</a><a className="navcta" href="/join">List your services</a></div></nav>
       <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">LOCAL SERVICE DIRECTORY</div><h1>Find the right help<br/><em>for the job.</em></h1><p>Explore services offered by local providers. Contact providers directly to discuss scope, availability and pricing.</p></div></section>
       <section className="wrap directoryContent">
         <div className="directoryHeading"><div><div className="eyebrow muted">AVAILABLE SERVICES</div><h2>Local providers</h2></div><span className="resultCount">{listings.length} {listings.length === 1 ? "listing" : "listings"}</span></div>
