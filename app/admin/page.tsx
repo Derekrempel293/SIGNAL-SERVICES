@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { neon } from "@neondatabase/serverless";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
+import { isVerifiedAdmin } from "@/lib/auth/admin";
 import SignOutButton from "@/app/account/sign-out-button";
 import ProviderApplicationStatusControl from "./provider-application-status-control";
 import CustomerRequestStatusControl from "./customer-request-status-control";
@@ -13,10 +14,18 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const { data } = await auth.getSession();
-  const adminEmail = process.env.SIGNAL_ADMIN_EMAIL?.toLowerCase();
-  if (!data?.user || !adminEmail || data.user.email.toLowerCase() !== adminEmail) redirect("/account");
+  if (!data?.user) redirect("/account");
+  let authorized = false;
+  try {
+    authorized = await isVerifiedAdmin(data.user.email);
+  } catch (error) {
+    console.error("Admin page identity verification failed:", error);
+  }
+  if (!authorized) redirect("/account");
 
-  const sql = neon(process.env.DATABASE_URL!);
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) redirect("/account");
+  const sql = neon(databaseUrl);
   let requests: Array<Record<string, unknown>> = [];
   let applications: Array<Record<string, unknown>> = [];
   let dataError = false;
@@ -33,7 +42,7 @@ export default async function AdminPage() {
   return (
     <main>
       <nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/account">My account</a><SignOutButton /></div></nav>
-      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">RESTRICTED WORKSPACE</div><h1>Signal <em>admin.</em></h1><p>Private operations view. Only the configured administrator account can see these submissions.</p></div></section>
+      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">RESTRICTED WORKSPACE</div><h1>Signal <em>admin.</em></h1><p>Private operations view. Access requires the configured administrator email and a verified account.</p></div></section>
       <section className="wrap adminContent">
         {dataError ? <div className="emptyState"><h3>Database setup still required.</h3><p>Check the Neon intake migrations before the submissions appear here.</p></div> : <>
           <div className="adminSectionHead"><h2>Customer requests</h2><span>{requests.length} recent</span></div>

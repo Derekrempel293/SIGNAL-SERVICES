@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
+import { isVerifiedAdmin } from "@/lib/auth/admin";
 import SignOutButton from "./sign-out-button";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -11,7 +12,12 @@ export const dynamic = "force-dynamic";
 export default async function AccountPage() {
   const { data } = await auth.getSession();
   if (!data?.user) redirect("/auth/sign-in");
-  const isAdmin = data.user.email.toLowerCase() === process.env.SIGNAL_ADMIN_EMAIL?.toLowerCase();
+  let isAdmin = false;
+  try {
+    isAdmin = await isVerifiedAdmin(data.user.email);
+  } catch (error) {
+    console.error("Admin account check failed:", error);
+  }
   return <main>
     <nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><Link href="/services">Browse services</Link><SignOutButton /></div></nav>
     <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">YOUR ACCOUNT</div><h1>Welcome,<br/><em>{data.user.name || "Member"}.</em></h1><p>Signed in as {data.user.email}. Your Signal Services account is active.</p></div></section>

@@ -1,12 +1,21 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
+import { isVerifiedNeonEmail } from "@/lib/auth/admin";
 
 export const runtime = "nodejs";
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { data } = await auth.getSession();
   if (!data?.user?.email) return NextResponse.json({ error: "Sign in to manage your listings." }, { status: 401 });
+  let verified = false;
+  try {
+    verified = await isVerifiedNeonEmail(data.user.email);
+  } catch (error) {
+    console.error("Account verification check failed:", error);
+    return NextResponse.json({ error: "Account verification is temporarily unavailable." }, { status: 503 });
+  }
+  if (!verified) return NextResponse.json({ error: "Verify your account email before managing listings or applications." }, { status: 403 });
   let body: { status?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
   const allowed = ["open", "paused", "filled", "closed"];

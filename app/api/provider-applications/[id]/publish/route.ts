@@ -1,15 +1,23 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
+import { isVerifiedAdmin } from "@/lib/auth/admin";
 
 export const runtime = "nodejs";
 
 export async function POST(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
   const { data } = await auth.getSession();
-  const adminEmail = process.env.SIGNAL_ADMIN_EMAIL?.toLowerCase();
-  if (!data?.user || !adminEmail || data.user.email.toLowerCase() !== adminEmail) {
+  if (!data?.user?.email) {
     return NextResponse.json({ error: "Not authorized." }, { status: 403 });
   }
+  let authorized = false;
+  try {
+    authorized = await isVerifiedAdmin(data.user.email);
+  } catch (error) {
+    console.error("Admin identity verification failed:", error);
+    return NextResponse.json({ error: "Admin verification unavailable." }, { status: 503 });
+  }
+  if (!authorized) return NextResponse.json({ error: "Not authorized." }, { status: 403 });
 
   const { id } = await context.params;
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
@@ -26,7 +34,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
         u.id::text AS user_id, c.id::text AS category_id,
         COALESCE(NULLIF(a.business_name, ''), a.category || ' services') AS listing_title
       FROM public.provider_applications a
-      LEFT JOIN neon_auth."user" u ON lower(u.email) = lower(a.email)
+      LEFT JOIN neon_auth."user" u ON lower(u.email) = lower(a.email) AND u."emailVerified" = true
       LEFT JOIN public.service_categories c ON
         (lower(c.name) = lower(a.category) OR
          (a.category ILIKE '%mobility%' AND c.slug = 'moving-delivery'))
@@ -53,18 +61,17 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
         SELECT * FROM public.provider_applications WHERE id = ${id}::uuid AND status = 'approved' AND public_listing_consent = true
       ),
       member AS (
-        SELECT u.id, u.email, u.name, a.full_name
-        FROM neon_auth."user" u JOIN application a ON lower(u.email) = lower(a.email)
+        SELECT u.email, u.name, a.full_name
+        FROM neon_auth."user" u JOIN application a ON lower(u.email) = lower(a.email) AND u."emailVerified" = true
       ),
       app_user AS (
-        INSERT INTO public.users (id, email, full_name, role)
-        SELECT m.id, m.email, COALESCE(NULLIF(a.full_name, ''), m.name), 'provider'
+        INSERT INTO public.users (email, full_name, role)
+        SELECT m.email, COALESCE(NULLIF(a.full_name, ''), m.name), 'provider'
         FROM member m CROSS JOIN application a
         ON CONFLICT (email) DO UPDATE SET
           full_name = EXCLUDED.full_name,
           role = CASE WHEN public.users.role = 'admin' THEN 'admin' ELSE 'provider' END,
           updated_at = now()
-        WHERE public.users.id = EXCLUDED.id
         RETURNING id
       ),
       category AS (

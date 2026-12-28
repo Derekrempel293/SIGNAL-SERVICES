@@ -24,7 +24,7 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-Set these in `.env.local` for local work and in the Vercel project for each deployed environment:
+Set these in `.env.local` for local work and in the hosting provider's environment settings for each deployed environment:
 
 - `DATABASE_URL`: Neon Postgres connection string.
 - `NEON_AUTH_BASE_URL`: Neon Auth base URL for the project.
@@ -50,17 +50,33 @@ Run the SQL files against the intended Neon branch, in dependency order. Review 
 8. `db/migrations/004_stripe_job_payments.sql`
 9. `db/migrations/005_allow_bundle_checkout_sessions.sql`
 
-Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The fifth migration replaces a unique checkout-session index with a non-unique index because one Stripe Checkout Session can pay for several job listings. Confirm it has been applied to the same database used by the deployed app before enabling multi-listing purchases.
+Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The Stripe payment migrations add payment tracking and ensure the checkout-session lookup index is non-unique, because one Stripe Checkout Session can pay for several job listings. Apply both payment migrations to the same database used by the deployed app before enabling multi-listing purchases.
 
 The application also expects the Neon Auth managed schema and the public provider/service tables described in `db/schema.sql`.
+
+Authentication is managed by Neon Better Auth. Its identity, account and session tables live in Neon's `neon_auth` schema and are provisioned by Neon; the application must not create or query parallel `public.user`, `public.session`, `public.account` or `public.verification` tables. Migration `003_auth_and_admin.sql` creates only marketplace intake and rate-limit tables. The separate `public.users` table in `db/schema.sql` is the marketplace profile identity mirror, linked to a signed-in Neon Auth user by verified email when a provider profile is published.
 
 ## Build and checks
 
 ```bash
 npm run build
+npm run preview
 ```
 
-GitHub Actions runs the Next.js build on branch and pull-request updates. A successful build does not mean the app has been deployed or that external services are configured.
+GitHub Actions validates the normal Next.js build and the isolated vinext/Cloudflare Worker build. A successful build does not mean the app has been deployed or that external services are configured.
+
+## Cloudflare Workers secondary
+
+Vercel remains the primary production host. Cloudflare Workers is a separately tested standby; this setup does not change the public domain, DNS, Vercel deployment, or live Stripe webhook.
+
+The isolated `cloudflare-secondary-prep` branch uses vinext and the Cloudflare Vite plugin. Its configuration is in `vite.config.ts` and `cloudflare.config.ts`; the intended Worker is `signal-services-secondary`.
+
+- Run the normal Next.js build with `npm run build`.
+- Check compatibility and build the Worker through `.github/workflows/cloudflare-compatibility.yml`.
+- Read `docs/cloudflare-workers-secondary.md` for compatibility review, required secrets, preview tests, and rollback.
+- The manual workflow `.github/workflows/cloudflare-secondary-deploy.yml` defaults to a non-deploying test run. Actual Worker deployment requires an explicit `deploy=true` input and the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+A successful build or a deployed `workers.dev` URL does not configure automatic failover. Do not switch DNS or production traffic until authentication, Neon, Stripe test webhooks, application flows, monitoring, and rollback have all been verified. Keep Vercel primary.
 
 ## Marketplace operating boundaries
 
@@ -71,6 +87,6 @@ GitHub Actions runs the Next.js build on branch and pull-request updates. A succ
 - Employers remain responsible for wages and their employment-law obligations.
 - Licensing, insurance, privacy terms, consumer disclosures and other launch requirements must be checked for the actual services and locations before public launch.
 
-## Deployment
+## Vercel deployment
 
-Connect the GitHub repository to the Vercel project. Configure the environment variables above in Vercel, apply the required migrations to the correct Neon branch, configure the Stripe webhook, and verify a production build before promoting a deployment. Do not treat a draft pull request or a GitHub build as a live deployment.
+The existing Vercel workflow can remain separate. Connect the GitHub repository to the Vercel project only if you intend to keep Vercel as a deployment target, and verify its environment variables and production settings before promoting any deployment.

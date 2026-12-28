@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     }
     try {
       const sql = neon(databaseUrl);
-      const updated = await sql`
+      await sql`
         UPDATE public.job_listings
         SET payment_status = 'paid',
             stripe_payment_intent_id = ${typeof session.payment_intent === "string" ? session.payment_intent : null},
@@ -39,11 +39,20 @@ export async function POST(request: NextRequest) {
             updated_at = now()
         WHERE stripe_checkout_session_id = ${session.id}
           AND lower(employer_email) = lower(${email})
-          AND payment_status IN ('unpaid', 'paid')
-        RETURNING id
+          AND payment_status = 'unpaid'
       `;
-      if (updated.length !== count) {
-        console.error("Paid listing bundle fulfillment count mismatch", { expected: count, updated: updated.length });
+      // Verify in a separate statement so the count sees the committed update.
+      // Duplicate webhook deliveries leave already-paid (including intentionally paused) listings unchanged.
+      const verified = await sql`
+        SELECT count(*)::int AS paid_count
+        FROM public.job_listings
+        WHERE stripe_checkout_session_id = ${session.id}
+          AND lower(employer_email) = lower(${email})
+          AND payment_status = 'paid'
+      `;
+      const paidCount = Number(verified[0]?.paid_count ?? 0);
+      if (paidCount !== count) {
+        console.error("Paid listing bundle fulfillment count mismatch", { expected: count, paid: paidCount });
         return NextResponse.json({ error: "Could not verify all paid listings." }, { status: 500 });
       }
     } catch (error) {
