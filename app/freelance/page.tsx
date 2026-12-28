@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Winnipeg Freelancers, Music Lessons, Fitness & Dance",
   description: "Find Winnipeg freelancers, creative professionals, music teachers, tutors, fitness coaches, dance instructors and wellness providers. Request a service or apply to offer your skills.",
   keywords: ["Winnipeg freelancers", "freelance services Winnipeg", "music lessons Winnipeg", "guitar lessons Winnipeg", "piano lessons Winnipeg", "tutoring Winnipeg", "fitness coach Winnipeg", "dance lessons Winnipeg", "meditation Winnipeg", "skills coaching Winnipeg"],
+  alternates: { canonical: "/freelance" },
   openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Freelancers, Lessons & Coaching | STONE & SIGNAL", description: "Discover creative freelancers, music lessons, tutoring, fitness, dance and wellness providers in Winnipeg." },
   twitter: { card: "summary", title: "Winnipeg Freelancers, Lessons & Coaching | STONE & SIGNAL", description: "Discover creative freelancers, music lessons, tutoring, fitness, dance and wellness providers in Winnipeg." },
 };
