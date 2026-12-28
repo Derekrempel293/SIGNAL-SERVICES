@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Winnipeg Marketing, Branding & Web Design Services",
   description: "Explore branding, graphic design, website development, social media marketing, advertising campaigns and lead-generation services for Winnipeg businesses.",
   keywords: ["Winnipeg marketing agency", "Winnipeg web design", "branding Winnipeg", "graphic design Winnipeg", "social media marketing Winnipeg", "advertising Winnipeg", "lead generation Winnipeg"],
+  alternates: { canonical: "/media" },
   openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Marketing, Branding & Web Design | STONE & SIGNAL", description: "Branding, websites, advertising, social media and creative services for Winnipeg businesses." },
   twitter: { card: "summary", title: "Winnipeg Marketing, Branding & Web Design | STONE & SIGNAL", description: "Branding, websites, advertising, social media and creative services for Winnipeg businesses." },
 };
