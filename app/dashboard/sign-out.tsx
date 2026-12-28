@@ -1,7 +1,9 @@
 "use client";
 
-import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth/client";
 
 export default function SignOutButton() {
-  return <button className="button secondaryButton" type="button" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Sign out</button>;
+  const router = useRouter();
+  return <button className="button secondaryButton" type="button" onClick={async () => { await authClient.signOut(); router.push("/"); router.refresh(); }}>Sign out</button>;
 }
