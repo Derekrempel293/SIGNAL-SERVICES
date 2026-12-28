@@ -1,6 +1,7 @@
 name: Prepare Cloudflare secondary configuration
 
 on:
+  workflow_dispatch:
   push:
     branches: [cloudflare-secondary-prep]
     paths:
