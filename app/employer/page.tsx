@@ -17,7 +17,7 @@ export default async function EmployerPage(){
  sql`SELECT a.id::text,j.title AS job_title,a.applicant_name,a.applicant_email,a.applicant_phone,a.message,a.status,a.created_at::text FROM public.job_applications a JOIN public.job_listings j ON j.id=a.job_id WHERE lower(j.employer_email)=${email} ORDER BY a.created_at DESC LIMIT 100`
  ]) as [Job[],Application[]];
  }catch(e){console.error("Employer dashboard failed",e);failed=true}
- return <main><nav className="nav wrap"><a className="brand brandLockup" href="/"><img src="/signal-services-mark.svg" alt=""/><span className="brandWords">SIGNAL <b>SERVICES</b></span></a><div className="navlinks"><Link href="/jobs">Browse jobs</Link><SignOutButton/></div></nav>
+ return <main className="employerWorkspace"><nav className="nav wrap"><a className="brand brandLockup" href="/"><img src="/signal-services-mark.svg" alt=""/><span className="brandWords">SIGNAL <b>SERVICES</b></span></a><div className="navlinks"><Link href="/jobs">Browse jobs</Link><SignOutButton/></div></nav>
  <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">EMPLOYER WORKSPACE</div><h1>Your hiring<br/><em>dashboard.</em></h1><p>Signed in as {data.user.email}. Jobs posted with this email appear here.</p></div></section>
  <section className="wrap adminContent"><div className="dashboardActions"><Link className="button primary" href="/jobs/post">Post another job ↗</Link><Link className="textlink" href="/account">Account</Link></div>
  {failed?<div className="emptyState"><h3>Dashboard temporarily unavailable.</h3><p>Please try again later.</p></div>:<>
