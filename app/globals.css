@@ -702,3 +702,22 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 @media(prefers-reduced-motion:reduce){
  .divisionCardImage,.freelanceExperience .freelanceArtCard img{transition:none!important}
 }
+
+
+/* Cinematic STONE & SIGNAL five-division photography */
+.divisionChoicesFive .divisionCard{position:relative;isolation:isolate;overflow:hidden;min-height:560px;padding:30px 32px 28px}
+.divisionChoicesFive .divisionCardImage{position:absolute;z-index:-1;inset:0 0 auto;width:100%;height:238px;display:block;object-fit:cover;object-position:center 38%;filter:brightness(.62) saturate(.72) contrast(1.12);transform:scale(1.01)}
+.divisionChoicesFive .divisionCard::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:238px;background:linear-gradient(0deg,rgba(8,10,12,.92) 0%,rgba(8,10,12,.28) 48%,rgba(8,10,12,.08) 100%);pointer-events:none}
+.divisionChoicesFive .divisionCard>*:not(.divisionCardImage){position:relative;z-index:1}
+.divisionChoicesFive .divisionCardImage+.divisionEyebrow{margin-top:238px}
+.divisionChoicesFive .divisionCard h2{text-shadow:0 2px 16px rgba(0,0,0,.34)}
+.divisionChoicesFive .staffingCard .divisionCardImage{object-position:center 44%;filter:brightness(.58) saturate(.7) contrast(1.16)}
+.divisionChoicesFive .servicesCard .divisionCardImage{object-position:center 42%;filter:brightness(.56) saturate(.72) contrast(1.12)}
+.divisionChoicesFive .mediaCard .divisionCardImage{object-position:center 40%;filter:brightness(.58) saturate(.8) contrast(1.12)}
+.divisionChoicesFive .mobilityCard .divisionCardImage{object-position:center 44%;filter:brightness(.58) saturate(.78) contrast(1.12)}
+.divisionChoicesFive .freelanceCard .divisionCardImage{object-position:center 42%;filter:brightness(.58) saturate(.72) contrast(1.12)}
+@media(max-width:760px){
+ .divisionChoicesFive .divisionCard{min-height:535px;padding:24px}
+ .divisionChoicesFive .divisionCardImage,.divisionChoicesFive .divisionCard::before{height:215px}
+ .divisionChoicesFive .divisionCardImage+.divisionEyebrow{margin-top:215px}
+}
