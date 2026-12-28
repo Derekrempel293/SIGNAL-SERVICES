@@ -343,3 +343,10 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .freelanceTheme .newDivisionTiles article{background:#211638;border-color:#54366f}
 .freelanceTheme .newDivisionSections>h2 em{color:#c9a6ff}
 @media(max-width:700px){.newDivisionHero{padding-top:62px;padding-bottom:58px}.newDivisionTiles{grid-template-columns:1fr}.newDivisionSections{padding-top:48px}.divisionCrossLinks span{width:100%}}
+
+.newDivisionActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.newDivisionActions a,.freelanceTheme .newDivisionTiles article>a{display:inline-flex;align-items:center;gap:10px;color:#f4edff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #9d79c7;padding:12px 15px;border-radius:4px}
+.freelanceTheme .newDivisionTiles article>a{margin-top:15px;padding:9px 11px;color:#e8d9ff;border-color:#76529b}
+.freelanceTheme .newDivisionTiles article{display:flex;flex-direction:column;align-items:flex-start}
+.freelanceTheme .newDivisionTiles article p{flex:1}
+@media(max-width:700px){.newDivisionActions{flex-direction:column;align-items:flex-start}}
