@@ -56,6 +56,15 @@ Use Node.js 22 or later and a clean working tree.
 
    The command requires Cloudflare authentication. Do not put an API token in source control, a README, a chat message, or a committed `.env` file.
 
+## CI build observations (2026-12-28)
+
+The latest compatibility workflow completed successfully on commit `a64ef2037b8a42143fe5a5d0248f80a8fdce9010`. Its logs also show two limitations that must not be mistaken for successful live integration tests:
+
+- The ordinary Next.js build attempted to fetch jobs and service listings using the deliberately unreachable CI-only Neon placeholder and logged connection-refused errors. The build continued and completed. This confirms the build tolerates an unavailable database during static generation; it does **not** validate live listing data or Neon connectivity.
+- vinext classified several routes as unknown because its current static analysis cannot identify all dynamic API usage (such as `headers()` and `cookies()`). Treat those routes as requiring explicit deployed-preview tests, not as statically verified.
+
+The Cloudflare Worker bundle build itself completed. It emitted non-fatal ineffective-dynamic-import warnings from vinext. No Worker was deployed and no live Cloudflare runtime behavior was exercised by this workflow.
+
 ## Runtime-specific checks for this application
 
 The Stripe webhook and readiness routes no longer force `runtime = "nodejs"`; vinext runs their server code in the Cloudflare Workers runtime. This avoids advertising a separate Node.js runtime that Workers does not provide. The Stripe SDK still needs a real Worker test: removing the runtime override does not prove every Node API it uses is available. Verify the webhook signature flow on the deployed preview before relying on it.
