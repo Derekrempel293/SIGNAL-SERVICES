@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { id:"rides", number:"01", title:"Passenger rides", detail:"Airport transfers, appointments, business travel and local trip enquiries. Passenger trips are not bookable until all operating requirements are confirmed.", category:"Passenger ride enquiry", image:"https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=1000&q=82", alt:"Executive passenger vehicle" },
+  { id:"rides", number:"01", title:"Passenger rides", detail:"Airport transfers, appointments, business travel and local trip enquiries. Passenger trips are not bookable until all operating requirements are confirmed.", category:"Passenger ride enquiry", image:"https://images.pexels.com/photos/36377051/pexels-photo-36377051.jpeg?auto=compress&cs=tinysrgb&w=1000", alt:"Professional chauffeur in a dark suit standing beside a black executive SUV" },
   { id:"delivery", number:"02", title:"Packages & delivery", detail:"Local parcel runs, store pickups and business deliveries. Tell us what needs to move and where it needs to go.", category:"Moving & delivery", image:"https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=82", alt:"Delivery truck on the road" },
   { id:"moving", number:"03", title:"Furniture & moving", detail:"Furniture pickups, larger purchases, cargo van requests and local moving enquiries.", category:"Moving & delivery", image:"https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=1000&q=82", alt:"Moving boxes prepared for transport" },
 ];
