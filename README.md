@@ -50,7 +50,7 @@ Run the SQL files against the intended Neon branch, in dependency order. Review 
 8. `db/migrations/004_stripe_job_payments.sql`
 9. `db/migrations/005_allow_bundle_checkout_sessions.sql`
 
-Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The fifth migration replaces a unique checkout-session index with a non-unique index because one Stripe Checkout Session can pay for several job listings. Confirm it has been applied to the same database used by the deployed app before enabling multi-listing purchases.
+Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The Stripe payment migrations add payment tracking and ensure the checkout-session lookup index is non-unique, because one Stripe Checkout Session can pay for several job listings. Apply both payment migrations to the same database used by the deployed app before enabling multi-listing purchases.
 
 The application also expects the Neon Auth managed schema and the public provider/service tables described in `db/schema.sql`.
 
