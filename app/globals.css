@@ -721,3 +721,63 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
  .divisionChoicesFive .divisionCardImage,.divisionChoicesFive .divisionCard::before{height:215px}
  .divisionChoicesFive .divisionCardImage+.divisionEyebrow{margin-top:215px}
 }
+
+
+/* Complete the cinematic photo treatment across every division gallery */
+.staffingProfessionalExperience .directoryHeroPhoto,
+.staffingProfessionalExperience .staffingWorkplaceGrid img,
+.servicesTradesExperience .directoryHeroPhoto,
+.servicesTradesExperience .servicesTradePhoto img,
+.mediaExperience .mediaHeroImage img,
+.mediaExperience .mediaMosaicCard img,
+.mediaExperience .mediaReelBand>img,
+.mobilityExperience .mobilityHeroVisual img,
+.mobilityExperience .mobilityServiceImage img,
+.mobilityExperience .mobilityFleetImages img,
+.freelanceExperience .freelanceHeroArt img,
+.freelanceExperience .freelanceArtCard img {
+  filter:grayscale(.28) saturate(.78) contrast(1.2) brightness(.76) sepia(.06);
+  transition:filter .55s ease, transform .65s ease;
+}
+.mediaExperience .mediaMosaicCard,
+.mediaExperience .mediaHeroImage,
+.mediaExperience .mediaReelBand,
+.mobilityExperience .mobilityServiceImage,
+.mobilityExperience .mobilityFleetImages figure,
+.freelanceExperience .freelanceArtCard,
+.staffingProfessionalExperience .staffingWorkplaceGrid article,
+.servicesTradesExperience .servicesTradeCard {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.mediaExperience .mediaMosaicCard:after,
+.mediaExperience .mediaHeroImage:after,
+.mediaExperience .mediaReelBand:after,
+.mobilityExperience .mobilityServiceImage:after,
+.mobilityExperience .mobilityFleetImages figure:after,
+.freelanceExperience .freelanceArtCard:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgba(8,12,16,.28),transparent 42%,rgba(255,106,42,.12));
+  mix-blend-mode:multiply;
+}
+.mediaExperience .mediaMosaicCard:hover img,
+.freelanceExperience .freelanceArtCard:hover img {
+  filter:grayscale(.08) saturate(.9) contrast(1.22) brightness(.88);
+}
+.mobilityExperience .mobilityServiceImage img,
+.mobilityExperience .mobilityFleetImages img,
+.mediaExperience .mediaMosaicCard img,
+.mediaExperience .mediaReelBand>img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media(prefers-reduced-motion:reduce){
+  .mediaExperience img,.mobilityExperience img,.staffingProfessionalExperience img,.servicesTradesExperience img,.freelanceExperience img{transition:none!important}
+}
