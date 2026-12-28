@@ -31,19 +31,27 @@ export async function POST(request: NextRequest) {
     }
     try {
       const sql = neon(databaseUrl);
-      const updated = await sql`
-        UPDATE public.job_listings
-        SET payment_status = 'paid',
-            stripe_payment_intent_id = ${typeof session.payment_intent === "string" ? session.payment_intent : null},
-            status = CASE WHEN status = 'paused' THEN 'open' ELSE status END,
-            updated_at = now()
+      const result = await sql`
+        WITH newly_paid AS (
+          UPDATE public.job_listings
+          SET payment_status = 'paid',
+              stripe_payment_intent_id = ${typeof session.payment_intent === "string" ? session.payment_intent : null},
+              status = CASE WHEN status = 'paused' THEN 'open' ELSE status END,
+              updated_at = now()
+          WHERE stripe_checkout_session_id = ${session.id}
+            AND lower(employer_email) = lower(${email})
+            AND payment_status = 'unpaid'
+          RETURNING id
+        )
+        SELECT count(*)::int AS paid_count
+        FROM public.job_listings
         WHERE stripe_checkout_session_id = ${session.id}
           AND lower(employer_email) = lower(${email})
-          AND payment_status IN ('unpaid', 'paid')
-        RETURNING id
+          AND payment_status = 'paid'
       `;
-      if (updated.length !== count) {
-        console.error("Paid listing bundle fulfillment count mismatch", { expected: count, updated: updated.length });
+      const paidCount = Number(result[0]?.paid_count ?? 0);
+      if (paidCount !== count) {
+        console.error("Paid listing bundle fulfillment count mismatch", { expected: count, paid: paidCount });
         return NextResponse.json({ error: "Could not verify all paid listings." }, { status: 500 });
       }
     } catch (error) {
