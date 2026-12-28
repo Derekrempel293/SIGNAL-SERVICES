@@ -7,10 +7,10 @@ The division landing pages use editorial stock photography served from the Unspl
 - Employers & Staffing: construction/worksite image in the home division card and jobs hero.
 - Services & Customers: professional cleaning image in the home division card and services hero.
 - Media & Advertising: camera/photography image in the home division card and media hero.
-- Mobility & Delivery: urban bicycle courier image in the home division card and mobility hero.
+- Mobility & Delivery: cinematic chauffeur beside a black executive SUV in the home division card and passenger-rides service card; a separate delivery cyclist and commercial vehicle gallery keeps delivery imagery distinct. The chauffeur photo is illustrative, not a confirmed STONE & SIGNAL driver or fleet.
 - Freelance, Skills & Lifestyle: musician image in the home division card and freelance hero.
 
-## Source and licensing notes
+## Additional editorial asset\n\n- Professional chauffeur beside a black executive SUV — Pexels image: https://images.pexels.com/photos/36377051/pexels-photo-36377051.jpeg. Used to establish a premium, tailored-noir passenger-transport visual. Confirm the source page and applicable Pexels license before production launch. The person and vehicle are illustrative, not actual staff, providers or fleet.\n\n## Source and licensing notes
 
 The current Unsplash-hosted image assets are served from `images.unsplash.com` and should remain subject to the applicable Unsplash License. Relevant verified free Unsplash photo pages used for the visual direction:
 
