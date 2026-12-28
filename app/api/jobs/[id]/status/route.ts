@@ -20,10 +20,12 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     const rows = await sql`
       UPDATE public.job_listings
       SET status = ${body.status}, updated_at = now()
-      WHERE id = ${id}::uuid AND lower(employer_email) = ${data.user.email.toLowerCase()}
+      WHERE id = ${id}::uuid
+        AND lower(employer_email) = ${data.user.email.toLowerCase()}
+        AND payment_status = 'paid'
       RETURNING id
     `;
-    if (!rows.length) return NextResponse.json({ error: "Listing not found for this account." }, { status: 404 });
+    if (!rows.length) return NextResponse.json({ error: "Listing not found or payment has not been completed." }, { status: 404 });
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Job status update failed:", error);
