@@ -3,10 +3,6 @@ import { Pool } from "pg";
 
 const connectionString = process.env.DATABASE_URL;
 
-if (!connectionString) {
-  throw new Error("DATABASE_URL is required to use authentication.");
-}
-
 const pool = new Pool({ connectionString, max: 5, idleTimeoutMillis: 10_000 });
 
 export const auth = betterAuth({
