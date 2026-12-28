@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Winnipeg Rides, Local Delivery & Moving Services",
   description: "Explore the STONE & SIGNAL mobility concept for passenger transportation, local package delivery, furniture transport, cargo vans and moving services in Winnipeg.",
   keywords: ["Winnipeg transportation", "Winnipeg local delivery", "package delivery Winnipeg", "furniture delivery Winnipeg", "moving truck Winnipeg", "cargo van Winnipeg", "rides Winnipeg"],
+  alternates: { canonical: "/mobility" },
   openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Mobility & Delivery Enquiries | STONE & SIGNAL", description: "Explore local delivery and moving enquiries in Winnipeg. Passenger transport remains early access and is not yet bookable." },
   twitter: { card: "summary", title: "Winnipeg Mobility & Delivery Enquiries | STONE & SIGNAL", description: "Explore local delivery and moving enquiries in Winnipeg. Passenger transport remains early access and is not yet bookable." },
 };
