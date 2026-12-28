@@ -6,6 +6,12 @@ import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 const PRICE_PER_LISTING_CENTS = 1500;
 
+function isValidDateOnly(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
 export async function POST(request: NextRequest) {
   if (Number(request.headers.get("content-length") ?? 0) > 16_000)
     return NextResponse.json({ error: "The posting is too large." }, { status: 413 });
@@ -31,8 +37,8 @@ export async function POST(request: NextRequest) {
       !Number.isInteger(openings) || openings<1 || openings>100 ||
       !Number.isInteger(postingCount) || postingCount<1 || postingCount>100 ||
       (scheduleType === "weekly" && postingCount !== 1) ||
-      (startDate && !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) ||
-      (endDate && !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) ||
+      (startDate && !isValidDateOnly(startDate)) ||
+      (endDate && !isValidDateOnly(endDate)) ||
       (startDate && endDate && endDate<startDate) || body.consent!=="yes")
     return NextResponse.json({ error: "Please check the required fields. Weekly opportunities use one listing; daily shifts can use 1–100 listings." }, { status: 400 });
 
