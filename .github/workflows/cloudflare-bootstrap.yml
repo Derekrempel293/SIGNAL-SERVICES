@@ -1,0 +1,88 @@
+name: Prepare Cloudflare secondary configuration
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloudflare-secondary-prep]
+    paths:
+      - ".github/workflows/cloudflare-bootstrap.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloudflare-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out Cloudflare preparation branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-secondary-prep
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install current application dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify current Next.js build
+        run: npm run build
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          NEXT_PUBLIC_SITE_URL: https://example.com
+
+      - name: Verify vinext compatibility
+        run: npx --yes vinext check
+
+      - name: Generate Cloudflare Workers configuration
+        run: npx --yes vinext init --platform=cloudflare --name=signal-services-secondary --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none --image-optimization=none
+
+      - name: Include generated Cloudflare types in TypeScript
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const file = "tsconfig.json";
+            const config = JSON.parse(fs.readFileSync(file, "utf8"));
+            config.include ??= [];
+            if (!config.include.includes(".cloudflare/types")) config.include.push(".cloudflare/types");
+            fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
+          '
+
+      - name: Re-verify existing Next.js build after setup
+        run: npm run build
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          NEXT_PUBLIC_SITE_URL: https://example.com
+
+      - name: Verify Cloudflare Worker build
+        run: npm run build:vinext
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          NEXT_PUBLIC_SITE_URL: https://signal-services-secondary.workers.dev
+
+      - name: Commit Cloudflare-only configuration to preparation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json vite.config.ts cloudflare.config.ts tsconfig.json .gitignore
+          if git diff --cached --quiet; then
+            echo "No Cloudflare configuration changes to commit."
+            exit 0
+          fi
+          git diff --cached --check
+          git commit -m "Prepare isolated Cloudflare Workers deployment"
+          git push origin HEAD:cloudflare-secondary-prep
