@@ -183,3 +183,14 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .authTextButton,.authContent a{color:#f19a5a}.emptyIcon{color:#ed8740}
 .footer{border-top:1px solid #34383b}
 @media(max-width:700px){.nav{background:transparent}.navlinks{gap:12px}.heroActions .textlink{color:#e6e0d5}.brandLockup img{width:36px;height:36px}.brandWords{font-size:13px}}
+
+/* Local jobs marketplace */
+.jobListingGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.jobCard{display:flex;flex-direction:column;min-height:100%}
+.jobCard h3{margin:15px 0 9px}
+.jobCard>p{line-height:1.7;white-space:pre-line;flex:1}
+.jobSchedule{color:#f3a16a;font-size:10px;font-weight:800;letter-spacing:.1em}
+.jobDetails{display:flex;gap:18px;flex-wrap:wrap;color:#c2b9ad;font-size:12px;margin:15px 0}
+.jobDetails span:first-child{color:#f0a06a}
+.jobBetaNote{padding:14px 16px;border:1px solid #7a4b2c;background:#2a211c;color:#f4c39e!important;font-size:13px}
+@media(max-width:700px){.jobListingGrid{grid-template-columns:1fr}}
