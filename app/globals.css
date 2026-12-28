@@ -254,3 +254,28 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .jobsMarketplace .footer,.employerWorkspace .footer{color:#aeb9ae}
 .jobsMarketplace .footer p,.jobsMarketplace .footer small,.employerWorkspace .footer p,.employerWorkspace .footer small{color:#89968b}
 @media(max-width:700px){.jobsMarketplace .navlinks,.employerWorkspace .navlinks{gap:12px}}
+
+/* Two intentionally separate marketplace experiences */
+.divisionHome{min-height:100vh;background:#10151a;color:#f2eee6;padding-bottom:28px}
+.divisionHeader{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343a40}
+.divisionTag,.divisionFooter{font-size:10px;letter-spacing:.14em;color:#a7a39b}
+.divisionIntro{padding:74px 0 38px}.divisionIntro h1{font-size:clamp(42px,6vw,66px);line-height:1.04;margin:18px 0}.divisionIntro h1 em{color:#e97827;font-style:normal}.divisionIntro p{max-width:570px;color:#b8b6b0;line-height:1.8;font-size:14px}
+.divisionChoices{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:68px}
+.divisionCard{padding:34px;min-height:430px;display:flex;flex-direction:column;border:1px solid}
+.divisionCard h2{font-size:clamp(34px,4vw,48px);line-height:1.08;margin:20px 0 12px}.divisionCard h2 em{font-style:normal}
+.divisionCard>p{font-size:13px;line-height:1.8;max-width:440px}
+.staffingCard{background:#080a09;border-color:#604027;color:#f4eee5}.staffingCard .divisionEyebrow{color:#f28a42}.staffingCard h2 em{color:#ef7928}.staffingCard>p{color:#c6bdb4}
+.servicesCard{background:#68737e;border-color:#87919a;color:#fff}.servicesCard .divisionEyebrow{color:#e1e7ec}.servicesCard h2 em{color:#d8e0e6}.servicesCard>p{color:#eef1f3}
+.divisionEyebrow{font-size:10px;font-weight:800;letter-spacing:.16em}
+.divisionPills{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 24px}.divisionPills span{font-size:10px;padding:7px 9px;border-radius:2px}.staffingCard .divisionPills span{background:#1b1b18;border:1px solid #4b3929;color:#e9d6c5}.servicesCard .divisionPills span{background:#596570;border:1px solid #a8b2bb;color:#fff}
+.divisionButton{margin-top:auto;display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:800;font-size:13px;padding:15px 17px}.staffingCard .divisionButton{background:#ed792b;color:#14110e}.servicesCard .divisionButton{background:#e8edf0;color:#303a43}
+.divisionCard>small{font-size:10px;margin-top:12px;opacity:.7}
+.divisionFooter{display:flex;justify-content:space-between;gap:15px;padding-top:20px;border-top:1px solid #343a40}
+.jobsMarketplace{background:#080a09!important;color:#f4eee6!important}.jobsMarketplace .nav{background:#080a09}.jobsMarketplace .brandWords{color:#f4eee6!important}.jobsMarketplace .brandWords b{color:#ed792b!important}
+.jobsMarketplace .directoryHero{background:linear-gradient(130deg,#171a18,#080a09);border-block:1px solid #33271e}.jobsMarketplace .directoryHero .eyebrow{color:#ed792b}.jobsMarketplace .directoryHero h1 em{color:#ed792b}.jobsMarketplace .primary{background:#ed792b;color:#17110c}
+.industryBand{background:#111512;border-bottom:1px solid #2b302b;padding:22px 0}.industryLabel{font-size:10px;font-weight:800;letter-spacing:.16em;color:#ed8a47;margin-bottom:12px}.industryChips{display:flex;flex-wrap:wrap;gap:8px}.industryChips span{border:1px solid #47382c;background:#191a17;color:#e8ddd2;padding:8px 10px;font-size:11px}
+.servicesMarketplace{background:#e8ebee!important;color:#26313a!important;min-height:100vh}.servicesMarketplace .nav{background:#e8ebee}.servicesMarketplace .brand,.servicesMarketplace .brandWords{color:#26313a!important}.servicesMarketplace .brandWords b{color:#596875!important}.servicesMarketplace .navlinks a{color:#33414b}.servicesMarketplace .navcta{background:#d9dfe4;border-color:#9ca8b1;color:#26313a}
+.servicesMarketplace .directoryHero{background:linear-gradient(130deg,#687581,#4d5964);color:#fff}.servicesMarketplace .directoryHero .eyebrow{color:#e4e9ed}.servicesMarketplace .directoryHero h1,.servicesMarketplace .directoryHero h1 em{color:#fff}.servicesMarketplace .directoryHero p{color:#e4e9ed}
+.servicesMarketplace .directoryContent{color:#26313a}.servicesMarketplace .muted,.servicesMarketplace .resultCount{color:#586875}.servicesMarketplace .listingCard,.servicesMarketplace .directoryTools,.servicesMarketplace .emptyState{background:#f7f8f9;color:#26313a;border:1px solid #c8d0d6}.servicesMarketplace .listingCard h3{color:#26313a}.servicesMarketplace .listingCard>p,.servicesMarketplace .listingBottom small,.servicesMarketplace .emptyState p{color:#5f6c76}.servicesMarketplace .listingBottom,.servicesMarketplace .listingContact{border-color:#d3d9de}.servicesMarketplace .listingContact{color:#435866}.servicesMarketplace .directoryTools input,.servicesMarketplace .directoryTools select{background:#fff;color:#26313a;border:1px solid #b9c4cc}
+.servicesMarketplace .footer{border-color:#c4ccd2}.servicesMarketplace .footer p,.servicesMarketplace .footer small{color:#5f6c76}
+@media(max-width:760px){.divisionChoices{grid-template-columns:1fr}.divisionIntro{padding-top:48px}.divisionCard{min-height:390px;padding:25px}.divisionFooter{flex-wrap:wrap}.divisionTag{font-size:8px}}
