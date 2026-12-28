@@ -14,7 +14,7 @@ const industries=["Construction & Trades","Warehousing & Logistics","Manufacturi
 const workplacePhotos=[
  {title:"Skilled trades & construction",image:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=82",alt:"Professional construction tradespeople working on a building site"},
  {title:"Warehouse & logistics",image:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=82",alt:"Organized warehouse and logistics operation"},
- {title:"Professional workplaces",image:"https://images.unsplash.com/photo-1521737711867-e3b97375b481?auto=format&fit=crop&w=900&q=82",alt:"Coworkers collaborating in a professional workplace"},
+ {title:"Leadership & professional teams",image:"https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=82",alt:"Confident business professional in a tailored dark suit"},
 ];
 export default async function JobsPage() {
  const jobs=await getJobListings();
