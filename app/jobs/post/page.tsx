@@ -34,5 +34,5 @@ export default function PostJobPage() {
  <label className="honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label>
  <button className="button primary" type="submit" disabled={status==="sending"}>{status==="sending"?"Opening secure checkout…":`Continue to payment — $${total.toFixed(2)} CAD`} <span>↗</span></button>
  {message?<p className="formMessage error" role="status">{message}</p>:null}
- </form></section><footer className="wrap footer"><a className="brand" href="/">STONE<span> &amp; SIGNAL</span></a><p>Local connections. Work that gets done.</p></footer></main>;
+ </form></section><footer className="wrap footer"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><p>Local connections. Work that gets done.</p></footer></main>;
 }
