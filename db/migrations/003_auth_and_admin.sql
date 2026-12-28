@@ -1,57 +1,9 @@
--- SIGNAL SERVICES: Better Auth + restricted admin workspace.
--- Run this migration in the Neon SQL Editor after selecting the production database.
+-- SIGNAL SERVICES: provider/admin intake tables and API rate-limit storage.
+-- Authentication is provided by Neon Managed Better Auth in the neon_auth schema.
+-- Do not create a second Better Auth user/session/account schema in public.
+-- Run this migration against the intended Neon branch after reviewing the target.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
-CREATE TABLE IF NOT EXISTS "user" (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  email TEXT NOT NULL UNIQUE,
-  "emailVerified" BOOLEAN NOT NULL DEFAULT FALSE,
-  image TEXT,
-  role TEXT NOT NULL DEFAULT 'customer' CHECK (role IN ('customer', 'provider', 'admin')),
-  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS "session" (
-  id TEXT PRIMARY KEY,
-  "expiresAt" TIMESTAMP NOT NULL,
-  token TEXT NOT NULL UNIQUE,
-  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  "ipAddress" TEXT,
-  "userAgent" TEXT,
-  "userId" TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE
-);
-CREATE INDEX IF NOT EXISTS idx_session_user_id ON "session"("userId");
-
-CREATE TABLE IF NOT EXISTS "account" (
-  id TEXT PRIMARY KEY,
-  "accountId" TEXT NOT NULL,
-  "providerId" TEXT NOT NULL,
-  "userId" TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
-  "accessToken" TEXT,
-  "refreshToken" TEXT,
-  "idToken" TEXT,
-  "accessTokenExpiresAt" TIMESTAMP,
-  "refreshTokenExpiresAt" TIMESTAMP,
-  scope TEXT,
-  password TEXT,
-  "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-CREATE INDEX IF NOT EXISTS idx_account_user_id ON "account"("userId");
-
-CREATE TABLE IF NOT EXISTS "verification" (
-  id TEXT PRIMARY KEY,
-  identifier TEXT NOT NULL,
-  value TEXT NOT NULL,
-  "expiresAt" TIMESTAMP NOT NULL,
-  "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  "updatedAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-CREATE INDEX IF NOT EXISTS idx_verification_identifier ON "verification"(identifier);
 
 CREATE TABLE IF NOT EXISTS provider_applications (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
