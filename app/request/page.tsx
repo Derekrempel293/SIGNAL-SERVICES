@@ -30,7 +30,7 @@ export default function RequestPage() {
     } catch (error) { setStatus("error"); setMessage(error instanceof Error ? error.message : "Please try again later."); }
   }
   return <main>
-    <nav className="nav wrap"><a className="brand brandLockup" href="/"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Browse services</a><a href="/freelance">Freelance &amp; Skills</a><a href="/mobility">Mobility</a><a className="navcta" href="/join">Join as a provider</a></div></nav>
+    <nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Browse services</a><a href="/freelance">Freelance &amp; Skills</a><a href="/mobility">Mobility</a><a className="navcta" href="/join">Join as a provider</a></div></nav>
     <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">TELL US WHAT YOU NEED</div><h1>Describe the job.<br/><em>Find your help.</em></h1><p>Share a few details about the service, lesson or project you need. This sends a request for review; it is not yet a confirmed booking or a guarantee that a provider is available.</p></div></section>
     <section className="wrap joinContent">
       <div className="joinIntro"><div className="eyebrow muted">CUSTOMER REQUEST</div><h2>Start with the <em>details.</em></h2><p>Include the type of work, your general area and your preferred timing. Do not include payment card details, passwords or other sensitive information.</p></div>
