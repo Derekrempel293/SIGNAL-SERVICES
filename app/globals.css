@@ -914,3 +914,33 @@ a{transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
   .divisionHome .divisionIntro h1{font-size:clamp(42px,13vw,64px)}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Division-specific cyberpunk composition — keep each portal unmistakably its own */
+.staffingProfessionalExperience .staffingProfessionalHero .wrap{max-width:1240px}
+.staffingProfessionalExperience .staffingHeroActions a:first-child{background:linear-gradient(110deg,#ff762e,#ff9b50);color:#101014;border:1px solid #ffc08c;box-shadow:0 0 24px #ff762e38}
+.staffingProfessionalExperience .staffingWorkplaceGrid article{border-left:2px solid #ff762e!important}
+.servicesTradesExperience .servicesTradesHero .wrap{max-width:1180px}
+.servicesTradesExperience .servicesTradeShowcase{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.6fr);gap:clamp(28px,5vw,76px);align-items:start}
+.servicesTradesExperience .servicesTradeIntro{position:sticky;top:110px}
+.servicesTradesExperience .servicesTradeCard{border-bottom:2px solid #62d8ed!important}
+.mediaExperience .mediaHero{position:relative}
+.mediaExperience .mediaHero:before{content:"";position:absolute;left:0;top:8%;bottom:8%;width:2px;background:linear-gradient(transparent,#63a9ff, #c28aff,transparent);box-shadow:0 0 20px #63a9ff88}
+.mediaExperience .mediaMosaicCard:nth-child(3n+1){border-radius:2px 26px 2px 2px}
+.mediaExperience .mediaMosaicCard:nth-child(3n+2){border-radius:2px}
+.mediaExperience .mediaMosaicCard:nth-child(3n){border-radius:2px 2px 26px 2px}
+.mobilityExperience .mobilityHero{position:relative}
+.mobilityExperience .mobilityHeroVisual{border:1px solid #83f0b055;box-shadow:0 0 0 8px #83f0b00a,0 24px 70px #000a}
+.mobilityExperience .mobilityServiceCard{border-top:2px solid #83f0b0!important}
+.mobilityExperience .mobilityFleetStrip{background:linear-gradient(105deg,#0b1715,#101a20)!important}
+.freelanceExperience .freelanceHeroArt{filter:drop-shadow(0 24px 55px #0009)}
+.freelanceExperience .freelanceArtCard:nth-child(4n+1){border-radius:24px 2px 2px 2px}
+.freelanceExperience .freelanceArtCard:nth-child(4n+2){border-radius:2px 24px 2px 2px}
+.freelanceExperience .freelanceArtCard:nth-child(4n+3){border-radius:2px 2px 2px 24px}
+.freelanceExperience .freelanceArtCard:nth-child(4n){border-radius:2px 2px 24px 2px}
+.divisionHome .divisionCard{border-radius:3px 18px 3px 3px!important}
+.divisionHome .divisionCard:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--division-accent),transparent 75%);opacity:.9}
+@media(max-width:850px){
+ .servicesTradesExperience .servicesTradeShowcase{display:block}
+ .servicesTradesExperience .servicesTradeIntro{position:static;margin-bottom:28px}
+}
