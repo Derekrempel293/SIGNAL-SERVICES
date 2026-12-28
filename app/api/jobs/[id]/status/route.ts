@@ -15,6 +15,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) return NextResponse.json({ error: "Database unavailable." }, { status: 503 });
   const { id } = await params;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return NextResponse.json({ error: "Invalid ID." }, { status: 400 });
   try {
     const sql = neon(connectionString);
     const rows = await sql`
