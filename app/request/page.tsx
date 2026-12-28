@@ -46,6 +46,6 @@ export default function RequestPage() {
         {message ? <p className={status === "success" ? "formMessage success" : "formMessage error"} role="status">{message}</p> : null}
       </form>
     </section>
-    <footer className="wrap footer"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><p>Local connections. Work that gets done.</p><small>© {new Date().getFullYear()} STONE &amp; SIGNAL</small></footer>
+    <footer className="wrap footer"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><p>Local connections. Work that gets done.</p><small>© {new Date().getFullYear()} STONE &amp; SIGNAL</small></footer>
   </main>;
 }
