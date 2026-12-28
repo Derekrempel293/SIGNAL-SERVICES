@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
       (startDate && endDate && endDate<startDate) || body.consent!=="yes")
     return NextResponse.json({ error: "Please check the required fields. Weekly opportunities use one listing; daily shifts can use 1–100 listings." }, { status: 400 });
 
-  const sessionIdPlaceholder = "pending";
+  const draftIds: string[] = [];
   try {
     const rate=await consumeSubmissionLimit("job-posting",getRequestIp(request.headers),3);
     if (!rate.allowed) return NextResponse.json({error:"Too many postings. Please wait a minute and try again."},{status:429,headers:{"Retry-After":String(rate.retryAfterSeconds)}});
@@ -49,32 +49,32 @@ export async function POST(request: NextRequest) {
       FROM generate_series(1, ${postingCount})
       RETURNING id::text AS id
     `;
-    if (inserted.length !== postingCount) throw new Error("Could not prepare all listing drafts.");
+    draftIds.push(...inserted.map(row=>String(row.id)));
+    if (draftIds.length !== postingCount) throw new Error("Could not prepare all listing drafts.");
     const stripe = new Stripe(stripeSecret);
     const origin = new URL(request.url).origin;
     const totalCents = PRICE_PER_LISTING_CENTS * postingCount;
     const session = await stripe.checkout.sessions.create({
       mode: "payment", currency: "cad",
-      line_items: [{
-        quantity: postingCount,
-        price_data: {
-          currency: "cad", unit_amount: PRICE_PER_LISTING_CENTS,
-          product_data: {
-            name: `STONE & SIGNAL — ${postingCount === 1 ? "Job Listing" : "Job Listing Bundle"}`,
-            description: `${postingCount} listing${postingCount === 1 ? "" : "s"} at $15.00 CAD each.`,
-          },
-        },
-      }],
+      line_items: [{ quantity: postingCount, price_data: {
+        currency: "cad", unit_amount: PRICE_PER_LISTING_CENTS,
+        product_data: { name: `STONE & SIGNAL — ${postingCount === 1 ? "Job Listing" : "Job Listing Bundle"}`,
+          description: `${postingCount} listing${postingCount === 1 ? "" : "s"} at $15.00 CAD each.` },
+      }}],
       customer_email: employerEmail,
-      client_reference_id: String(inserted[0].id),
+      client_reference_id: draftIds[0],
       metadata: { postingCount: String(postingCount), employerEmail, totalCents: String(totalCents) },
       success_url: `${origin}/jobs/post/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/jobs/post?payment=cancelled`,
     });
-    await sql`UPDATE public.job_listings SET stripe_checkout_session_id = ${session.id} WHERE id = ANY(${inserted.map(row=>String(row.id))}::uuid[])`;
+    await sql`UPDATE public.job_listings SET stripe_checkout_session_id = ${session.id} WHERE id = ANY(${draftIds}::uuid[])`;
     return NextResponse.json({ url: session.url }, { status: 200 });
   } catch(error) {
+    if (draftIds.length) {
+      try { await neon(connectionString)`DELETE FROM public.job_listings WHERE id = ANY(${draftIds}::uuid[]) AND payment_status = 'unpaid'`; }
+      catch (cleanupError) { console.error("Unpaid job draft cleanup failed:", cleanupError); }
+    }
     console.error("Stripe job checkout could not be created:",error);
-    return NextResponse.json({error:"We couldn't start secure checkout. Please try again."},{status:503});
+    return NextResponse.json({error:"We couldn't start secure checkout. No payment was taken. Please try again."},{status:503});
   }
 }
