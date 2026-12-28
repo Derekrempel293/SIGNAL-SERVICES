@@ -140,3 +140,46 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .authTextButton,.authContent a{color:#f19a5a}.emptyIcon{color:#ed8740}
 .footer{border-top:1px solid #34383b}
 @media(max-width:700px){.nav{background:transparent}.navlinks{gap:12px}.heroActions .textlink{color:#e6e0d5}.brandLockup img{width:36px;height:36px}.brandWords{font-size:13px}}
+
+
+/* STONE & SIGNAL — metallic cream, charcoal and orange identity */
+:root{color-scheme:dark;--ink:#f4f0e8;--muted:#aaa69e;--green:#ed7419;--paper:#11161b;--line:#34383b;--signal-cyan:#ed7419;--signal-purple:#c7bfb1}
+html,body{background:#11161b;color:#f4f0e8}
+body{background:radial-gradient(ellipse at 50% -15%,#30343a 0%,#171c22 38%,#0e1217 78%);color:var(--ink)}
+.brand{color:#f6f1e8}.brand span{color:#ed7419}
+.brandLockup{display:inline-flex;align-items:center;gap:11px;letter-spacing:.08em}
+.brandLockup img{width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
+.brandWords{font:800 15px Manrope,sans-serif;color:#f4f0e8!important;white-space:nowrap}
+.brandWords b{color:#ed7419;font-weight:800}
+.navlinks a,.textlink{color:#e6e0d5}
+.navcta{border-color:#55504a;background:#20252b;color:#f4f0e8}
+.navcta:hover{border-color:#ed7419;color:#ff9848}
+.hero{background:linear-gradient(118deg,#171d23 0%,#25282b 52%,#151a20 100%);color:#f7f2e9}
+.hero:after{border-color:#ed74192b;box-shadow:0 0 0 55px #ed741910,0 0 0 110px #f4f0e808}
+.eyebrow{color:#f08a3c}.dot{background:#ed7419;box-shadow:0 0 12px #ed741977}
+h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
+.primary{background:linear-gradient(135deg,#ff9948,#df6410 65%,#b94a08);color:#17191c;box-shadow:0 5px 20px #ed741933,inset 0 1px #ffffff70}
+.primary:hover{filter:brightness(1.1);box-shadow:0 7px 28px #ed741955}
+.heroNote{color:#aaa69e}.services{color:#f4f0e8}
+.sectionTop h2 em,.how h2 em,.joinIntro h2 em{color:#ed7419}
+.muted{color:#ed8740}.sectionTop>p,.service p,.footer p,.footer small{color:#aaa69e}
+.grid .service,.listingCard,.joinForm,.directoryTools,.accountPanel,.dashboardTile,.adminTableWrap,.emptyState{background:linear-gradient(145deg,#222930,#171d23);border:1px solid #3a4147;color:#f4f0e8;box-shadow:0 12px 32px #0005,inset 0 1px #ffffff08}
+.service:hover{transform:translateY(-4px);border-color:#d76a20;box-shadow:0 14px 35px #ed74191c}
+.service h3,.listingCard h3,.joinForm label,.accountTabs button.active,.dashboardTile h2,.adminSectionHead h2{color:#f4f0e8}
+.serviceIcon{filter:drop-shadow(0 2px 7px #ed741944)}.arrow,.listingMeta,.verified{color:#ed8740}
+.how{background:linear-gradient(115deg,#1b2229,#282328);color:#f4f0e8}
+.steps>div{border-color:#41464a}.steps b{color:#ed8740}.steps small,.listingCard>p,.listingBottom small,.emptyState p,.joinIntro p{color:#aaa69e}
+.listingBottom,.listingContact{border-color:#41464a}.listingContact{color:#ff9344}
+.directoryHero{background:linear-gradient(115deg,#20272e,#30251f);color:#f4f0e8}
+.directoryHero h1{color:#f4f0e8}.directoryHero h1 em{color:#ed7419}.directoryHero p{color:#d0cbc2}
+.resultCount{color:#aaa69e}.directoryTools label,.joinForm label{color:#d9d2c8}
+.directoryTools input,.directoryTools select,.joinForm input,.joinForm select,.joinForm textarea{background:#11171d;color:#f4f0e8;border:1px solid #454b50}
+.directoryTools input:focus,.directoryTools select:focus,.joinForm input:focus,.joinForm select:focus,.joinForm textarea:focus{border-color:#ed8740;box-shadow:0 0 0 2px #ed741925}
+.joinForm .consent{color:#d8d1c7}.formMessage.success{color:#f4a05c}.formMessage.error{color:#ff8b83}
+.accountTabs{border-color:#41464a}.accountTabs button{color:#aaa69e}.accountTabs button.active{border-color:#ed7419}
+.rolePill{border-color:#55504a;color:#f2a064}
+.secondaryButton{background:#222930;border:1px solid #454b50;color:#f4f0e8}.secondaryButton:hover{border-color:#ed8740}
+.adminTable th{background:#292e33;color:#f19a5a}.adminTable td{color:#e9e2d8}.adminTable th,.adminTable td{border-color:#41464a}
+.authTextButton,.authContent a{color:#f19a5a}.emptyIcon{color:#ed8740}
+.footer{border-top:1px solid #34383b}
+@media(max-width:700px){.nav{background:transparent}.navlinks{gap:12px}.heroActions .textlink{color:#e6e0d5}.brandLockup img{width:36px;height:36px}.brandWords{font-size:13px}}
