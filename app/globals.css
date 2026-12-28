@@ -609,3 +609,64 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .freelanceExperience .divisionFooter{color:#c5b3d2}
 @media(max-width:900px){.freelanceHero{grid-template-columns:1fr;padding-top:48px}.freelanceHeroArt{height:380px}.freelanceArtGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.freelanceJoinBand{align-items:flex-start;flex-direction:column}}
 @media(max-width:620px){.freelanceNavNote{display:none}.freelanceHero{padding:38px 18px 45px;gap:15px}.freelanceHero h1{font-size:50px}.freelanceHeroArt{height:300px}.freelanceHeroMainImage{width:78%;height:88%;right:4%}.freelanceHeroAccentImage{width:43%;height:40%;border-width:5px}.freelanceArtStamp{width:78px;height:78px;font-size:9px}.freelanceManifesto{padding:28px 18px}.freelanceDiscover{padding:52px 18px}.freelanceDiscoverHead{display:block}.freelanceDiscoverHead>p{margin-top:12px}.freelanceArtGrid{grid-template-columns:1fr 1fr;grid-auto-rows:185px;gap:8px}.freelanceArtTall,.artCardTall{grid-row:span 2}.artCardWide{grid-column:span 2}.freelanceArtContent{left:10px;right:10px;bottom:10px}.freelanceArtContent h3{font-size:14px}.freelanceArtContent p{font-size:9px}.freelanceJoinBand{padding:48px 18px}.freelanceJoinBand h2{font-size:38px}}
+
+
+/* STONE & SIGNAL — contemporary industrial / street-art visual direction */
+:root{--signal-metal:#c5c9c8;--signal-orange:#ff6a2a;--signal-concrete:#858b88}
+::selection{background:#ff6a2a;color:#101312}
+.divisionHome{background:#111514;color:#f3f2ed;position:relative;isolation:isolate}
+.divisionHome:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:repeating-linear-gradient(132deg,transparent 0 28px,#aab2ad 29px,transparent 30px 62px),radial-gradient(ellipse at 80% 12%,#ff6a2a55,transparent 36%)}
+.divisionHome .divisionHeader,.divisionHome .divisionFooter{border-color:#ffffff20}
+.divisionHome .divisionTag,.divisionHome .divisionFooter>span{color:#aeb7b1}
+.divisionHome .divisionIntro h1{color:#f4f1e9;text-transform:uppercase;letter-spacing:-.075em}
+.divisionHome .divisionIntro h1 em{color:#ff6a2a;text-shadow:3px 3px 0 #612d1b}
+.divisionHome .divisionIntro>p{color:#b7c0ba}
+.divisionHome .divisionEyebrow{color:#ff8754}
+.divisionCard{background:#1a211f!important;border:1px solid #ffffff2b!important;box-shadow:0 18px 50px #0007;isolation:isolate}
+.divisionCard:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(145deg,#ffffff0b,transparent 35%),repeating-linear-gradient(0deg,transparent 0 23px,#ffffff08 24px,transparent 25px 47px)}
+.divisionCardImage{filter:grayscale(.28) contrast(1.14) brightness(.78);transition:transform .65s,filter .65s}
+.divisionCard:hover .divisionCardImage{transform:scale(1.045);filter:grayscale(.05) contrast(1.16) brightness(.9)}
+.divisionCard h2{letter-spacing:-.065em;text-transform:uppercase}
+.divisionCard small{color:#aab4ae}
+.divisionHome .brandWords{color:#f3f2ed}
+.divisionHome .divisionButton{border:1px solid #ffffff50!important;background:#f3f2ed!important;color:#111!important}
+.divisionHome .divisionButton:hover{background:#ff6a2a!important;border-color:#ff6a2a!important}
+.directoryPage .brandLockup,.newDivisionPage .newDivisionBrand{filter:drop-shadow(0 2px 10px #0004)}
+.photoDirectoryHero{position:relative;isolation:isolate;overflow:hidden;background:#151a19!important;color:#f4f1e9!important}
+.photoDirectoryHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b100fef 0%,#0b100fc9 42%,#0b100f35 100%),linear-gradient(0deg,#0b100f88,transparent 45%);pointer-events:none}
+.photoDirectoryHero .directoryHeroPhoto{filter:contrast(1.16) saturate(.78) brightness(.72);transform:scale(1.015)}
+.photoDirectoryHero .wrap{position:relative;z-index:1}
+.photoDirectoryHero .eyebrow{color:#ff8754}
+.photoDirectoryHero h1,.photoDirectoryHero h1 em{color:#f4f1e9!important}
+.photoDirectoryHero h1 em{ text-shadow:3px 3px 0 #ff6a2a}
+.photoDirectoryHero p{color:#d0d3cf!important}
+.staffingProfessionalExperience{background:#111514;color:#f3f2ed}
+.staffingProfessionalExperience .staffingWorkplaceShowcase{background:#1a211f;color:#f3f2ed}
+.staffingProfessionalExperience .staffingShowcaseIntro p,.staffingProfessionalExperience .staffingWorkplaceGrid article span{color:#b3bbb6}
+.staffingProfessionalExperience .staffingWorkplaceGrid article{border:1px solid #ffffff22;background:#202725}
+.staffingProfessionalExperience .staffingWorkplaceGrid img{filter:contrast(1.12) saturate(.78)}
+.servicesTradesExperience{background:#1a2021;color:#f1f0eb}
+.servicesTradesExperience .servicesTradeShowcase{color:#f1f0eb}
+.servicesTradesExperience .servicesTradeIntro p,.servicesTradesExperience .servicesTradeCard p{color:#b7c0bd}
+.servicesTradesExperience .servicesTradeCard{background:#252d2e;border:1px solid #ffffff20}
+.servicesTradesExperience .servicesTradePhoto img{filter:contrast(1.13) saturate(.8)}
+.servicesTradesExperience .directoryContent{color:#f1f0eb}
+.mediaExperience{background:#080f1b}
+.mediaExperience .mediaHeroImage img{filter:contrast(1.14) saturate(.82)}
+.mediaExperience .mediaHeroImage{outline:1px solid #64a8ff70;outline-offset:8px}
+.mediaExperience .mediaShowcase img{filter:contrast(1.12) saturate(.8)}
+.mobilityExperience .mobilityHeroVisual img{filter:contrast(1.13) saturate(.72)}
+.mobilityExperience .mobilityHeroVisual{outline:1px solid #a8ef9b70;outline-offset:7px}
+.freelanceExperience .freelanceHeroMainImage,.freelanceExperience .freelanceHeroAccentImage{filter:contrast(1.12) saturate(.88)}
+.freelanceExperience .freelanceArtCard img{filter:contrast(1.1) saturate(.86)}
+/* Rough-edged graphic details: industrial labels, signal-orange markers and concrete borders */
+.staffingProfessionalExperience .staffingShowcaseIntro h2 em,
+.servicesTradesExperience .servicesTradeIntro h2 em{color:#ff7842}
+.staffingProfessionalExperience .staffingWorkplaceGrid article,
+.servicesTradesExperience .servicesTradeCard{position:relative;overflow:hidden}
+.staffingProfessionalExperience .staffingWorkplaceGrid article:after,
+.servicesTradesExperience .servicesTradeCard:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff16;background:linear-gradient(135deg,#ffffff0b,transparent 30%)}
+@media(max-width:700px){
+ .divisionHome:before{opacity:.1}
+ .photoDirectoryHero:before{background:linear-gradient(90deg,#0b100fe8,#0b100f8c),linear-gradient(0deg,#0b100f66,transparent)}
+}
