@@ -54,6 +54,8 @@ Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeat
 
 The application also expects the Neon Auth managed schema and the public provider/service tables described in `db/schema.sql`.
 
+Authentication is managed by Neon Better Auth. Its identity, account and session tables live in Neon's `neon_auth` schema and are provisioned by Neon; the application must not create or query parallel `public.user`, `public.session`, `public.account` or `public.verification` tables. Migration `003_auth_and_admin.sql` creates only marketplace intake and rate-limit tables. The separate `public.users` table in `db/schema.sql` is the marketplace profile identity mirror, linked to a signed-in Neon Auth user by verified email when a provider profile is published.
+
 ## Build and checks
 
 ```bash
