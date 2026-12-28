@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { neon } from "@neondatabase/serverless";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/lib/auth/server";
 import SignOutButton from "@/app/account/sign-out-button";
+export const metadata: Metadata = { robots: { index: false, follow: false } };
+
 export const dynamic="force-dynamic";
 type Row={id:string;job_title:string;employer_name:string;location:string;application_status:string;job_status:string;created_at:string};
 export default async function WorkerPage(){
