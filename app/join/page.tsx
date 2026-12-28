@@ -10,7 +10,8 @@ export default function JoinPage() {
     event.preventDefault();
     setStatus("sending");
     setMessage("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/provider-applications", {
@@ -22,7 +23,7 @@ export default function JoinPage() {
       if (!response.ok) throw new Error(result.error || "We couldn't send your application.");
       setStatus("success");
       setMessage("Thanks — your provider application has been received. We'll follow up by email.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Please try again later.");
