@@ -100,7 +100,7 @@ If Neon Auth requires an allowed-origin or callback URL, add the Cloudflare prev
 
 ## Optional GitHub Actions deployment
 
-A manual deployment workflow is prepared at `.github/workflows/cloudflare-secondary-deploy.yml`. It always rebuilds and checks the app first. Deployment is an explicit manual input and defaults to **false**; when enabled, it performs a dry run before deploying.
+The deployment workflow is prepared at `.github/workflows/cloudflare-secondary-deploy.yml`. It rebuilds and checks the app first. On this isolated preparation branch, ordinary pushes skip the deployment job; an explicit commit message containing `[deploy-secondary]` is required to deploy. The `workflow_dispatch` input is also available after this workflow is included on the repository's default branch. When enabled, the workflow performs a dry run before deploying and smoke-tests `/api/health`.
 
 Before deploying, add the repository Actions variable `CLOUDFLARE_WORKER_URL` with the exact Worker origin shown by your Cloudflare account (for example, `https://signal-services-secondary.YOUR-ACCOUNT-SUBDOMAIN.workers.dev`; replace the placeholder with the real subdomain). The workflow uses this value for `NEXT_PUBLIC_SITE_URL` and verifies `/api/health` after deployment.
 
