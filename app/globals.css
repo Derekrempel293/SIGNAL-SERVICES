@@ -359,3 +359,9 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .providerListingGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}.providerListingGrid .dashboardTile{min-width:0}.providerListingGrid .dashboardTile h3{margin:10px 0;font-size:1.25rem}.providerListingGrid .dashboardTile .statusControl{margin-top:14px}
 
 .providerListingEditor{display:grid;gap:10px;margin-top:16px}.providerListingEditor label{display:grid;gap:5px;color:#d8d2c9;font-size:12px}.providerListingEditor input,.providerListingEditor textarea{width:100%;box-sizing:border-box;border:1px solid #666;border-radius:4px;background:#171717;color:#f4f1eb;padding:9px;font:inherit;font-size:13px}.providerListingEditor textarea{resize:vertical}.providerListingActions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Shared metallic brand lockup across the five division experiences */
+.newDivisionNav .newDivisionBrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.newDivisionNav .newDivisionBrand img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
+.divisionFooter .brandLockup{text-decoration:none}
+@media(max-width:700px){.newDivisionNav{gap:12px}.newDivisionNav .newDivisionBrand{font-size:13px}.newDivisionNav .newDivisionBrand img{width:38px;height:38px}}
