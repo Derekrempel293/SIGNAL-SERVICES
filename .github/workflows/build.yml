@@ -7,7 +7,7 @@ on:
     branches: [main, feature/freelance-skills-marketplace]
 
 concurrency:
-  group: build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: build-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -26,8 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Build Next.js application
-        run: npm run build
+      - name: Build and adapt for Cloudflare Workers
+        run: npx opennextjs-cloudflare build
         env:
           NEON_AUTH_BASE_URL: https://example.neon.tech
           NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
