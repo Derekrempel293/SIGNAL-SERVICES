@@ -8,7 +8,7 @@ export default function ApplicationStatusControl({ id, status }: { id: string; s
   const [message, setMessage] = useState("");
   const router = useRouter();
   async function update(next: string) {
-    setValue(next); setSaving(true); setMessage("");
+    setSaving(true); setMessage("");
     try {
       const response = await fetch(`/api/job-applications/${id}/status`, {
         method: "PATCH", headers: { "Content-Type": "application/json" },
@@ -16,9 +16,10 @@ export default function ApplicationStatusControl({ id, status }: { id: string; s
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Update failed.");
+      setValue(next);
       setMessage("Saved"); router.refresh();
     } catch (error) {
-      setValue(status); setMessage(error instanceof Error ? error.message : "Update failed.");
+      setMessage(error instanceof Error ? error.message : "Update failed.");
     } finally { setSaving(false); }
   }
   return <label className="jobStatusControl"><span className="srOnly">Application status</span>

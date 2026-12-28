@@ -1,0 +1,39 @@
+name: Build check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Build and adapt for Cloudflare Workers
+        run: npx opennextjs-cloudflare build
+        env:
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          NEXT_PUBLIC_SITE_URL: https://example.com
+      - name: Validate Wrangler deployment bundle (dry run only)
+        run: npx wrangler deploy --dry-run

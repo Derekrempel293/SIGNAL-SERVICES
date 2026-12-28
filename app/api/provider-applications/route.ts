@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
   const serviceArea = typeof body.serviceArea === "string" ? body.serviceArea.trim() : "";
   const details = typeof body.details === "string" ? body.details.trim() : "";
   const consent = body.consent === "yes";
+  const publicListingConsent = body.publicListingConsent === "yes";
 
   if (fullName.length < 2 || fullName.length > 100 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
@@ -53,9 +54,9 @@ export async function POST(request: NextRequest) {
     const sql = neon(connectionString);
     await sql`
       INSERT INTO provider_applications
-        (full_name, email, business_name, category, service_area, details, consented_at)
+        (full_name, email, business_name, category, service_area, details, public_listing_consent, consented_at)
       VALUES
-        (${fullName}, ${email}, ${businessName || null}, ${category}, ${serviceArea}, ${details}, now())
+        (${fullName}, ${email}, ${businessName || null}, ${category}, ${serviceArea}, ${details}, ${publicListingConsent}, now())
     `;
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
