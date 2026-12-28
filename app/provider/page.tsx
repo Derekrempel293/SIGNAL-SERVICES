@@ -54,5 +54,6 @@ export default async function ProviderPage() {
         </article>)}</div> : <p className="requestNotice">No service listings are attached to this profile yet. Contact STONE &amp; SIGNAL to add another category.</p>}
       </>}
     </section>
+    <footer className="wrap footer"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><p>Local connections. Work that gets done.</p></footer>
   </main>;
 }
