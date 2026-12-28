@@ -12,3 +12,88 @@
 .accountWrap{padding-top:58px;padding-bottom:90px;display:flex;justify-content:center}.accountPanel{width:min(100%,520px);background:#fff;border:1px solid var(--line);padding:24px}.accountTabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:22px}.accountTabs button{border:0;background:transparent;padding:12px 15px;font:700 13px Manrope,sans-serif;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}.accountTabs button.active{color:var(--ink);border-color:#789a62}.accountForm{border:0;padding:0}.dashboardGrid{padding-top:60px;padding-bottom:90px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dashboardTile{background:#fff;border:1px solid var(--line);padding:26px}.dashboardTile h2{font:800 22px Manrope,sans-serif;margin:12px 0}.dashboardTile p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 18px}.rolePill{display:inline-block;border:1px solid var(--line);padding:7px 10px;border-radius:20px;font-size:11px;color:#4d6844}.secondaryButton{background:#fff;border:1px solid var(--line);color:var(--ink);padding:10px 14px;cursor:pointer}.adminContent{padding-top:55px;padding-bottom:90px}.adminSectionHead{display:flex;justify-content:space-between;align-items:center;margin:34px 0 16px}.adminSectionHead h2{font:800 24px Manrope,sans-serif;margin:0}.adminSectionHead span{font-size:12px;color:var(--muted)}.adminTableWrap{overflow-x:auto;background:#fff;border:1px solid var(--line);margin-bottom:30px}.adminTable{width:100%;border-collapse:collapse;font-size:12px;text-align:left}.adminTable th,.adminTable td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}.adminTable th{background:#f4f7f1;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.adminTable td strong,.adminTable td small{display:block}.adminTable td small{color:var(--muted);margin-top:5px}.navlinks .secondaryButton{font-size:12px;border-radius:4px}@media(max-width:650px){.dashboardGrid{grid-template-columns:1fr}.accountWrap{padding-top:35px}.adminContent{padding-top:35px}.adminTable th,.adminTable td{padding:11px 12px}}
 
 .authContent{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;padding-top:65px;padding-bottom:90px}.authForm{align-self:start}.authTextButton{background:transparent;border:0;color:#526a49;text-decoration:underline;cursor:pointer;font:600 12px "DM Sans",sans-serif;padding:8px}.authContent a{color:#526a49}.adminContent{padding-top:55px;padding-bottom:90px}.adminSectionHead{display:flex;justify-content:space-between;align-items:center;margin:34px 0 16px}.adminSectionHead h2{font:800 24px Manrope,sans-serif;margin:0}.adminSectionHead span{font-size:12px;color:var(--muted)}.adminTableWrap{overflow-x:auto;background:#fff;border:1px solid var(--line);margin-bottom:30px}.adminTable{width:100%;border-collapse:collapse;font-size:12px;text-align:left}.adminTable th,.adminTable td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}.adminTable th{background:#f4f7f1;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.adminTable td strong,.adminTable td small{display:block}.adminTable td small{color:var(--muted);margin-top:5px}@media(max-width:760px){.authContent{grid-template-columns:1fr;gap:25px;padding-top:45px}.adminContent{padding-top:35px}.adminTable th,.adminTable td{padding:11px 12px}}
+
+
+/* SIGNAL SERVICES — dark neon theme */
+:root{
+  color-scheme:dark;
+  --ink:#f2f5ff;
+  --muted:#a5afc5;
+  --green:#b6ff3b;
+  --paper:#090d18;
+  --line:#273149;
+  --signal-cyan:#25e6ff;
+  --signal-purple:#a78bfa;
+}
+html,body{background:#090d18;color:#f2f5ff}
+body{background:radial-gradient(ellipse at 12% 0%,#17213a 0%,#090d18 48%);color:var(--ink)}
+.brand{color:#f5f7ff}
+.brand span{color:#25e6ff}
+.navlinks a,.textlink{color:#dce5ff}
+.navcta{border-color:#34415e;background:#111a2d}
+.navcta:hover{border-color:#25e6ff;color:#25e6ff}
+.hero{background:linear-gradient(115deg,#10182b 0%,#17122b 55%,#0b1d2b 100%);color:#fff}
+.hero:after{border-color:#25e6ff22;box-shadow:0 0 0 55px #a78bfa0b,0 0 0 110px #25e6ff08}
+.eyebrow{color:#25e6ff}
+.dot{background:#b6ff3b;box-shadow:0 0 12px #b6ff3b}
+h1 em,h2 em{color:#b6ff3b}
+.lead{color:#c1cbe0}
+.primary{background:linear-gradient(110deg,#b6ff3b,#25e6ff);color:#08111b;box-shadow:0 0 24px #25e6ff25}
+.primary:hover{filter:brightness(1.08);box-shadow:0 0 30px #25e6ff55}
+.heroNote{color:#9ba9c4}
+.services{color:var(--ink)}
+.sectionTop h2 em,.how h2 em,.joinIntro h2 em{color:#25e6ff}
+.muted{color:#25e6ff}
+.sectionTop>p,.service p,.footer p,.footer small{color:#a5afc5}
+.grid .service,.listingCard,.joinForm,.directoryTools,.accountPanel,.dashboardTile,.adminTableWrap,.emptyState{
+ background:linear-gradient(145deg,#141d30,#101727);
+ border:1px solid #2b3854;
+ color:#f2f5ff;
+ box-shadow:0 10px 30px #00000020;
+}
+.service:hover{transform:translateY(-4px);border-color:#25e6ff;box-shadow:0 12px 32px #25e6ff16}
+.service h3,.listingCard h3,.joinForm label,.accountTabs button.active,.dashboardTile h2,.adminSectionHead h2{color:#f2f5ff}
+.serviceIcon{filter:drop-shadow(0 0 8px #25e6ff35)}
+.arrow,.listingMeta,.verified{color:#25e6ff}
+.how{background:linear-gradient(115deg,#111a2c,#17132b);color:#f2f5ff}
+.steps>div{border-color:#2b3854}
+.steps b{color:#b6ff3b}
+.steps small,.listingCard>p,.listingBottom small,.emptyState p,.joinIntro p{color:#a5afc5}
+.listingBottom,.listingContact{border-color:#2b3854}
+.listingContact{color:#25e6ff}
+.directoryHero{background:linear-gradient(115deg,#151d32,#211735);color:#f2f5ff}
+.directoryHero h1{color:#f2f5ff}
+.directoryHero h1 em{color:#25e6ff}
+.directoryHero p{color:#bdc7dc}
+.resultCount{color:#a5afc5}
+.directoryTools label,.joinForm label{color:#c9d4eb}
+.directoryTools input,.directoryTools select,.joinForm input,.joinForm select,.joinForm textarea{
+ background:#0b1221;color:#f2f5ff;border:1px solid #35415d
+}
+.directoryTools input:focus,.directoryTools select:focus,.joinForm input:focus,.joinForm select:focus,.joinForm textarea:focus{
+ border-color:#25e6ff;box-shadow:0 0 0 2px #25e6ff25
+}
+.joinForm .consent{color:#cbd5e8}
+.formMessage.success{color:#b6ff3b}
+.formMessage.error{color:#ff7b91}
+.accountTabs{border-color:#2b3854}
+.accountTabs button{color:#a5afc5}
+.accountTabs button.active{border-color:#25e6ff}
+.rolePill{border-color:#3b4967;color:#b6ff3b}
+.secondaryButton{background:#111a2d;border:1px solid #35415d;color:#eaf0ff}
+.secondaryButton:hover{border-color:#25e6ff}
+.adminTable th{background:#1b2740;color:#25e6ff}
+.adminTable td{color:#e5ebfa}
+.adminTable th,.adminTable td{border-color:#2b3854}
+.authTextButton,.authContent a{color:#25e6ff}
+.emptyIcon{color:#b6ff3b}
+.footer{border-top:1px solid #202b42}
+@media(prefers-reduced-motion:no-preference){
+ .button,.navcta,.service{transition:all .2s ease}
+}
+@media(max-width:700px){
+ .nav{background:transparent}
+ .navlinks{gap:12px}
+ .heroActions .textlink{color:#dce5ff}
+}
+
