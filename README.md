@@ -24,7 +24,7 @@ Open http://localhost:3000.
 
 ## Environment variables
 
-Set these in `.env.local` for local work and in the Vercel project for each deployed environment:
+Set these in `.env.local` for local work and in the hosting provider's environment settings for each deployed environment:
 
 - `DATABASE_URL`: Neon Postgres connection string.
 - `NEON_AUTH_BASE_URL`: Neon Auth base URL for the project.
@@ -58,9 +58,25 @@ The application also expects the Neon Auth managed schema and the public provide
 
 ```bash
 npm run build
+npm run preview
 ```
 
 GitHub Actions runs the Next.js build on branch and pull-request updates. A successful build does not mean the app has been deployed or that external services are configured.
+
+## Cloudflare Workers deployment
+
+This repository is configured for the OpenNext Cloudflare adapter and Cloudflare Workers (not Cloudflare Pages).
+
+- Worker name: `stone-and-signal`
+- Wrangler configuration: `wrangler.jsonc`
+- OpenNext configuration: `open-next.config.ts`
+- Build command in Cloudflare Workers Builds: `npx @opennextjs/cloudflare build`
+- Deploy command in Cloudflare Workers Builds: `npx @opennextjs/cloudflare deploy`
+- Node.js compatibility is enabled in `wrangler.jsonc`.
+
+Connect this GitHub repository in Cloudflare Workers & Pages > Create application > Workers Builds. Use `main` as the production branch; keep `feature/freelance-skills-marketplace` as a preview branch until it has been tested. Configure the environment variables listed above in the Worker build/deployment settings for the appropriate environments. Do not put secrets in GitHub source files.
+
+The local Cloudflare preview command is `npm run preview`. A real Cloudflare deployment requires an authenticated Cloudflare account and configured Worker environment variables; the repository configuration alone does not deploy it.
 
 ## Marketplace operating boundaries
 
@@ -71,6 +87,6 @@ GitHub Actions runs the Next.js build on branch and pull-request updates. A succ
 - Employers remain responsible for wages and their employment-law obligations.
 - Licensing, insurance, privacy terms, consumer disclosures and other launch requirements must be checked for the actual services and locations before public launch.
 
-## Deployment
+## Vercel deployment
 
-Connect the GitHub repository to the Vercel project. Configure the environment variables above in Vercel, apply the required migrations to the correct Neon branch, configure the Stripe webhook, and verify a production build before promoting a deployment. Do not treat a draft pull request or a GitHub build as a live deployment.
+The existing Vercel workflow can remain separate. Connect the GitHub repository to the Vercel project only if you intend to keep Vercel as a deployment target, and verify its environment variables and production settings before promoting any deployment.
