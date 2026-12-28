@@ -1,5 +1,5 @@
-name: Prepare Cloudflare secondary configuration
-# Re-run after syncing the latest marketplace source into the standby branch.
+name: Prepare Cloudflare production configuration
+# Re-run after syncing the latest marketplace source into the preparation branch.
 
 on:
   workflow_dispatch:
@@ -46,7 +46,7 @@ jobs:
         run: npx --yes vinext check
 
       - name: Generate Cloudflare Workers configuration
-        run: npx --yes vinext init --platform=cloudflare --name=signal-services-secondary --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none --image-optimization=none
+        run: npx --yes vinext init --platform=cloudflare --name=stone-and-signal --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none --image-optimization=none
 
       - name: Include generated Cloudflare types in TypeScript
         run: |
@@ -73,7 +73,7 @@ jobs:
           NEON_AUTH_BASE_URL: https://example.neon.tech
           NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
           DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
-          NEXT_PUBLIC_SITE_URL: https://signal-services-secondary.workers.dev
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal.workers.dev
 
       - name: Commit Cloudflare-only configuration to preparation branch
         run: |
@@ -85,5 +85,5 @@ jobs:
             exit 0
           fi
           git diff --cached --check
-          git commit -m "Prepare isolated Cloudflare Workers deployment"
+          git commit -m "Prepare Cloudflare production Worker configuration"
           git push origin HEAD:cloudflare-secondary-prep
