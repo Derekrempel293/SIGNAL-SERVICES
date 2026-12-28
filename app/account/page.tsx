@@ -10,7 +10,7 @@ export default async function AccountPage() {
   if (!data?.user) redirect("/auth/sign-in");
   const isAdmin = data.user.email.toLowerCase() === process.env.SIGNAL_ADMIN_EMAIL?.toLowerCase();
   return <main>
-    <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><Link href="/services">Browse services</Link><SignOutButton /></div></nav>
+    <nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><Link href="/services">Browse services</Link><SignOutButton /></div></nav>
     <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">YOUR ACCOUNT</div><h1>Welcome,<br/><em>{data.user.name || "Member"}.</em></h1><p>Signed in as {data.user.email}. Your Signal Services account is active.</p></div></section>
     <section className="wrap dashboardGrid">
       <article className="dashboardTile"><div className="eyebrow muted">WORKER WORKSPACE</div><h2>Track your applications</h2><p>See the jobs you have applied for and check application status.</p><Link className="button primary" href="/worker">Open worker dashboard ↗</Link></article>
