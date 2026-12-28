@@ -355,3 +355,4 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .statusControl{display:inline-flex;flex-direction:column;gap:4px;min-width:118px}.statusControl select{max-width:100%;padding:7px 9px;border:1px solid #777;border-radius:4px;background:#171717;color:#f4f1eb;font:inherit;font-size:12px}.statusControl small{font-size:10px;color:#b9b3a9;min-height:12px}
 
 .adminPublishButton{border:1px solid #c87836;border-radius:4px;background:#28231f;color:#f3e8da;padding:7px 9px;font:inherit;font-size:12px;cursor:pointer}.adminPublishButton:disabled{opacity:.45;cursor:not-allowed}
+\n.providerListingGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}.providerListingGrid .dashboardTile{min-width:0}.providerListingGrid .dashboardTile h3{margin:10px 0;font-size:1.25rem}.providerListingGrid .dashboardTile .statusControl{margin-top:14px}\n
