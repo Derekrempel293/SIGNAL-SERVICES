@@ -65,6 +65,8 @@ GitHub Actions runs the Next.js build on branch and pull-request updates. A succ
 
 ## Cloudflare Workers deployment
 
+Cloudflare currently recommends vinext for new Next.js projects. This repository already uses Next.js 16 and has application features that need compatibility validation, so this first deployment path uses the documented OpenNext adapter to minimize framework changes. Reassess vinext only after feature-by-feature testing; do not migrate the framework as part of the initial hosting setup.
+
 This repository is configured for the OpenNext Cloudflare adapter and Cloudflare Workers (not Cloudflare Pages).
 
 - Worker name: `stone-and-signal`
