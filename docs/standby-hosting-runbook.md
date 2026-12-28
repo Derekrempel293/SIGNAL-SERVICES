@@ -18,6 +18,8 @@ The application exposes `GET /api/health`. A healthy response is HTTP 200 with J
 
 The endpoint is a lightweight process/route check. It does not prove that Neon, Neon Auth, Stripe, email, or every marketplace workflow is healthy. Check those dependencies separately before declaring the full service healthy.
 
+The application also exposes `GET /api/health/ready`. This is a dependency-readiness check: it verifies that required runtime configuration is present and performs a simple Neon database query. HTTP 200 with `{"status":"ready"}` means the configured database connection responded; HTTP 503 with `{"status":"not_ready"}` means required configuration is missing or the database check failed. It does not verify Stripe webhook delivery, authentication callbacks, or complete customer workflows. Do not use readiness as the only failover signal.
+
 ## Before enabling Cloudflare standby
 
 1. Deploy the intended release to a non-production Cloudflare environment first.
