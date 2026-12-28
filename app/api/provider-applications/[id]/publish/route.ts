@@ -26,7 +26,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
         u.id::text AS user_id, c.id::text AS category_id,
         COALESCE(NULLIF(a.business_name, ''), a.category || ' services') AS listing_title
       FROM public.provider_applications a
-      LEFT JOIN neon_auth."user" u ON lower(u.email) = lower(a.email)
+      LEFT JOIN neon_auth."user" u ON lower(u.email) = lower(a.email) AND u."emailVerified" = true
       LEFT JOIN public.service_categories c ON
         (lower(c.name) = lower(a.category) OR
          (a.category ILIKE '%mobility%' AND c.slug = 'moving-delivery'))
@@ -54,7 +54,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
       ),
       member AS (
         SELECT u.email, u.name, a.full_name
-        FROM neon_auth."user" u JOIN application a ON lower(u.email) = lower(a.email)
+        FROM neon_auth."user" u JOIN application a ON lower(u.email) = lower(a.email) AND u."emailVerified" = true
       ),
       app_user AS (
         INSERT INTO public.users (email, full_name, role)
