@@ -30,6 +30,8 @@ jobs:
         run: npm run typecheck
       - name: Build and adapt for Cloudflare Workers
         run: npx opennextjs-cloudflare build
+      - name: Validate Wrangler deployment bundle (dry run only)
+        run: npx wrangler deploy --dry-run
         env:
           NEON_AUTH_BASE_URL: https://example.neon.tech
           NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
