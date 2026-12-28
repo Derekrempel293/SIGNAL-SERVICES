@@ -88,6 +88,8 @@ If Neon Auth requires an allowed-origin or callback URL, add the Cloudflare prev
 
 ## Verification before any production switch
 
+- [ ] `GET /api/health` returns HTTP 200 (Worker route/liveness check).
+- [ ] After all required Worker secrets and variables are configured, `GET /api/health/ready` returns HTTP 200 and confirms the Neon connection.
 - [ ] Home page loads over HTTPS.
 - [ ] All five divisions load and retain their distinct styling and navigation: Employers & Staffing; Services & Customers; Media & Advertising; Mobility & Delivery; Freelance, Skills & Lifestyle.
 - [ ] Static assets, uploaded/public images, and responsive layouts render correctly.
