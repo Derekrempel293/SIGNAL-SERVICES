@@ -17,7 +17,7 @@ export default function PostJobPage() {
   } catch(error) { setStatus("error"); setMessage(error instanceof Error?error.message:"Please try again later."); }
  }
  const total=(Number(count)||1)*15;
- return <main><nav className="nav wrap"><a className="brand brandLockup" href="/"><img src="/signal-services-mark.svg" alt=""/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/jobs">Browse jobs</a><a href="/services">Services</a><a href="/account">Account</a></div></nav>
+ return <main><nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/jobs">Browse jobs</a><a href="/services">Services</a><a href="/account">Account</a></div></nav>
  <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">EMPLOYER TOOLS</div><h1>Post a local job.<br/><em>Find your people.</em></h1><p>Share individual shifts or a weekly opportunity with workers in your community.</p></div></section>
  <section className="wrap joinContent"><div className="joinIntro"><div className="eyebrow muted">NEW JOB LISTING</div><h2>Put good work <em>in motion.</em></h2><p>Be clear about the work, location, schedule and pay. Employers are responsible for lawful wages, workplace safety and all applicable employment obligations.</p><p className="jobBetaNote">CAD $15 per listing. Choose 5–9 or 10+ shift listings for volume posting. Bundle discounts and points are not activated yet, so the price remains clearly shown at $15 per listing.</p></div>
  <form className="joinForm" onSubmit={submit}>
