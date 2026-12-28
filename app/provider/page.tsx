@@ -38,7 +38,7 @@ export default async function ProviderPage() {
   }
 
   return <main>
-    <nav className="nav wrap"><Link className="brand" href="/">STONE <span>&amp; SIGNAL</span></Link><div className="navlinks"><Link href="/services">Browse services</Link><SignOutButton /></div></nav>
+    <nav className="nav wrap"><Link className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></Link><div className="navlinks"><Link href="/services">Browse services</Link><SignOutButton /></div></nav>
     <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">PROVIDER WORKSPACE</div><h1>Your services.<br/><em>Your business.</em></h1><p>Manage the public visibility of your approved STONE &amp; SIGNAL service listings.</p></div></section>
     <section className="wrap adminContent">
       {failed ? <div className="emptyState"><h3>Workspace unavailable.</h3><p>Please try again later.</p></div> : !profile ? <div className="emptyState"><h3>Your provider profile is not published yet.</h3><p>Submit an application, receive approval and opt in to public directory display. Use the same email address for your account and application.</p><Link className="button primary" href="/join">Apply to join the directory ↗</Link></div> : <>
