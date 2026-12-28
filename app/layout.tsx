@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://signal-services-marketplace.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://signal-services-marketplace.vercel.app"),
   title: {
     default: "STONE & SIGNAL | Winnipeg Jobs, Services & Local Marketplaces",
     template: "%s | STONE & SIGNAL Winnipeg",
