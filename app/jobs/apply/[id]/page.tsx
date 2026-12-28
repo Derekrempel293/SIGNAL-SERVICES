@@ -1,9 +1,29 @@
-"use client";
-import {FormEvent,useState,use} from "react";
-export default function ApplyPage({params}:{params:Promise<{id:string}>}) {
- const {id:jobId}=use(params);const [status,setStatus]=useState("");const [message,setMessage]=useState("");
- async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();setStatus("sending");const form=e.currentTarget;const payload=Object.fromEntries(new FormData(form).entries());payload.jobId=jobId;
- try{const r=await fetch("/api/job-applications",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to apply.");setStatus("success");setMessage("Application received. The employer can now review your details.");form.reset()}catch(err){setStatus("error");setMessage(err instanceof Error?err.message:"Please try again.")}}
- return <main><nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/jobs">Browse jobs</a></div></nav><section className="directoryHero"><div className="wrap"><div className="eyebrow muted">WORKER APPLICATION</div><h1>Take the next<br/><em>step forward.</em></h1><p>Send your interest directly through Signal Services.</p></div></section><section className="wrap joinContent"><div className="joinIntro"><h2>Your next opportunity<br/><em>starts here.</em></h2><p>Share accurate contact information and a short note about your experience or availability.</p><p>Your application details will be shared with the employer for this job.</p></div><form className="joinForm" onSubmit={submit} aria-label="Job application form"><label>Full name<input name="name" required minLength={2} maxLength={120}/></label><label>Email address<input name="email" type="email" required maxLength={254}/></label><label>Phone (optional)<input name="phone" type="tel" maxLength={40}/></label><label>Message<textarea name="message" required minLength={10} maxLength={2000} rows={5} placeholder="Tell the employer why you're interested and when you're available."/></label><label className="consent"><input type="checkbox" name="consent" value="yes" required/> I agree to share this information with the employer for this job application.</label><label className="honeypot" aria-hidden="true">Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label><button className="button primary" disabled={status==="sending"}>{status==="sending"?"Sending…":"Submit application"} ↗</button>{message?<p role="status" className={status==="success"?"formMessage success":"formMessage error"}>{message}</p>:null}</form></section></main>;
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { neon } from "@neondatabase/serverless";
+import JobApplicationForm from "./application-form";
+
+export const metadata: Metadata = {
+  title: "Apply for a Winnipeg Job | STONE & SIGNAL",
+  description: "Submit your application directly to a Winnipeg employer through STONE & SIGNAL.",
+  robots: { index: false, follow: false },
+};
+
+export default async function ApplyPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) notFound();
+  const connection = process.env.DATABASE_URL;
+  if (!connection) notFound();
+
+  const sql = neon(connection);
+  const rows = await sql`
+    SELECT id::text AS id, title, employer_name, location, schedule_type,
+      pay_amount_cents, pay_unit
+    FROM public.job_listings
+    WHERE id = ${id}::uuid AND status = 'open'
+    LIMIT 1
+  `;
+  if (!rows.length) notFound();
+
+  return <JobApplicationForm job={rows[0]} />;
 }
-async function importParams(params:Promise<{id:string}>,set:(id:string)=>void){const p=await params;set(p.id)}
