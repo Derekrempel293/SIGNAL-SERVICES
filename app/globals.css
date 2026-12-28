@@ -365,3 +365,22 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .newDivisionNav .newDivisionBrand img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
 .divisionFooter .brandLockup{text-decoration:none}
 @media(max-width:700px){.newDivisionNav{gap:12px}.newDivisionNav .newDivisionBrand{font-size:13px}.newDivisionNav .newDivisionBrand img{width:38px;height:38px}}
+
+
+/* Editorial stock photography across the five branded divisions */
+.divisionCard{position:relative;isolation:isolate;overflow:hidden}
+.divisionCardImage{position:absolute;inset:0 0 0 auto;width:46%;height:100%;object-fit:cover;opacity:.24;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 42%)}
+.divisionCard h2,.divisionCard>p,.divisionCard .divisionEyebrow,.divisionCard .divisionPills,.divisionCard .divisionButton,.divisionCard>small{position:relative;z-index:1}
+.photoDirectoryHero{position:relative;isolation:isolate;overflow:hidden}
+.directoryHeroPhoto{position:absolute;right:0;top:0;width:52%;height:100%;object-fit:cover;opacity:.32;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.photoNewDivisionHero{position:relative;isolation:isolate;overflow:hidden}
+.newDivisionHeroPhoto{position:absolute;right:max(24px,calc((100% - 1120px)/2));top:50%;transform:translateY(-50%);width:min(38%,460px);height:70%;object-fit:cover;border-radius:4px;opacity:.72;z-index:0;box-shadow:0 18px 55px #0006}
+.photoNewDivisionHero>*:not(.newDivisionHeroPhoto){position:relative;z-index:1}
+.photoNewDivisionHero>p{max-width:560px}
+.photoNewDivisionHero .newDivisionTags,.photoNewDivisionHero .newDivisionActions,.photoNewDivisionHero .newDivisionStatus{max-width:580px}
+@media(max-width:760px){
+ .divisionCardImage{width:100%;opacity:.15;mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
+ .directoryHeroPhoto{width:100%;opacity:.2;mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
+ .newDivisionHeroPhoto{position:relative;top:auto;right:auto;transform:none;width:100%;height:210px;margin:0 0 28px;opacity:.9}
+ .photoNewDivisionHero{display:flex;flex-direction:column}
+}
