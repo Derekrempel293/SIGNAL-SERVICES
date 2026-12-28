@@ -74,8 +74,8 @@ This repository is configured for the OpenNext Cloudflare adapter and Cloudflare
 - Worker name: `stone-and-signal`
 - Wrangler configuration: `wrangler.jsonc`
 - OpenNext configuration: `open-next.config.ts`
-- Build command in Cloudflare Workers Builds: `npx @opennextjs/cloudflare build`
-- Deploy command in Cloudflare Workers Builds: `npx @opennextjs/cloudflare deploy`
+- Build command in Cloudflare Workers Builds: `npx opennextjs-cloudflare build`
+- Deploy command in Cloudflare Workers Builds: `npx opennextjs-cloudflare deploy`
 - Node.js compatibility is enabled in `wrangler.jsonc`.
 
 Connect this GitHub repository in Cloudflare Workers & Pages > Create application > Workers Builds. Use `main` as the production branch; keep `feature/freelance-skills-marketplace` as a preview branch until it has been tested. Configure the environment variables listed above in the Worker build/deployment settings for the appropriate environments. Do not put secrets in GitHub source files.
