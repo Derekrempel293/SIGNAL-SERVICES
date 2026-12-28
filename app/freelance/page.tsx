@@ -21,8 +21,8 @@ const categories = [
   { title:"Fitness coaching", detail:"Personal training, group fitness and movement coaching.", label:"FITNESS", image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1100&q=82", alt:"Athlete training in a gym", shape:"" },
   { title:"Dance instruction", detail:"Private lessons, group classes and choreography.", label:"DANCE", image:"https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=1100&q=82", alt:"Dancers performing on stage", shape:"artCardWide" },
   { title:"Meditation & mindfulness", detail:"Guided meditation, mindfulness sessions and relaxation skills.", label:"WELLNESS", image:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1100&q=82", alt:"Peaceful meditation setting", shape:"" },
-  { title:"Personal coaching", detail:"Goal setting, accountability and personal development.", label:"COACHING", image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=82", alt:"Creative professionals collaborating", shape:"" },
-  { title:"Business & admin", detail:"Virtual assistance, bookkeeping support and business organization.", label:"BUSINESS", image:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=82", alt:"Small business team planning together", shape:"" },
+  { title:"Personal coaching", detail:"Goal setting, accountability and personal development.", label:"COACHING", image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=82", alt:"Confident business professional in a tailored dark suit", shape:"" },
+  { title:"Business & admin", detail:"Virtual assistance, bookkeeping support and business organization.", label:"BUSINESS", image:"https://images.unsplash.com/photo-1521737711867-e3b97375b481?auto=format&fit=crop&w=1100&q=82", alt:"Small business team planning together", shape:"" },
 ];
 
 export default function FreelancePage() {
