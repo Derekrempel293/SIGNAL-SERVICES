@@ -670,3 +670,35 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
  .divisionHome:before{opacity:.1}
  .photoDirectoryHero:before{background:linear-gradient(90deg,#0b100fe8,#0b100f8c),linear-gradient(0deg,#0b100f66,transparent)}
 }
+
+
+/* Cinematic tailored-noir people direction — premium, confident, never threatening */
+.divisionHome .divisionCardImage,
+.staffingProfessionalExperience .directoryHeroPhoto,
+.staffingProfessionalExperience .staffingWorkplaceGrid img,
+.servicesTradesExperience .directoryHeroPhoto,
+.servicesTradesExperience .servicesTradePhoto img,
+.mediaExperience .mediaHeroImage img,
+.mobilityExperience .mobilityHeroVisual img,
+.freelanceExperience .freelanceHeroArt img{
+  filter:grayscale(.24) contrast(1.18) brightness(.76) sepia(.08);
+}
+.divisionHome .divisionCardImage{filter:grayscale(.34) contrast(1.2) brightness(.7)}
+.mobilityExperience .mobilityHeroVisual img{filter:grayscale(.28) contrast(1.22) brightness(.72) sepia(.1)}
+.mobilityExperience .mobilityHeroVisual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#05090880 0%,transparent 44%,#ff7a3020 100%);mix-blend-mode:multiply}
+.mobilityExperience .mobilityHeroVisual{position:relative;isolation:isolate}
+.mediaExperience .mediaHeroImage img{filter:grayscale(.22) contrast(1.2) brightness(.72)}
+.freelanceExperience .freelanceHeroArt img{filter:grayscale(.18) contrast(1.16) brightness(.78)}
+.staffingProfessionalExperience .staffingWorkplaceGrid img{filter:grayscale(.2) contrast(1.18) brightness(.78)}
+.servicesTradesExperience .servicesTradePhoto img{filter:grayscale(.12) contrast(1.18) brightness(.8)}
+/* Tailored-noir visual language: pinstripes, dark glass, restrained brass/orange */
+.staffingProfessionalExperience .staffingShowcaseIntro h2,
+.servicesTradesExperience .servicesTradeIntro h2{letter-spacing:-.065em}
+.staffingProfessionalExperience .staffingWorkplaceGrid article,
+.servicesTradesExperience .servicesTradeCard,
+.divisionHome .divisionCard{box-shadow:0 24px 60px #0008, inset 0 1px #ffffff18}
+.divisionHome .divisionIntro .eyebrow,
+.newDivisionPage .newDivisionEyebrow{letter-spacing:.24em}
+@media(prefers-reduced-motion:reduce){
+ .divisionCardImage,.freelanceExperience .freelanceArtCard img{transition:none!important}
+}
