@@ -1,0 +1,105 @@
+name: Deploy isolated Cloudflare staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out reviewed feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/freelance-skills-marketplace
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate isolated staging credentials
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          STAGING_NEON_AUTH_BASE_URL: ${{ secrets.STAGING_NEON_AUTH_BASE_URL }}
+          STAGING_NEON_AUTH_COOKIE_SECRET: ${{ secrets.STAGING_NEON_AUTH_COOKIE_SECRET }}
+          STAGING_SIGNAL_ADMIN_EMAIL: ${{ secrets.STAGING_SIGNAL_ADMIN_EMAIL }}
+          STAGING_STRIPE_SECRET_KEY: ${{ secrets.STAGING_STRIPE_SECRET_KEY }}
+          STAGING_STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID STAGING_DATABASE_URL STAGING_NEON_AUTH_BASE_URL STAGING_NEON_AUTH_COOKIE_SECRET STAGING_SIGNAL_ADMIN_EMAIL STAGING_STRIPE_SECRET_KEY STAGING_STRIPE_WEBHOOK_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required staging secret: $name"
+              exit 1
+            fi
+          done
+          case "$STAGING_STRIPE_SECRET_KEY" in
+            sk_test_*) echo "Stripe test-mode key confirmed." ;;
+            *) echo "::error::STAGING_STRIPE_SECRET_KEY must be a Stripe test-mode key (sk_test_...)."; exit 1 ;;
+          esac
+
+      - name: Build staging Worker
+        run: npm run build:cloudflare
+        env:
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.derekrempel293.workers.dev
+          NEON_AUTH_BASE_URL: ${{ secrets.STAGING_NEON_AUTH_BASE_URL }}
+          NEON_AUTH_COOKIE_SECRET: ${{ secrets.STAGING_NEON_AUTH_COOKIE_SECRET }}
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          SIGNAL_ADMIN_EMAIL: ${{ secrets.STAGING_SIGNAL_ADMIN_EMAIL }}
+          STRIPE_SECRET_KEY: ${{ secrets.STAGING_STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
+
+      - name: Deploy isolated staging Worker
+        run: npx wrangler deploy --env staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Bind isolated staging runtime secrets
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          STAGING_NEON_AUTH_BASE_URL: ${{ secrets.STAGING_NEON_AUTH_BASE_URL }}
+          STAGING_NEON_AUTH_COOKIE_SECRET: ${{ secrets.STAGING_NEON_AUTH_COOKIE_SECRET }}
+          STAGING_SIGNAL_ADMIN_EMAIL: ${{ secrets.STAGING_SIGNAL_ADMIN_EMAIL }}
+          STAGING_STRIPE_SECRET_KEY: ${{ secrets.STAGING_STRIPE_SECRET_KEY }}
+          STAGING_STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$STAGING_DATABASE_URL" | npx wrangler secret put DATABASE_URL --env staging
+          printf '%s' "$STAGING_NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --env staging
+          printf '%s' "$STAGING_NEON_AUTH_COOKIE_SECRET" | npx wrangler secret put NEON_AUTH_COOKIE_SECRET --env staging
+          printf '%s' "$STAGING_SIGNAL_ADMIN_EMAIL" | npx wrangler secret put SIGNAL_ADMIN_EMAIL --env staging
+          printf '%s' "$STAGING_STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --env staging
+          printf '%s' "$STAGING_STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --env staging
+
+      - name: Publish final staging Worker version
+        run: npx wrangler deploy --env staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify staging Worker responds
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors \
+            https://stone-and-signal-staging.derekrempel293.workers.dev/ >/dev/null
+          echo "Isolated staging Worker responded. Production traffic and DNS were not changed."
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
