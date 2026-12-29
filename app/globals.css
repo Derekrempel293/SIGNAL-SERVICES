@@ -598,3 +598,26 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
  .futureLandmark:nth-child(n){grid-column:1;min-height:210px}
  .divisionChoicesFive .divisionCard>small{right:12px;top:12px;font-size:7px}
 }
+
+/* Employers & Staffing — abstract workforce editorial treatment */
+.jobsHero{position:relative;isolation:isolate;overflow:hidden;background:#111820;color:#f5f0e7}
+.jobsHero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 83% 36%,#ed74193b,transparent 34%),linear-gradient(125deg,transparent 0 54%,#ed74191c 54.2% 54.7%,transparent 55%),repeating-linear-gradient(135deg,transparent 0 42px,#ffffff09 43px 44px,transparent 45px 86px)}
+.jobsHero>.wrap{position:relative;min-height:490px;padding-top:76px;padding-bottom:76px}
+.jobsHero h1{color:#f5f0e7;max-width:700px;position:relative;z-index:2}
+.jobsHero h1 em{color:#f08a3c}
+.jobsHero p{color:#c6c3bd;max-width:460px;position:relative;z-index:2}
+.jobsHeroVisual{position:absolute;right:0;top:0;width:48%;height:100%;overflow:hidden;pointer-events:none}
+.jobsHeroOrb{position:absolute;width:clamp(180px,24vw,330px);aspect-ratio:1;border:1px solid #f08a3c88;border-radius:50%;right:15%;top:13%;box-shadow:0 0 0 28px #f08a3c0c,0 0 0 68px #f08a3c0a,0 0 70px #f08a3c22}
+.jobsHeroGrid{position:absolute;inset:12% 4% 10% 12%;background:repeating-linear-gradient(90deg,transparent 0 27px,#ffffff13 28px 29px),repeating-linear-gradient(0deg,transparent 0 27px,#ffffff10 28px 29px);mask-image:linear-gradient(90deg,transparent,#000 30%,#000)}
+.jobsHeroSlab{position:absolute;transform:skewY(-32deg) rotate(-18deg);border:1px solid #f4a46b88;background:linear-gradient(135deg,#f08a3c44,#f08a3c05)}
+.jobsHeroSlabOne{width:56%;height:27%;right:8%;top:34%}
+.jobsHeroSlabTwo{width:38%;height:19%;right:26%;top:56%;border-color:#f5f0e755;background:linear-gradient(135deg,#ffffff20,#ffffff02)}
+.jobsHeroIndex,.jobsHeroSignal{position:absolute;color:#f5b17e;font-size:9px;letter-spacing:.2em;line-height:1.8}
+.jobsHeroIndex{right:5%;top:8%;writing-mode:vertical-rl}
+.jobsHeroSignal{right:8%;bottom:12%;text-align:right;color:#f5f0e7}
+.jobsManifesto{display:grid;grid-template-columns:1fr .7fr;column-gap:8%;align-items:end;padding-top:78px;padding-bottom:78px}
+.jobsManifesto .eyebrow{grid-column:1/-1}
+.jobsManifesto h2{font-size:clamp(38px,6vw,68px);line-height:.96;letter-spacing:-.075em;margin:18px 0 0}
+.jobsManifesto h2 em{font-style:normal;color:#c96d32}
+.jobsManifesto>p{max-width:370px;margin:0 0 5px;padding-left:20px;border-left:1px solid #c96d3280;color:var(--muted);font-size:13px;line-height:1.9}
+@media(max-width:760px){.jobsHero>.wrap{min-height:520px;padding-top:58px}.jobsHeroVisual{width:100%;opacity:.5}.jobsHero h1,.jobsHero p{max-width:90%}.jobsManifesto{display:block;padding-top:56px;padding-bottom:56px}.jobsManifesto>p{margin-top:22px}.jobsHeroIndex{right:4%}}
