@@ -1,9 +1,0 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth/client";
-
-export default function SignOutButton() {
-  const router = useRouter();
-  return <button className="authTextButton" type="button" onClick={async()=>{await authClient.signOut();router.push("/");router.refresh();}}>Sign out</button>;
-}
