@@ -1,6 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
+import { readJsonObject } from "@/lib/read-json-object";
 
 export const runtime = "nodejs";
 
@@ -11,9 +12,14 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
     return NextResponse.json({ error: "Invalid listing ID." }, { status: 400 });
   }
-  let body: { title?: unknown; description?: unknown; serviceArea?: unknown; isActive?: unknown };
-  try { body = await request.json(); }
-  catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const parsed = await readJsonObject(request, 8_000);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.reason === "too_large" ? "The request is too large." : "Invalid request." },
+      { status: parsed.reason === "too_large" ? 413 : 400 },
+    );
+  }
+  const body = parsed.body;
 
   const title = typeof body.title === "string" ? body.title.trim() : null;
   const description = typeof body.description === "string" ? body.description.trim() : null;
