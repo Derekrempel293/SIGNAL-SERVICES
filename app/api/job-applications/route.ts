@@ -1,31 +1,36 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
+import { readLimitedJson } from "@/lib/read-limited-json";
 
 export const runtime = "nodejs";
 
-export async function POST(request: NextRequest) {
-  if (Number(request.headers.get("content-length") ?? 0) > 8_000)
-    return NextResponse.json({ error: "The application is too large." }, { status: 413 });
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-  let raw: unknown;
-  try { raw = await request.json(); }
-  catch { return NextResponse.json({ error: "Invalid submission." }, { status: 400 }); }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw))
+export async function POST(request: NextRequest) {
+  const parsed = await readLimitedJson(request, 8_000);
+  if (!parsed.ok) {
+    const tooLarge = parsed.reason === "too_large";
+    return NextResponse.json(
+      { error: tooLarge ? "The application is too large." : "Invalid submission." },
+      { status: tooLarge ? 413 : 400 },
+    );
+  }
+  if (!parsed.value || typeof parsed.value !== "object" || Array.isArray(parsed.value))
     return NextResponse.json({ error: "Invalid submission." }, { status: 400 });
 
-  const body = raw as Record<string, unknown>;
-  const val = (key: string, max: number) =>
+  const body = parsed.value as Record<string, unknown>;
+  const value = (key: string, max: number) =>
     typeof body[key] === "string" ? (body[key] as string).trim().slice(0, max) : "";
 
-  const jobId = val("jobId", 36);
-  const name = val("name", 120);
-  const email = val("email", 254).toLowerCase();
-  const phone = val("phone", 40);
-  const message = val("message", 2000);
+  const jobId = value("jobId", 36);
+  const name = value("name", 120);
+  const email = value("email", 254).toLowerCase();
+  const phone = value("phone", 40);
+  const message = value("message", 2000);
 
-  if (val("website", 200)) return NextResponse.json({ ok: true });
-  if (!/^[0-9a-f-]{36}$/i.test(jobId) || name.length < 2 ||
+  if (value("website", 200)) return NextResponse.json({ ok: true });
+  if (!UUID_PATTERN.test(jobId) || name.length < 2 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       message.length < 10 || body.consent !== "yes")
     return NextResponse.json({ error: "Please complete the required fields." }, { status: 400 });
