@@ -23,8 +23,9 @@ Set these in the Vercel project for the environments that will be used:
 | `NEON_AUTH_COOKIE_SECRET` | Signs/encrypts the app's auth cookie state | Added as a sensitive Vercel variable |
 | `STRIPE_SECRET_KEY` | Creates the CAD $15 checkout session | Still required |
 | `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures | Still required |
-| `NEXT_PUBLIC_SITE_URL` | Canonical public site URL | Set to `https://stone-and-signal.vercel.app` in deployment configuration |
 | `SIGNAL_ADMIN_EMAIL` | Restricts the admin workspace | Set if the admin workspace is to be used |
+
+The canonical public origin is currently hardcoded as `https://stone-and-signal.vercel.app` in the app metadata, robots and sitemap files.
 
 Never commit real values to Git. Use Vercel's encrypted/sensitive environment-variable storage.
 
