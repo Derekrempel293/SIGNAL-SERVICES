@@ -52,7 +52,7 @@ Run the SQL files against the intended Neon branch, in dependency order. Review 
 
 Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The Stripe payment migrations add payment tracking and ensure the checkout-session lookup index is non-unique, because one Stripe Checkout Session can pay for several job listings. Apply both payment migrations to the same database used by the deployed app before enabling multi-listing purchases.
 
-The application also expects the Neon Auth managed schema and the public provider/service tables described in `db/schema.sql`.
+After the migrations above, apply `db/schema.sql` to create the marketplace profile, provider, service-category, service-listing, request, quote and review tables and seed the service categories. This is a separate required schema script; it is not included in the numbered migrations. The application also expects the Neon Auth managed schema, which is provisioned by Neon.
 
 Authentication is managed by Neon Better Auth. Its identity, account and session tables live in Neon's `neon_auth` schema and are provisioned by Neon; the application must not create or query parallel `public.user`, `public.session`, `public.account` or `public.verification` tables. Migration `003_auth_and_admin.sql` creates only marketplace intake and rate-limit tables. The separate `public.users` table in `db/schema.sql` is the marketplace profile identity mirror, linked to a signed-in Neon Auth user by verified email when a provider profile is published.
 
