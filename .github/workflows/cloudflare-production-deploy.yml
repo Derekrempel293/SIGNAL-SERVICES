@@ -47,16 +47,7 @@ jobs:
               exit 1
             fi
           done
-          # The saved GitHub cookie secret was too short. Derive a stable,
-          # 256-bit signing secret from the existing high-entropy Cloudflare
-          # API token so production can deploy without exposing credentials.
-          DERIVED_COOKIE_SECRET="$(printf '%s' 'stone-and-signal-neon-auth-cookie-v1' | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $2}')"
-          if [ "${#DERIVED_COOKIE_SECRET}" -ne 64 ]; then
-            echo "::error::Could not derive a secure Neon Auth cookie secret."
-            exit 1
-          fi
-          echo "NEON_AUTH_COOKIE_SECRET=$DERIVED_COOKIE_SECRET" >> "$GITHUB_ENV"
-          echo "A stable 256-bit Neon Auth cookie secret has been prepared."
+          echo "Required deployment credentials are present."
 
       - name: Configure production Worker runtime secrets
         env:
@@ -69,7 +60,6 @@ jobs:
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
         run: |
           printf '%s' "$NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --name stone-and-signal
-          printf '%s' "$NEON_AUTH_COOKIE_SECRET" | npx wrangler secret put NEON_AUTH_COOKIE_SECRET --name stone-and-signal
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL --name stone-and-signal
           if [ -n "$STRIPE_SECRET_KEY" ] && [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
             printf '%s' "$STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --name stone-and-signal
