@@ -1,0 +1,114 @@
+name: Deploy isolated marketplace integration to Cloudflare staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-staging-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out the reviewed integration candidate
+        uses: actions/checkout@v4
+        with:
+          ref: integration/marketplace-mainline-20261229
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate isolated staging credentials
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          STAGING_NEON_AUTH_BASE_URL: ${{ secrets.STAGING_NEON_AUTH_BASE_URL }}
+          STAGING_NEON_AUTH_COOKIE_SECRET: ${{ secrets.STAGING_NEON_AUTH_COOKIE_SECRET }}
+          STAGING_SIGNAL_ADMIN_EMAIL: ${{ secrets.STAGING_SIGNAL_ADMIN_EMAIL }}
+          STAGING_STRIPE_SECRET_KEY: ${{ secrets.STAGING_STRIPE_SECRET_KEY }}
+          STAGING_STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          missing=()
+          invalid=()
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID STAGING_DATABASE_URL STAGING_NEON_AUTH_BASE_URL STAGING_NEON_AUTH_COOKIE_SECRET STAGING_SIGNAL_ADMIN_EMAIL STAGING_STRIPE_SECRET_KEY STAGING_STRIPE_WEBHOOK_SECRET; do
+            if [ -z "${!name:-}" ]; then missing+=("$name"); fi
+          done
+          [[ "${CLOUDFLARE_ACCOUNT_ID:-}" =~ ^[a-fA-F0-9]{32}$ ]] || invalid+=(CLOUDFLARE_ACCOUNT_ID)
+          [[ "${STAGING_DATABASE_URL:-}" =~ ^postgres(ql)?:// ]] || invalid+=(STAGING_DATABASE_URL)
+          [[ "${STAGING_DATABASE_URL:-}" == *"ep-bitter-union-bounaflh"* ]] || invalid+=(STAGING_DATABASE_URL_NOT_STAGING_PROJECT)
+          [[ "${STAGING_NEON_AUTH_BASE_URL:-}" == "https://ep-bitter-union-bounaflh.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth" ]] || invalid+=(STAGING_NEON_AUTH_BASE_URL_NOT_STAGING_PROJECT)
+          [[ "${STAGING_NEON_AUTH_BASE_URL:-}" =~ ^https:// ]] || invalid+=(STAGING_NEON_AUTH_BASE_URL)
+          cookie_secret="${STAGING_NEON_AUTH_COOKIE_SECRET:-}"
+          [[ ${#cookie_secret} -ge 32 ]] || invalid+=(STAGING_NEON_AUTH_COOKIE_SECRET)
+          [[ "${STAGING_SIGNAL_ADMIN_EMAIL:-}" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || invalid+=(STAGING_SIGNAL_ADMIN_EMAIL)
+          [[ "${STAGING_STRIPE_SECRET_KEY:-}" == sk_test_* ]] || invalid+=(STAGING_STRIPE_SECRET_KEY)
+          [[ "${STAGING_STRIPE_WEBHOOK_SECRET:-}" == whsec_* ]] || invalid+=(STAGING_STRIPE_WEBHOOK_SECRET)
+          if (( ${#missing[@]} > 0 || ${#invalid[@]} > 0 )); then
+            printf 'Missing secrets: %s\n' "${missing[*]:-none}"
+            printf 'Invalid formats: %s\n' "${invalid[*]:-none}"
+            exit 1
+          fi
+          echo "Staging credentials passed format checks; secret values were not printed."
+
+      - name: Build isolated staging Worker
+        run: npm run build:cloudflare
+        env:
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.derekrempel293.workers.dev
+          NEON_AUTH_BASE_URL: ${{ secrets.STAGING_NEON_AUTH_BASE_URL }}
+          NEON_AUTH_COOKIE_SECRET: ${{ secrets.STAGING_NEON_AUTH_COOKIE_SECRET }}
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          SIGNAL_ADMIN_EMAIL: ${{ secrets.STAGING_SIGNAL_ADMIN_EMAIL }}
+          STRIPE_SECRET_KEY: ${{ secrets.STAGING_STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
+
+      - name: Deploy isolated staging Worker
+        run: npx wrangler deploy --env staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Bind staging-only runtime secrets
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGING_DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          STAGING_NEON_AUTH_BASE_URL: ${{ secrets.STAGING_NEON_AUTH_BASE_URL }}
+          STAGING_NEON_AUTH_COOKIE_SECRET: ${{ secrets.STAGING_NEON_AUTH_COOKIE_SECRET }}
+          STAGING_SIGNAL_ADMIN_EMAIL: ${{ secrets.STAGING_SIGNAL_ADMIN_EMAIL }}
+          STAGING_STRIPE_SECRET_KEY: ${{ secrets.STAGING_STRIPE_SECRET_KEY }}
+          STAGING_STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$STAGING_DATABASE_URL" | npx wrangler secret put DATABASE_URL --env staging
+          printf '%s' "$STAGING_NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --env staging
+          printf '%s' "$STAGING_NEON_AUTH_COOKIE_SECRET" | npx wrangler secret put NEON_AUTH_COOKIE_SECRET --env staging
+          printf '%s' "$STAGING_SIGNAL_ADMIN_EMAIL" | npx wrangler secret put SIGNAL_ADMIN_EMAIL --env staging
+          printf '%s' "$STAGING_STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --env staging
+          printf '%s' "$STAGING_STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --env staging
+
+      - name: Publish final staging Worker version
+        run: npx wrangler deploy --env staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify staging application and readiness
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors https://stone-and-signal-staging.derekrempel293.workers.dev/ >/dev/null
+          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors https://stone-and-signal-staging.derekrempel293.workers.dev/api/health/ready >/dev/null
+          echo "Staging application and database readiness passed. Production Worker, DNS and database were not changed."
