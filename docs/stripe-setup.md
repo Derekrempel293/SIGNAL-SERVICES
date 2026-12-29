@@ -37,9 +37,9 @@ For standby testing, use Stripe test-mode credentials and a test-mode webhook en
 6. Replay a webhook event and confirm the operation remains idempotent.
 7. Verify the employer dashboard shows only listings belonging to the signed-in email.
 
-## Bundle database requirement
+## Database requirements
 
-All listing rows in a bundle share one Stripe Checkout Session ID. The index on `job_listings.stripe_checkout_session_id` must therefore be non-unique. Apply `db/migrations/005_allow_bundle_checkout_sessions.sql` to the target Neon database before accepting multi-listing bundle payments.
+All listing rows in a bundle share one Stripe Checkout Session ID. The index on `job_listings.stripe_checkout_session_id` must therefore be non-unique; apply `db/migrations/007_allow_bundle_checkout_sessions.sql` before accepting multi-listing bundle payments. Apply `db/migrations/006_stripe_webhook_events.sql` before enabling the updated webhook, which records Stripe event IDs atomically with fulfillment to prevent duplicate processing. Migration `005_job_marketplace_indexes.sql` adds supporting marketplace query indexes.
 
 ## Not yet automated
 
