@@ -120,6 +120,7 @@ export async function POST(request: NextRequest) {
         });
         return NextResponse.json({ error: "Could not verify all paid listings." }, { status: 500 });
       }
+      return NextResponse.json({ received: true, duplicate: recordedCount === 0 });
     } catch (error) {
       console.error("Unable to record paid Signal Services listings:", error);
       return NextResponse.json({ error: "Could not record payment." }, { status: 500 });
