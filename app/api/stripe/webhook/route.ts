@@ -4,6 +4,35 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 const PRICE_PER_LISTING_CENTS = 1500;
+const MAX_WEBHOOK_BODY_BYTES = 1_000_000;
+
+async function readWebhookPayload(request: NextRequest): Promise<string | null> {
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_WEBHOOK_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
 
 export async function POST(request: NextRequest) {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -15,7 +44,11 @@ export async function POST(request: NextRequest) {
   if (!signature) return NextResponse.json({ error: "Missing Stripe signature." }, { status: 400 });
   const stripe = new Stripe(secret);
   let event: Stripe.Event;
-  try { event = stripe.webhooks.constructEvent(await request.text(), signature, webhookSecret); }
+  try {
+    const payload = await readWebhookPayload(request);
+    if (payload === null) return NextResponse.json({ error: "Webhook payload is too large or empty." }, { status: 413 });
+    event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);
+  }
   catch (error) {
     console.error("Stripe webhook signature verification failed:", error);
     return NextResponse.json({ error: "Invalid webhook signature." }, { status: 400 });
