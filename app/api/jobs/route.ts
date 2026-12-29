@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please check the required fields. Weekly opportunities use one listing; daily shifts can use 1–100 listings." }, { status: 400 });
 
   const draftIds: string[] = [];
+  let checkoutSessionId: string | null = null;
   try {
     const rate=await consumeSubmissionLimit("job-posting",getRequestIp(request.headers),3);
     if (!rate.allowed) return NextResponse.json({error:"Too many postings. Please wait a minute and try again."},{status:429,headers:{"Retry-After":String(rate.retryAfterSeconds)}});
@@ -73,14 +74,28 @@ export async function POST(request: NextRequest) {
       success_url: `${origin}/jobs/post/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/jobs/post?payment=cancelled`,
     });
+    checkoutSessionId = session.id;
     await sql`UPDATE public.job_listings SET stripe_checkout_session_id = ${session.id} WHERE id = ANY(${draftIds}::uuid[])`;
     return NextResponse.json({ url: session.url }, { status: 200 });
   } catch(error) {
-    if (draftIds.length) {
+    // If Stripe created a payable session but saving its ID failed, expire it
+    // before deleting drafts. If it cannot be expired (for example, because
+    // payment completed concurrently), retain the drafts so the webhook can
+    // still reconcile and fulfill a successful payment.
+    let safeToDeleteDrafts = checkoutSessionId === null;
+    if (checkoutSessionId) {
+      try {
+        await new Stripe(stripeSecret).checkout.sessions.expire(checkoutSessionId);
+        safeToDeleteDrafts = true;
+      } catch (expireError) {
+        console.error("Could not expire orphaned Stripe checkout; retaining unpaid drafts for webhook reconciliation:", expireError);
+      }
+    }
+    if (safeToDeleteDrafts && draftIds.length) {
       try { await neon(connectionString)`DELETE FROM public.job_listings WHERE id = ANY(${draftIds}::uuid[]) AND payment_status = 'unpaid'`; }
       catch (cleanupError) { console.error("Unpaid job draft cleanup failed:", cleanupError); }
     }
     console.error("Stripe job checkout could not be created:",error);
-    return NextResponse.json({error:"We couldn't start secure checkout. No payment was taken. Please try again."},{status:503});
+    return NextResponse.json({error:"We couldn't start secure checkout. Please retry or contact support if you completed payment."},{status:503});
   }
 }
