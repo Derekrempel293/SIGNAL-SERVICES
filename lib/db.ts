@@ -42,7 +42,7 @@ export async function getJobListings(): Promise<JobListing[]> {
       SELECT id::text AS id, title, description, category, location, schedule_type,
         start_date::text AS start_date, end_date::text AS end_date, pay_amount_cents,
         pay_unit, openings, employer_name, created_at::text AS created_at
-      FROM public.job_listings WHERE status = 'open'
+      FROM public.job_listings WHERE status = 'open' AND payment_status = 'paid'
       ORDER BY created_at DESC LIMIT 100
     ` as JobListing[];
   } catch (error) { console.error("Unable to load job listings from Neon:", error); return []; }
