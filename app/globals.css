@@ -417,3 +417,10 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .directoryHero>.wrap{position:relative;z-index:2}
 .servicesMarketplace .directoryHero:after{background:linear-gradient(90deg,#26313af0 0%,#26313ad0 52%,#26313a70 100%)}
 .directoryHeroPhoto{display:block}
+
+/* Ensure every Winnipeg landmark uses a real image element, not a background-only placeholder */
+.futureLandmark{position:relative;isolation:isolate;overflow:hidden}
+.landmarkImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;filter:saturate(.8) contrast(1.08)}
+.futureLandmark:before{z-index:1!important;mix-blend-mode:normal!important}
+.futureLandmark:after{z-index:1!important}
+.futureLandmark>*:not(.landmarkImage){position:relative;z-index:2}
