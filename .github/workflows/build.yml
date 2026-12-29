@@ -37,3 +37,5 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://example.com
       - name: Validate Wrangler deployment bundle (dry run only)
         run: npx wrangler deploy --dry-run
+      - name: Validate isolated staging Worker configuration (dry run only)
+        run: npx wrangler deploy --dry-run --env staging
