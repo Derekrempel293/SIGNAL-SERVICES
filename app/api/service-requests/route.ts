@@ -1,6 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
+import { readJsonObject } from "@/lib/read-json-object";
 
 export const runtime = "nodejs";
 
@@ -11,15 +12,14 @@ function isValidDateOnly(value: string) {
 }
 
 export async function POST(request: NextRequest) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 16_000) return NextResponse.json({ error: "The request is too large." }, { status: 413 });
-
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Please submit a valid form." }, { status: 400 });
+  const parsed = await readJsonObject(request);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.reason === "too_large" ? "The request is too large." : "Please submit a valid form." },
+      { status: parsed.reason === "too_large" ? 413 : 400 },
+    );
   }
+  const body = parsed.body;
 
   if (typeof body.website === "string" && body.website.trim()) {
     return NextResponse.json({ ok: true });
