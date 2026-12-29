@@ -1,21 +1,19 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
+import { readJsonObject } from "@/lib/read-json-object";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 16_000) {
-    return NextResponse.json({ error: "The application is too large." }, { status: 413 });
+  const parsed = await readJsonObject(request);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.reason === "too_large" ? "The application is too large." : "Please submit a valid form." },
+      { status: parsed.reason === "too_large" ? 413 : 400 },
+    );
   }
-
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Please submit a valid form." }, { status: 400 });
-  }
+  const body = parsed.body;
 
   if (typeof body.website === "string" && body.website.trim()) {
     return NextResponse.json({ ok: true });
@@ -28,6 +26,7 @@ export async function POST(request: NextRequest) {
   const serviceArea = typeof body.serviceArea === "string" ? body.serviceArea.trim() : "";
   const details = typeof body.details === "string" ? body.details.trim() : "";
   const consent = body.consent === "yes";
+  const publicListingConsent = body.publicListingConsent === "yes";
 
   if (fullName.length < 2 || fullName.length > 100 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
@@ -53,9 +52,9 @@ export async function POST(request: NextRequest) {
     const sql = neon(connectionString);
     await sql`
       INSERT INTO provider_applications
-        (full_name, email, business_name, category, service_area, details, consented_at)
+        (full_name, email, business_name, category, service_area, details, public_listing_consent, consented_at)
       VALUES
-        (${fullName}, ${email}, ${businessName || null}, ${category}, ${serviceArea}, ${details}, now())
+        (${fullName}, ${email}, ${businessName || null}, ${category}, ${serviceArea}, ${details}, ${publicListingConsent}, now())
     `;
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {

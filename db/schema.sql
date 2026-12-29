@@ -96,5 +96,17 @@ INSERT INTO service_categories (name, slug, description) VALUES
   ('Yard & outdoor', 'yard-outdoor', 'Lawn care, seasonal cleanup and snow'),
   ('Moving & delivery', 'moving-delivery', 'Moving help, hauling and local delivery'),
   ('Electrical', 'electrical', 'Qualified electrical service providers'),
-  ('Plumbing', 'plumbing', 'Leaks, installations and plumbing repairs')
+  ('Plumbing', 'plumbing', 'Leaks, installations and plumbing repairs'),
+  ('Creative & design', 'creative-design', 'Graphic design, illustration and creative projects'),
+  ('Technology & digital', 'technology-digital', 'Websites, software help and digital support'),
+  ('Writing & translation', 'writing-translation', 'Writing, editing and translation services'),
+  ('Marketing & social media', 'marketing-social', 'Content, campaigns and social media support'),
+  ('Photography & video', 'photography-video', 'Photography, filming and video editing'),
+  ('Music lessons', 'music-lessons', 'Private and group lessons for instruments, voice and music theory'),
+  ('Tutoring & education', 'tutoring-education', 'Academic tutoring, languages and practical education'),
+  ('Fitness coaching', 'fitness-coaching', 'Personal training and group fitness coaching'),
+  ('Dance instruction', 'dance-instruction', 'Private dance lessons, group classes and choreography'),
+  ('Meditation & mindfulness', 'meditation-mindfulness', 'Guided meditation and mindfulness instruction'),
+  ('Personal coaching', 'personal-coaching', 'Goal setting, accountability and personal development'),
+  ('Business & admin', 'business-admin', 'Virtual assistance and business administration support')
 ON CONFLICT (slug) DO NOTHING;

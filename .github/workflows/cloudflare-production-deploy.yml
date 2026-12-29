@@ -1,4 +1,4 @@
-name: Deploy STONE & SIGNAL to Cloudflare
+name: Deploy STONE & SIGNAL Cloudflare standby
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Check out latest production code
+      - name: Check out the approved main-branch release
         uses: actions/checkout@v4
         with:
           ref: main
@@ -26,9 +26,9 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Validate production configuration
+      - name: Validate standby configuration
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -38,15 +38,16 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          SIGNAL_ADMIN_EMAIL: ${{ secrets.SIGNAL_ADMIN_EMAIL }}
         run: |
-          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID WORKER_URL NEON_AUTH_BASE_URL NEON_AUTH_COOKIE_SECRET DATABASE_URL STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET; do
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID WORKER_URL NEON_AUTH_BASE_URL NEON_AUTH_COOKIE_SECRET DATABASE_URL STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET SIGNAL_ADMIN_EMAIL; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing required GitHub secret or variable: $name"
               exit 1
             fi
           done
 
-      - name: Configure production Worker runtime secrets
+      - name: Configure standby Worker runtime secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -55,7 +56,9 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          SIGNAL_ADMIN_EMAIL: ${{ secrets.SIGNAL_ADMIN_EMAIL }}
         run: |
+          printf '%s' "$SIGNAL_ADMIN_EMAIL" | npx wrangler secret put SIGNAL_ADMIN_EMAIL --name stone-and-signal
           printf '%s' "$NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --name stone-and-signal
           printf '%s' "$NEON_AUTH_COOKIE_SECRET" | npx wrangler secret put NEON_AUTH_COOKIE_SECRET --name stone-and-signal
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL --name stone-and-signal
@@ -75,11 +78,12 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+          SIGNAL_ADMIN_EMAIL: ${{ secrets.SIGNAL_ADMIN_EMAIL }}
 
-      - name: Verify production Worker responds
+      - name: Verify standby Worker responds
         run: |
           curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors \
             "${WORKER_URL%/}/" >/dev/null
-          echo "Production Worker responded successfully."
+          echo "Standby Worker responded successfully."
         env:
           WORKER_URL: ${{ vars.CLOUDFLARE_WORKER_URL }}

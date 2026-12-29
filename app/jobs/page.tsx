@@ -1,88 +1,27 @@
 import type { Metadata } from "next";
 import { getJobListings } from "@/lib/db";
 import JobsBoard from "./jobs-board";
-import { BrandLogo } from "../components/brand-logo";
-
 export const metadata: Metadata = {
   title: "Winnipeg Jobs & Daily Shift Work | Find Local Employment",
-  description: "Browse daily jobs, weekly shifts and local employment opportunities in Winnipeg, Manitoba. Explore construction, warehouse, hospitality, retail, trades and more.",
+  description: "Browse daily jobs, weekly shifts and local employment opportunities in Winnipeg, Manitoba. Explore construction, skilled trades, warehousing, manufacturing, hospitality, retail and more.",
   keywords: ["Winnipeg jobs", "jobs in Winnipeg", "Winnipeg daily jobs", "Winnipeg shift work", "part-time jobs Winnipeg", "weekly jobs Winnipeg", "Winnipeg staffing", "Manitoba employment"],
+  alternates: { canonical: "/jobs" },
+  openGraph: { type: "website", locale: "en_CA", title: "Winnipeg Jobs & Daily Shift Work | STONE & SIGNAL", description: "Browse daily shifts and professional employment opportunities across Winnipeg, Manitoba." },
+  twitter: { card: "summary", title: "Winnipeg Jobs & Daily Shift Work | STONE & SIGNAL", description: "Browse daily shifts and professional employment opportunities across Winnipeg, Manitoba." },
 };
-export const revalidate = 60;
-
-const industries = [
-  "Construction & Trades", "Warehousing & Logistics", "Manufacturing",
-  "Hospitality & Food Service", "Retail", "Healthcare Support",
-  "Transportation", "Cleaning & Facilities", "Administration",
-  "Landscaping & Seasonal", "Security", "Events",
+export const revalidate=60;
+const industries=["Construction & Trades","Warehousing & Logistics","Manufacturing","Hospitality & Food Service","Retail","Healthcare Support","Transportation","Cleaning & Facilities","Administration","Landscaping & Seasonal","Security","Events"];
+const workplacePhotos=[
+ {title:"Skilled trades & construction",image:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=88",alt:"Professional construction tradespeople working on a building site"},
+ {title:"Warehouse & logistics",image:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=82",alt:"Organized warehouse and logistics operation"},
+ {title:"Leadership & professional teams",image:"https://images.unsplash.com/photo-1521737711867-e3b97375b481?auto=format&fit=crop&w=1100&q=88",alt:"Confident business professional in a tailored dark suit"},
 ];
-
 export default async function JobsPage() {
-  const jobs = await getJobListings();
-
-  return (
-    <main className="directoryPage jobsMarketplace">
-      <nav className="nav wrap">
-        <BrandLogo />
-        <div className="navlinks">
-          <a href="/">Choose division</a>
-          <a href="/employer">For Employers</a>
-          <a className="navcta" href="/jobs/post">Post a shift</a>
-        </div>
-      </nav>
-
-      <section className="directoryHero jobsHero">
-        <img className="jobsHeroPhoto" src="https://mcp.runwayml.com/s/6c7560eb-dad7-417c-a1f6-444636016396?via=chatgpt&ref=e6HM9WAGF-" alt="" aria-hidden="true" fetchPriority="high" />
-        <div className="wrap">
-          <div className="eyebrow">EMPLOYERS &amp; STAFFING · WINNIPEG, MANITOBA</div>
-          <h1>Find the people.<br /><em>Find the work.</em></h1>
-          <p>Browse Winnipeg jobs, daily shifts and weekly employment opportunities across construction, trades, warehousing, manufacturing, hospitality, retail and more.</p>
-          <div className="jobsHeroVisual" aria-hidden="true">
-            <div className="jobsHeroOrb" />
-            <div className="jobsHeroGrid" />
-            <div className="jobsHeroSlab jobsHeroSlabOne" />
-            <div className="jobsHeroSlab jobsHeroSlabTwo" />
-            <span className="jobsHeroIndex">WPG / WORKFORCE / 001</span>
-            <span className="jobsHeroSignal">LOCAL WORK<br />IN MOTION</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="jobsManifesto wrap">
-        <div className="eyebrow muted">A CITY BUILT BY PEOPLE</div>
-        <h2>Every shift moves<br /><em>Winnipeg forward.</em></h2>
-        <p>From the trades and shop floors to hospitality, logistics and neighbourhood businesses, find opportunities that keep the city moving.</p>
-      </section>
-
-      <section className="jobsPhotoBand wrap" aria-label="Staffing and workforce in Winnipeg">
-        <figure className="jobsPhotoCard jobsPhotoCardWide">
-          <img src="https://mcp.runwayml.com/s/493de1da-c8c0-44bd-a934-d19ad19aa253?via=chatgpt&ref=e6HM9WAGF-" alt="Staffing consultants meeting a candidate in a modern Winnipeg office" loading="lazy" />
-          <figcaption><span>01 / PEOPLE &amp; OPPORTUNITY</span><strong>Good work starts with a conversation.</strong></figcaption>
-        </figure>
-        <figure className="jobsPhotoCard">
-          <img src="https://mcp.runwayml.com/s/198cc7d6-cd92-459f-b2f1-7964eae30344?via=chatgpt&ref=e6HM9WAGF-" alt="Skilled tradespeople arriving for a shift at a Winnipeg industrial facility" loading="lazy" />
-          <figcaption><span>02 / SKILLED WORKFORCE</span><strong>Built around the people who keep Winnipeg moving.</strong></figcaption>
-        </figure>
-      </section>
-
-      <section className="industryBand">
-        <div className="wrap">
-          <div className="industryLabel">EXPLORE JOB CATEGORIES IN WINNIPEG</div>
-          <div className="industryChips">{industries.map((industry) => <span key={industry}>{industry}</span>)}</div>
-        </div>
-      </section>
-
-      <section className="wrap directoryContent"><JobsBoard jobs={jobs} /></section>
-
-      <section className="crossLinkBanner staffingCrossLink">
-        <div>
-          <span className="eyebrow">NEED A DIFFERENT KIND OF HELP?</span>
-          <h2>Looking for local services instead?</h2>
-          <p>Explore local providers for home projects, repairs, cleaning and more in Winnipeg.</p>
-        </div>
-        <a href="/services">Explore Services &amp; Customers <span aria-hidden="true">↗</span></a>
-      </section>
-      <footer className="wrap footer"><p>Employers &amp; Staffing · Winnipeg</p></footer>
-    </main>
-  );
+ const jobs=await getJobListings();
+ return <main className="directoryPage jobsMarketplace staffingProfessionalExperience"><nav className="nav wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><div className="navlinks"><a href="/">Choose division</a><a href="/employer">For Employers</a><a className="navcta" href="/jobs/post">Post a shift</a></div></nav>
+ <section className="directoryHero photoDirectoryHero staffingProfessionalHero"><img className="directoryHeroPhoto" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=88" alt="Professional tradespeople in hard hats working together on a construction project" fetchPriority="high"/><div className="wrap"><div className="eyebrow">EMPLOYERS &amp; STAFFING · WINNIPEG, MANITOBA</div><h1>Good people.<br/><em>Real opportunities.</em></h1><p>Connect with Winnipeg employers and workers across construction, skilled trades, logistics, manufacturing, hospitality, retail, healthcare support and professional workplaces.</p><div className="staffingHeroActions"><a href="#open-roles">Find opportunities ↘</a><a href="/jobs/post">Post a shift ↗</a></div></div></section>
+ <section className="staffingWorkplaceShowcase"><div className="wrap"><div className="staffingShowcaseIntro"><div><span className="eyebrow">WORK HAPPENS EVERYWHERE</span><h2>Built around <em>real work.</em></h2></div><p>From the job site to the warehouse, from customer service to the office—find opportunities across the workplaces that keep Winnipeg moving.</p></div><div className="staffingWorkplaceGrid">{workplacePhotos.map((item,index)=><article key={item.title}><img src={item.image} alt={item.alt} loading="lazy"/><div><span>0{index+1} / WORKPLACE</span><h3>{item.title}</h3></div></article>)}</div></div></section>
+ <section className="industryBand"><div className="wrap"><div className="industryLabel">EXPLORE JOB CATEGORIES IN WINNIPEG</div><div className="industryChips">{industries.map(x=><span key={x}>{x}</span>)}</div></div></section>
+ <section className="wrap directoryContent" id="open-roles"><JobsBoard jobs={jobs}/></section><section className="crossLinkBanner staffingCrossLink"><div><span className="eyebrow">NEED A DIFFERENT KIND OF HELP?</span><h2>Looking for local services instead?</h2><p>Explore local providers for home projects, repairs, cleaning and more in Winnipeg.</p></div><a href="/services">Explore Services &amp; Customers <span aria-hidden="true">↗</span></a></section><nav className="divisionCrossLinks"><span>Explore all STONE &amp; SIGNAL divisions</span><a href="/jobs">Staffing</a><a href="/services">Services</a><a href="/media">Media &amp; Advertising</a><a href="/mobility">Mobility &amp; Delivery</a><a href="/freelance">Freelance &amp; Skills</a></nav>
+    <footer className="wrap footer"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><p>Employers &amp; Staffing · Winnipeg</p></footer></main>;
 }
