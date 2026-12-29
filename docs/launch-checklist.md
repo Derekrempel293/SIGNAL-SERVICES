@@ -21,7 +21,8 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 ## Cloudflare staging validation
 
 - [ ] Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets with the minimum required Worker permissions.
-- [ ] Configure isolated staging secrets: `STAGING_DATABASE_URL` (a separate Neon staging branch/database), `STAGING_NEON_AUTH_BASE_URL`, `STAGING_NEON_AUTH_COOKIE_SECRET`, `STAGING_SIGNAL_ADMIN_EMAIL`, `STAGING_STRIPE_SECRET_KEY` (must begin with `sk_test_`), and `STAGING_STRIPE_WEBHOOK_SECRET` from a Stripe test-mode endpoint.
+- [x] Added a secret-safe GitHub Actions validator. It confirmed `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are present without printing their values.
+- [ ] Add the six missing repository Actions secrets: `STAGING_DATABASE_URL`, `STAGING_NEON_AUTH_BASE_URL`, `STAGING_NEON_AUTH_COOKIE_SECRET` (32+ characters), `STAGING_SIGNAL_ADMIN_EMAIL`, `STAGING_STRIPE_SECRET_KEY` (test-mode `sk_test_`), and `STAGING_STRIPE_WEBHOOK_SECRET` (test-mode `whsec_`). The validator checks presence and formats without exposing values.
 - [x] Prepare the separate Neon staging project `signal-services-staging-db`, branch `staging`: applied `004_provider_public_listing_consent.sql`, `006_stripe_webhook_events.sql`, `007_allow_bundle_checkout_sessions.sql`, and `db/schema.sql` in one transaction; verified all readiness tables/columns, 18 seeded service categories, the non-unique bundle checkout index, and zero retained test rows.
 - [ ] Configure the isolated staging secrets and run the manual `Deploy isolated Cloudflare staging` workflow from the reviewed integration branch.
 - [ ] Verify staging sign-in, admin access, employer checkout, webhook fulfillment, provider consent/publication, and core request flows without using production credentials or data.
