@@ -28,6 +28,10 @@ The endpoint is a lightweight process/route check. It does not prove that Neon, 
 6. Decide on a traffic-switching mechanism, health thresholds, DNS/traffic TTL behavior, ownership, and rollback procedure. Test it without affecting customers.
 7. Record the exact release commit and environment configuration that passed the standby test.
 
+## Staging database preparation status
+
+The separate Neon project `signal-services-staging-db`, branch `staging`, has the marketplace schema prepared. The provider public-listing consent column, Stripe webhook event ledger, non-unique bundle checkout-session index, marketplace profile/service tables, and 18 service categories were applied and verified. The staging job, application, provider, customer-request, service-listing, service-request, and Stripe-event tables contain no operational/test records. This does not mean the staging Worker is deployed or that credentials are configured. Before testing, configure the isolated `STAGING_*` GitHub Actions secrets, run the manual staging workflow from the reviewed integration branch, and verify `/api/health/ready`.
+
 ## Manual incident procedure
 
 1. Confirm the incident and determine whether it is isolated to Vercel, the application release, or a shared dependency such as Neon or Stripe. A shared dependency outage will not be fixed by changing hosts.
