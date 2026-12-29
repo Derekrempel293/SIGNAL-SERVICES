@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
 import { isVerifiedNeonEmail } from "@/lib/auth/admin";
+import { readJsonObject } from "@/lib/read-json-object";
 
 export const runtime = "nodejs";
 
@@ -16,8 +17,14 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     return NextResponse.json({ error: "Account verification is temporarily unavailable." }, { status: 503 });
   }
   if (!verified) return NextResponse.json({ error: "Verify your account email before managing listings or applications." }, { status: 403 });
-  let body: { status?: unknown };
-  try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const parsed = await readJsonObject(request, 2_000);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.reason === "too_large" ? "The request is too large." : "Invalid request." },
+      { status: parsed.reason === "too_large" ? 413 : 400 },
+    );
+  }
+  const body = parsed.body;
   const allowed = ["new", "reviewing", "accepted", "declined"];
   if (typeof body.status !== "string" || !allowed.includes(body.status))
     return NextResponse.json({ error: "Choose a valid application status." }, { status: 400 });
