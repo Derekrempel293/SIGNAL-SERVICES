@@ -12,6 +12,21 @@ export default function Home() {
   return <main className="divisionHome">
     <header className="divisionHeader wrap"><a className="brand brandLockup" href="/"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
     <section className="divisionIntro wrap"><div className="eyebrow">FIVE CONNECTED DIVISIONS</div><h1>One name.<br/><em>Five ways forward.</em></h1><p>Choose the experience that fits what you need. Each division has its own focus and identity, connected through the STONE &amp; SIGNAL network.</p></section>
+    <section className="winnipegFuture wrap" aria-labelledby="winnipeg-future-title">
+      <div className="futureSectionHead">
+        <div><div className="eyebrow">THE CITY WE CALL HOME · REIMAGINED</div><h2 id="winnipeg-future-title">Winnipeg, <em>after dark.</em></h2></div>
+        <p>Real places. A future-city atmosphere. The landmark silhouettes stay recognizable while the world around them gets more ambitious.</p>
+      </div>
+      <div className="futureLandmarkGrid">
+        <article className="futureLandmark futureMuseum" style={{backgroundImage:"url(https://www.tourismwinnipeg.com/uploads/sv_images/simpleview-image-upload-c-fit-w-800-h-600-crm-winnipeg-CMHR0-cc6fc1a2-5056-a36a-097e685617aa36ec.t1637074760.jpg)"}}><span>01 / THE LANDMARK</span><h3>Canadian Museum<br/>for Human Rights</h3><small>Glass, light and a beacon above the river.</small></article>
+        <article className="futureLandmark futureForks" style={{backgroundImage:"url(https://winnipegarchitecture.ca/wp-content/uploads/2025/05/forks42-scaled.jpg)"}}><span>02 / THE MEETING PLACE</span><h3>The Forks</h3><small>Market tower, rail heritage and the riverfront.</small></article>
+        <article className="futureLandmark futureRichardson" style={{backgroundImage:"url(https://www.mhs.mb.ca/docs/sites/images/richardsonbuilding2.jpg)"}}><span>03 / THE DOWNTOWN ICON</span><h3>Richardson Building</h3><small>The unmistakable Portage & Main profile.</small></article>
+        <article className="futureLandmark futureArena" style={{backgroundImage:"url(https://s3.amazonaws.com/cnp-production-assets/assets/venues/1173/parkmobilemain.png)"}}><span>04 / THE ARENA DISTRICT</span><h3>Canada Life Centre</h3><small>Game-night energy, reimagined for the future.</small></article>
+        <article className="futureLandmark futureTrueNorth" style={{backgroundImage:"url(https://www.pcl.com/content/dam/pcl-projects/project-main-photos/TrueNorthSquare_Winnipeg_BuildingsMajor_Main-77.jpg)"}}><span>05 / THE NEW CORE</span><h3>True North Square</h3><small>Reflective towers and a high-tech public plaza.</small></article>
+        <article className="futureLandmark future300" style={{backgroundImage:"url(https://arwebstore.blob.core.windows.net/livingat300main-ca/2025/01/Anthony-Urso-300-Main-59-1024x767.jpg)"}}><span>06 / THE TOWER</span><h3>300 Main</h3><small>A modern vertical landmark on Main Street.</small></article>
+      </div>
+      <p className="futureImageNote">Landmark reference photography is used here as a starting point. The final art direction is to AI-transform these real Winnipeg scenes with futuristic architecture, people, vehicles, lighting and city details.</p>
+    </section>
     <section className="divisionChoices divisionChoicesFive wrap">
       {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
     </section>
