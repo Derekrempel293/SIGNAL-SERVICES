@@ -25,7 +25,7 @@ Subscribe to:
 - `checkout.session.completed`
 - `checkout.session.async_payment_succeeded`
 
-For standby testing, use Stripe test-mode credentials and a test-mode webhook endpoint; store its signing secret in the GitHub Actions `STRIPE_WEBHOOK_SECRET` repository secret used by the standby deployment. Do not configure live Stripe credentials or add a second live webhook destination until duplicate-event handling and the traffic-switch plan have been reviewed. Redeploy the standby Worker after changing credentials.
+For isolated staging, create a Stripe **test-mode** webhook endpoint at `https://stone-and-signal-staging.derekrempel293.workers.dev/api/stripe/webhook` and subscribe to both events above. Store its signing secret in the GitHub Actions `STAGING_STRIPE_WEBHOOK_SECRET` secret, and use a test-mode `sk_test_` key in `STAGING_STRIPE_SECRET_KEY`. For the Cloudflare standby Worker, use separate test-mode credentials until the standby review is approved. Do not configure live Stripe credentials or add a second live webhook destination until duplicate-event handling and the traffic-switch plan have been reviewed. Redeploy the relevant Worker after changing credentials.
 
 ## Test sequence
 
