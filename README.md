@@ -48,9 +48,11 @@ Run the SQL files against the intended Neon branch, in dependency order. Review 
 6. `db/migrations/003_form_submission_limits.sql`
 7. `db/migrations/004_provider_public_listing_consent.sql`
 8. `db/migrations/004_stripe_job_payments.sql`
-9. `db/migrations/005_allow_bundle_checkout_sessions.sql`
+9. `db/migrations/005_job_marketplace_indexes.sql`
+10. `db/migrations/006_stripe_webhook_events.sql`
+11. `db/migrations/007_allow_bundle_checkout_sessions.sql`
 
-Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The Stripe payment migrations add payment tracking and ensure the checkout-session lookup index is non-unique, because one Stripe Checkout Session can pay for several job listings. Apply both payment migrations to the same database used by the deployed app before enabling multi-listing purchases.
+Some earlier migrations intentionally use `CREATE TABLE IF NOT EXISTS` so repeated setup does not recreate existing tables. The Stripe payment migrations add payment tracking, an idempotent webhook event ledger, and a non-unique checkout-session lookup index because one Stripe Checkout Session can pay for several job listings. Apply migrations 004, 006 and 007 to the same database used by the deployed app before enabling multi-listing purchases. Migration 005 adds query indexes for the public marketplace and authenticated dashboards.
 
 After the migrations above, apply `db/schema.sql` to create the marketplace profile, provider, service-category, service-listing, request, quote and review tables and seed the service categories. This is a separate required schema script; it is not included in the numbered migrations. The application also expects the Neon Auth managed schema, which is provisioned by Neon.
 
