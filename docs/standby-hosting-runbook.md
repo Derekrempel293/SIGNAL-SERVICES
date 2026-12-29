@@ -20,7 +20,7 @@ The endpoint is a lightweight process/route check. It does not prove that Neon, 
 
 ## Before enabling Cloudflare standby
 
-1. Deploy the intended release to a non-production Cloudflare environment first.
+1. Deploy the reviewed feature branch to the isolated `stone-and-signal-staging` Worker using the manual `Deploy isolated Cloudflare staging` GitHub Actions workflow. It uses separate `STAGING_*` secrets and test-mode Stripe credentials.
 2. Configure and verify all required environment variables and secrets in the Cloudflare environment. Never copy production secrets into source control or CI placeholders.
 3. Confirm the Worker can reach the intended Neon database and Neon Auth configuration. Verify that both hosting environments use the intended shared production data only after an explicit production-readiness review.
 4. Configure and test Stripe webhook delivery for the actual public endpoint. Avoid having two production webhook destinations process the same events unless duplicate handling has been verified.
