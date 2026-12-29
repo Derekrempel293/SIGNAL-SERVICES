@@ -4,11 +4,11 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 
 ## Platform and infrastructure
 
-- [ ] Confirm the Cloudflare Worker `stone-and-signal` is linked to the intended GitHub repository and production branch (`main`).
-- [ ] Configure these GitHub Actions repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SIGNAL_ADMIN_EMAIL`.
+- [ ] Confirm the Cloudflare Worker `stone-and-signal` is configured as standby; Vercel remains the current primary production host.
+- [ ] For the Cloudflare standby environment, configure these GitHub Actions repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SIGNAL_ADMIN_EMAIL`.
 - [ ] Configure the GitHub Actions repository variable `CLOUDFLARE_WORKER_URL` with the canonical HTTPS Worker/custom-domain origin.
 - [ ] Never paste secrets into source control, screenshots or chat.
-- [ ] Confirm the Cloudflare Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that deployment workflow binds every required runtime secret. The feature-branch workflow now includes this binding; it is not active on production `main` until the pull request is safely reconciled, reviewed and merged.
+- [ ] Confirm the Cloudflare standby Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that the manual deployment workflow binds every required runtime secret. The feature-branch workflow includes this binding; it does not change the live Vercel production environment.
 - [ ] Confirm the production Neon project, branch and database are the intended targets.
 - [ ] Review and apply the database migrations in the README in order.
 - [ ] Apply `db/schema.sql` after the migrations to create the marketplace profile/provider/service tables and seed service categories.
@@ -20,10 +20,10 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 
 ## Stripe and payments
 
-- [ ] Add the production Stripe secret key as the GitHub Actions `STRIPE_SECRET_KEY` secret; verify the deployment workflow binds it as a Worker runtime secret.
+- [ ] For standby validation, use a Stripe test-mode key as the GitHub Actions `STRIPE_SECRET_KEY` secret; verify the deployment workflow binds it as a Worker runtime secret. Do not use live keys until the standby review is approved.
 - [ ] Register `https://YOUR_DOMAIN/api/stripe/webhook` in Stripe.
 - [ ] Subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
-- [ ] Store the webhook signing secret as the GitHub Actions `STRIPE_WEBHOOK_SECRET` secret; verify it is bound to the Worker runtime.
+- [ ] Store the test-mode webhook signing secret as the GitHub Actions `STRIPE_WEBHOOK_SECRET` secret; verify it is bound to the standby Worker runtime.
 - [ ] Test a single CAD $15 listing in Stripe test mode.
 - [ ] Test a multi-listing bundle in test mode and verify every listing is attached to the same checkout session.
 - [ ] Verify unpaid/cancelled checkout drafts never become public.
@@ -51,7 +51,7 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 
 ## Search and launch
 
-- [ ] Connect the final Cloudflare custom domain and set the GitHub Actions `CLOUDFLARE_WORKER_URL` variable to its canonical HTTPS origin; confirm the deployment supplies `NEXT_PUBLIC_SITE_URL`.
+- [ ] Configure a non-production Cloudflare standby URL in the GitHub Actions `CLOUDFLARE_WORKER_URL` variable; confirm the deployment supplies `NEXT_PUBLIC_SITE_URL`. Keep the primary public domain on Vercel until an approved failover test is complete.
 - [ ] Verify `/sitemap.xml` and `/robots.txt` on the production domain.
 - [ ] Verify page titles, descriptions, canonical URLs and social preview images.
 - [ ] Add the domain to Google Search Console and submit the sitemap.
