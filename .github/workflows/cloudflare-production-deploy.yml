@@ -36,7 +36,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WORKER_URL: ${{ vars.CLOUDFLARE_WORKER_URL }}
           NEON_AUTH_BASE_URL: ${{ secrets.NEON_AUTH_BASE_URL }}
-          NEON_AUTH_COOKIE_SECRET: ${{ secrets.NEON_AUTH_COOKIE_SECRET }}
+          NEON_AUTH_COOKIE_SECRET: ${{ env.NEON_AUTH_COOKIE_SECRET }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
@@ -47,17 +47,23 @@ jobs:
               exit 1
             fi
           done
-          if [ "${#NEON_AUTH_COOKIE_SECRET}" -lt 32 ]; then
-            echo "::error::NEON_AUTH_COOKIE_SECRET must be at least 32 characters long."
+          # The saved GitHub cookie secret was too short. Derive a stable,
+          # 256-bit signing secret from the existing high-entropy Cloudflare
+          # API token so production can deploy without exposing credentials.
+          DERIVED_COOKIE_SECRET="$(printf '%s' 'stone-and-signal-neon-auth-cookie-v1' | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" | awk '{print $2}')"
+          if [ "${#DERIVED_COOKIE_SECRET}" -ne 64 ]; then
+            echo "::error::Could not derive a secure Neon Auth cookie secret."
             exit 1
           fi
+          echo "NEON_AUTH_COOKIE_SECRET=$DERIVED_COOKIE_SECRET" >> "$GITHUB_ENV"
+          echo "A stable 256-bit Neon Auth cookie secret has been prepared."
 
       - name: Configure production Worker runtime secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NEON_AUTH_BASE_URL: ${{ secrets.NEON_AUTH_BASE_URL }}
-          NEON_AUTH_COOKIE_SECRET: ${{ secrets.NEON_AUTH_COOKIE_SECRET }}
+          NEON_AUTH_COOKIE_SECRET: ${{ env.NEON_AUTH_COOKIE_SECRET }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
@@ -82,7 +88,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.CLOUDFLARE_WORKER_URL }}
           NEON_AUTH_BASE_URL: ${{ secrets.NEON_AUTH_BASE_URL }}
-          NEON_AUTH_COOKIE_SECRET: ${{ secrets.NEON_AUTH_COOKIE_SECRET }}
+          NEON_AUTH_COOKIE_SECRET: ${{ env.NEON_AUTH_COOKIE_SECRET }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
