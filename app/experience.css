@@ -103,3 +103,19 @@
  .divisionChoicesFive .divisionCard,.divisionChoicesFive .divisionCard:nth-child(n){grid-column:1;grid-row:auto;min-height:390px;clip-path:none}
  .divisionChoicesFive .divisionCard:last-child{min-height:390px}
 }
+
+/* Complete the image mosaics: every division keeps its third Winnipeg landmark visible */
+.visualTheme-services .visualsMosaic{grid-template-rows:220px 190px 145px}
+.visualTheme-services .visualLandmark-3{grid-column:1/4;grid-row:3}
+.visualTheme-media .visualsMosaic{grid-template-rows:205px 205px 145px}
+.visualTheme-media .visualLandmark-3{display:block;grid-column:1/4;grid-row:3}
+.visualTheme-mobility .visualsMosaic{grid-template-rows:220px 190px 145px}
+.visualTheme-mobility .visualLandmark-3{grid-column:1/4;grid-row:3}
+.visualTheme-freelance .visualsMosaic{grid-template-rows:195px 215px 145px}
+.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1/4;grid-row:3}
+@media(max-width:760px){
+ .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1/3;grid-row:3}
+}
+@media(max-width:480px){
+ .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1;grid-row:4}
+}
