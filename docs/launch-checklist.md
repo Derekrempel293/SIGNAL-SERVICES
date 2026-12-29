@@ -27,7 +27,7 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 - [ ] Test a single CAD $15 listing in Stripe test mode.
 - [ ] Test a multi-listing bundle in test mode and verify every listing is attached to the same checkout session.
 - [ ] Verify unpaid/cancelled checkout drafts never become public.
-- [ ] Verify duplicate webhook delivery does not create duplicate listings or corrupt payment status.
+- [ ] Verify duplicate webhook delivery does not create duplicate listings or corrupt payment status; event IDs are recorded in `public.stripe_webhook_events`.
 - [ ] Verify refunds and chargebacks have a documented manual process; automatic refund-state synchronization is not yet implemented.
 
 ## Marketplace operations
