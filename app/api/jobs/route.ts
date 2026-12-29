@@ -110,6 +110,7 @@ export async function POST(request: NextRequest) {
       cancel_url: `${origin}/jobs/post?payment=cancelled`,
     });
     checkoutSessionId = session.id;
+    if (!session.url) throw new Error("Stripe did not return a hosted checkout URL.");
     await sql`UPDATE public.job_listings SET stripe_checkout_session_id = ${session.id} WHERE id = ANY(${draftIds}::uuid[])`;
     return NextResponse.json({ url: session.url }, { status: 200 });
   } catch(error) {
