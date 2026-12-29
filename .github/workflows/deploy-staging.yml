@@ -41,16 +41,24 @@ jobs:
           STAGING_STRIPE_WEBHOOK_SECRET: ${{ secrets.STAGING_STRIPE_WEBHOOK_SECRET }}
         run: |
           set -euo pipefail
+          missing=()
+          invalid=()
           for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID STAGING_DATABASE_URL STAGING_NEON_AUTH_BASE_URL STAGING_NEON_AUTH_COOKIE_SECRET STAGING_SIGNAL_ADMIN_EMAIL STAGING_STRIPE_SECRET_KEY STAGING_STRIPE_WEBHOOK_SECRET; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Missing required staging secret: $name"
-              exit 1
-            fi
+            if [ -z "${!name:-}" ]; then missing+=("$name"); fi
           done
-          case "$STAGING_STRIPE_SECRET_KEY" in
-            sk_test_*) echo "Stripe test-mode key confirmed." ;;
-            *) echo "::error::STAGING_STRIPE_SECRET_KEY must be a Stripe test-mode key (sk_test_...)."; exit 1 ;;
-          esac
+          [[ "${CLOUDFLARE_ACCOUNT_ID:-}" =~ ^[a-fA-F0-9]{32}$ ]] || invalid+=(CLOUDFLARE_ACCOUNT_ID)
+          [[ "${STAGING_DATABASE_URL:-}" =~ ^postgres(ql)?:// ]] || invalid+=(STAGING_DATABASE_URL)
+          [[ "${STAGING_NEON_AUTH_BASE_URL:-}" =~ ^https:// ]] || invalid+=(STAGING_NEON_AUTH_BASE_URL)
+          [[ ${#STAGING_NEON_AUTH_COOKIE_SECRET} -ge 32 ]] || invalid+=(STAGING_NEON_AUTH_COOKIE_SECRET)
+          [[ "${STAGING_SIGNAL_ADMIN_EMAIL:-}" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || invalid+=(STAGING_SIGNAL_ADMIN_EMAIL)
+          [[ "${STAGING_STRIPE_SECRET_KEY:-}" == sk_test_* ]] || invalid+=(STAGING_STRIPE_SECRET_KEY)
+          [[ "${STAGING_STRIPE_WEBHOOK_SECRET:-}" == whsec_* ]] || invalid+=(STAGING_STRIPE_WEBHOOK_SECRET)
+          if (( ${#missing[@]} > 0 || ${#invalid[@]} > 0 )); then
+            printf 'Missing secrets: %s\n' "${missing[*]:-none}"
+            printf 'Invalid formats: %s\n' "${invalid[*]:-none}"
+            exit 1
+          fi
+          echo "All required staging credentials passed format checks; values were not printed."
 
       - name: Build staging Worker
         run: npm run build:cloudflare
