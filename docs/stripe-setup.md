@@ -4,7 +4,7 @@ The employer posting flow uses Stripe-hosted Checkout. The server creates CAD ch
 
 ## Required configuration
 
-In Vercel, set these environment variables for the production environment. `NEXT_PUBLIC_SITE_URL` must be the canonical HTTPS origin for the site; checkout return URLs are built from this value, never from the incoming request host.
+For the Cloudflare production deployment, configure `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as GitHub Actions repository secrets. The deployment workflow must bind them as Worker runtime secrets. Set `NEXT_PUBLIC_SITE_URL` from the canonical HTTPS origin (the workflow currently reads `CLOUDFLARE_WORKER_URL` as a repository variable). `NEXT_PUBLIC_SITE_URL` must be the canonical HTTPS origin for the site; checkout return URLs are built from this value, never from the incoming request host.
 
 - `NEXT_PUBLIC_SITE_URL`
 - `STRIPE_SECRET_KEY`
@@ -25,7 +25,7 @@ Subscribe to:
 - `checkout.session.completed`
 - `checkout.session.async_payment_succeeded`
 
-Copy the endpoint's signing secret into the Vercel `STRIPE_WEBHOOK_SECRET` variable. Redeploy after changing environment variables.
+Copy the endpoint's signing secret into the GitHub Actions `STRIPE_WEBHOOK_SECRET` repository secret. Redeploy the Worker after changing credentials.
 
 ## Test sequence
 
