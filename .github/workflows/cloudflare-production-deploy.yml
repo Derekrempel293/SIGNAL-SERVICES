@@ -80,10 +80,14 @@ jobs:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
 
-      - name: Verify production Worker responds
+      - name: Verify production homepage and division routes
         run: |
-          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors \
-            "${WORKER_URL%/}/" >/dev/null
-          echo "Production Worker responded successfully."
+          set -euo pipefail
+          for route in / /jobs /services /media /mobility /freelance; do
+            echo "Checking ${route}"
+            curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors \
+              "${WORKER_URL%/}${route}" >/dev/null
+          done
+          echo "Production homepage and all five division routes responded successfully."
         env:
           WORKER_URL: ${{ vars.CLOUDFLARE_WORKER_URL }}
