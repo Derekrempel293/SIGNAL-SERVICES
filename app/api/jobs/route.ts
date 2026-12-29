@@ -5,6 +5,35 @@ import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 const PRICE_PER_LISTING_CENTS = 1500;
+const MAX_REQUEST_BYTES = 16_000;
+
+async function readRequestBody(request: NextRequest): Promise<string | null> {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_REQUEST_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(body);
+}
 
 function isValidDateOnly(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -13,15 +42,21 @@ function isValidDateOnly(value: string) {
 }
 
 export async function POST(request: NextRequest) {
-  if (Number(request.headers.get("content-length") ?? 0) > 16_000)
-    return NextResponse.json({ error: "The posting is too large." }, { status: 413 });
   const connectionString = process.env.DATABASE_URL;
   const stripeSecret = process.env.STRIPE_SECRET_KEY;
   if (!connectionString || !stripeSecret)
     return NextResponse.json({ error: "Online checkout is being configured. Please try again later." }, { status: 503 });
   let body: Record<string, unknown>;
-  try { body = await request.json(); }
-  catch { return NextResponse.json({ error: "Please submit a valid posting." }, { status: 400 }); }
+  try {
+    const rawBody = await readRequestBody(request);
+    if (rawBody === null)
+      return NextResponse.json({ error: "The posting is too large." }, { status: 413 });
+    body = JSON.parse(rawBody) as Record<string, unknown>;
+    if (!body || typeof body !== "object" || Array.isArray(body))
+      throw new Error("Invalid posting body.");
+  } catch {
+    return NextResponse.json({ error: "Please submit a valid posting." }, { status: 400 });
+  }
   if (typeof body.website === "string" && body.website.trim()) return NextResponse.json({ ok: true });
   const value = (key: string, max: number) => typeof body[key] === "string" ? (body[key] as string).trim().slice(0, max) : "";
   const title=value("title",120), description=value("description",3000), category=value("category",80);
