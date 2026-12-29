@@ -36,9 +36,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.CLOUDFLARE_WORKER_URL }}
-          NEON_AUTH_BASE_URL: ${{ secrets.NEON_AUTH_BASE_URL }}
-          NEON_AUTH_COOKIE_SECRET: ${{ secrets.NEON_AUTH_COOKIE_SECRET }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEON_AUTH_BASE_URL: https://example.neon.tech
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
 
       - name: Verify production Worker responds
         run: |
