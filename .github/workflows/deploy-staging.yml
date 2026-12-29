@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Check out reviewed feature branch
+      - name: Check out the branch selected for this manual staging run
         uses: actions/checkout@v4
         with:
-          ref: feature/freelance-skills-marketplace
+          ref: ${{ github.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
