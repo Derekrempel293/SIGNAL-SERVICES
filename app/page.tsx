@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "./components/brand-logo";
 
 const divisions = [
   {name:"Employers",second:"& Staffing",eyebrow:"FOR EMPLOYERS & WORKERS",description:"Post shifts, find workers and explore daily or weekly opportunities across a wide range of industries.",tags:["Construction","Warehousing","Manufacturing","Hospitality","Retail","Healthcare support","Transportation","Trades"],href:"/jobs",action:"Enter Staffing",className:"staffingCard",note:"BLACK · ORANGE · CREAM"},
@@ -18,7 +19,7 @@ const cardImages = [
 
 export default function Home() {
   return <main className="divisionHome">
-    <header className="divisionHeader wrap"><a className="brand brandLockup" href="/"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
+    <header className="divisionHeader wrap"><BrandLogo /><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
     <section className="divisionIntro wrap"><div className="eyebrow">FIVE CONNECTED DIVISIONS</div><h1>One name.<br/><em>Five ways forward.</em></h1><p>Choose the experience that fits what you need. Each division has its own focus and identity, connected through the STONE &amp; SIGNAL network.</p></section>
     <section className="futureCityHero wrap" aria-label="Futuristic Winnipeg skyline">
       <div className="futureCityPhoto" role="img" aria-label="Canadian Museum for Human Rights and downtown Winnipeg skyline at night">
@@ -45,6 +46,6 @@ export default function Home() {
     <section className="divisionChoices divisionChoicesFive wrap">
       {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}>{cardImages[d.href === "/jobs" ? 0 : d.href === "/services" ? 1 : d.href === "/media" ? 2 : d.href === "/mobility" ? 3 : 4]}<div className="divisionCardShade" aria-hidden="true"/><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
     </section>
-    <footer className="divisionFooter wrap"><span>STONE &amp; SIGNAL</span><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
+    <footer className="divisionFooter wrap"><span>WINNIPEG · MANITOBA</span><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
   </main>;
 }
