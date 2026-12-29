@@ -41,7 +41,7 @@ jobs:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
         run: |
-          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID WORKER_URL NEON_AUTH_BASE_URL NEON_AUTH_COOKIE_SECRET DATABASE_URL STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET; do
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID WORKER_URL NEON_AUTH_BASE_URL NEON_AUTH_COOKIE_SECRET DATABASE_URL; do
             if [ -z "${!name}" ]; then
               echo "::error::Missing required GitHub secret or variable: $name"
               exit 1
@@ -65,8 +65,13 @@ jobs:
           printf '%s' "$NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --name stone-and-signal
           printf '%s' "$NEON_AUTH_COOKIE_SECRET" | npx wrangler secret put NEON_AUTH_COOKIE_SECRET --name stone-and-signal
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL --name stone-and-signal
-          printf '%s' "$STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --name stone-and-signal
-          printf '%s' "$STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --name stone-and-signal
+          if [ -n "$STRIPE_SECRET_KEY" ] && [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
+            printf '%s' "$STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --name stone-and-signal
+            printf '%s' "$STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --name stone-and-signal
+            echo "Stripe payment secrets configured."
+          else
+            echo "::warning::Stripe secrets are not both configured. Deploying the site with payments unavailable until both are added."
+          fi
 
       - name: Build and deploy the OpenNext Cloudflare Worker
         run: |
