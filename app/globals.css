@@ -362,3 +362,23 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .futureImageNote{font-size:10px;line-height:1.7;color:#898f99;margin:13px 0 0}
 @media(max-width:760px){.futureSectionHead{display:block}.futureSectionHead>p{margin-top:14px}.futureLandmarkGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.futureLandmark{min-height:190px;padding:15px}}
 @media(max-width:460px){.futureLandmarkGrid{grid-template-columns:1fr}.futureLandmark{min-height:205px}}
+
+
+/* Cinematic Winnipeg night-skyline hero */
+.futureCityHero{padding:4px 0 28px}
+.futureCityPhoto{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(310px,48vw,560px);background:#090f19 url("https://upload.wikimedia.org/wikipedia/commons/f/fb/Canadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night%2C_Manitoba%2C_Canada.jpg") center 48%/cover no-repeat;border:1px solid #39424d;box-shadow:0 22px 70px #0008}
+.futureCityPhoto:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050b16ed 0%,#08111bb8 34%,#08111b20 76%),linear-gradient(0deg,#050912b8,#05091200 55%),linear-gradient(120deg,#00d9ff30 0%,transparent 43%,#ff3b9d25 78%,#ff8b3033);mix-blend-mode:screen}
+.futureCityPhoto:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,#c7f5ff08 0px,#c7f5ff08 1px,transparent 1px,transparent 5px),linear-gradient(110deg,transparent 30%,#00d9ff10 48%,transparent 65%);box-shadow:inset 0 0 100px #020711}
+.futureCityCopy{position:absolute;left:clamp(22px,5vw,64px);top:50%;transform:translateY(-50%);max-width:520px}
+.futureCityCopy>span,.futureCityCoordinates{font-size:9px;font-weight:800;letter-spacing:.2em;color:#8deeff}
+.futureCityCopy h2{font:900 clamp(42px,7vw,88px)/.92 Manrope,sans-serif;letter-spacing:-.07em;color:#f8f5ee;margin:20px 0;text-shadow:0 4px 30px #000}
+.futureCityCopy h2 em{font-style:normal;color:#ff9147;text-shadow:0 0 26px #ff6b2d70}
+.futureCityCopy p{font-size:13px;letter-spacing:.04em;color:#d5e0e8}
+.futureCityCoordinates{position:absolute;right:24px;bottom:22px;color:#d3e4eb;font-size:8px;text-align:right}
+.futureCityCoordinates b{color:#ff934c;padding:0 7px}
+.futurePhotoCredit{font-size:9px;color:#939ba5;line-height:1.6;padding:8px 2px 0}
+.futurePhotoCredit a{color:#a9dce9;text-decoration:underline;text-underline-offset:2px}
+.futureLandmark{filter:saturate(.82) contrast(1.08)}
+.futureLandmark:hover{filter:saturate(1.12) contrast(1.12);border-color:#6edff4;transition:filter .25s ease,border-color .25s ease}
+.futureLandmark:before{background:linear-gradient(180deg,#06101a20 0%,#06101a45 36%,#070b12ed 100%),linear-gradient(125deg,#00d9ff35,#b51dff20 48%,#ff6b1a40 100%);mix-blend-mode:screen}
+@media(max-width:600px){.futureCityPhoto{min-height:350px;background-position:57% center}.futureCityCopy{left:20px;right:18px}.futureCityCopy h2{font-size:52px}.futureCityCoordinates{right:14px;bottom:13px;font-size:7px}}
