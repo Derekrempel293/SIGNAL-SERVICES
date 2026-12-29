@@ -65,7 +65,9 @@ npm run preview
 
 GitHub Actions runs the OpenNext Cloudflare build on branch and pull-request updates. This validates both the Next.js build and Cloudflare Worker adaptation. A successful build does not mean the app has been deployed or that external services are configured.
 
-## Cloudflare Workers deployment
+## Cloudflare Workers standby deployment
+
+Vercel remains the current primary production host. Cloudflare Workers is a planned standby host; this repository's Cloudflare build and manual deployment workflow do not switch production traffic or establish automatic failover. Keep the existing primary host and DNS unchanged unless the owner explicitly approves a tested traffic change.
 
 Cloudflare currently recommends vinext for new Next.js projects. This repository already uses Next.js 16 and has application features that need compatibility validation, so this first deployment path uses the documented OpenNext adapter to minimize framework changes. Reassess vinext only after feature-by-feature testing; do not migrate the framework as part of the initial hosting setup.
 
@@ -78,7 +80,7 @@ This repository is configured for the OpenNext Cloudflare adapter and Cloudflare
 - Deploy command in Cloudflare Workers Builds: `npx opennextjs-cloudflare deploy`
 - Node.js compatibility is enabled in `wrangler.jsonc`.
 
-Connect this GitHub repository in Cloudflare Workers & Pages > Create application > Workers Builds. Use `main` as the production branch; keep `feature/freelance-skills-marketplace` as a preview branch until it has been tested. Configure the environment variables listed above in the Worker build/deployment settings for the appropriate environments. Do not put secrets in GitHub source files.
+Connect this GitHub repository in Cloudflare Workers & Pages > Create application > Workers Builds only for the standby environment. Keep `main` as the source branch for the manually approved standby release; keep `feature/freelance-skills-marketplace` as a preview branch until it has been reviewed and tested. Configure the environment variables listed above for the standby environment. Do not put secrets in GitHub source files. Do not point the public domain at this Worker until the standby runbook's checks and an owner-approved traffic-switch plan are complete.
 
 The local Cloudflare preview command is `npm run preview`. A real Cloudflare deployment requires an authenticated Cloudflare account and configured Worker environment variables; the repository configuration alone does not deploy it.
 
