@@ -18,6 +18,13 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 - [ ] Configure `SIGNAL_ADMIN_EMAIL` as a protected Worker runtime secret/setting and confirm the admin account can sign in.
 - [ ] Verify backup, restore and access-control arrangements for the database.
 
+## Cloudflare staging validation
+
+- [ ] Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets with the minimum required Worker permissions.
+- [ ] Configure isolated staging secrets: `STAGING_DATABASE_URL` (a separate Neon staging branch/database), `STAGING_NEON_AUTH_BASE_URL`, `STAGING_NEON_AUTH_COOKIE_SECRET`, `STAGING_SIGNAL_ADMIN_EMAIL`, `STAGING_STRIPE_SECRET_KEY` (must begin with `sk_test_`), and `STAGING_STRIPE_WEBHOOK_SECRET` from a Stripe test-mode endpoint.
+- [ ] Run the manual `Deploy isolated Cloudflare staging` workflow only after the staging database schema/migrations are prepared.
+- [ ] Verify staging sign-in, admin access, employer checkout, webhook fulfillment, provider consent/publication, and core request flows without using production credentials or data.
+
 ## Stripe and payments
 
 - [ ] For standby validation, use a Stripe test-mode key as the GitHub Actions `STRIPE_SECRET_KEY` secret; verify the deployment workflow binds it as a Worker runtime secret. Do not use live keys until the standby review is approved.
