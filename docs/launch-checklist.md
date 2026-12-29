@@ -5,8 +5,10 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 ## Platform and infrastructure
 
 - [ ] Confirm the Cloudflare Worker `stone-and-signal` is linked to the intended GitHub repository and production branch (`main`).
-- [ ] Configure the required GitHub Actions repository secrets and variables for the Cloudflare production workflow; never paste secrets into source control or chat.
-- [ ] Confirm the Cloudflare Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that deployment workflow binds every required runtime secret.
+- [ ] Configure these GitHub Actions repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SIGNAL_ADMIN_EMAIL`.
+- [ ] Configure the GitHub Actions repository variable `CLOUDFLARE_WORKER_URL` with the canonical HTTPS Worker/custom-domain origin.
+- [ ] Never paste secrets into source control, screenshots or chat.
+- [ ] Confirm the Cloudflare Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that deployment workflow binds every required runtime secret. The feature-branch workflow now includes this binding; it is not active on production `main` until the pull request is safely reconciled, reviewed and merged.
 - [ ] Confirm the production Neon project, branch and database are the intended targets.
 - [ ] Review and apply the database migrations in the README in order.
 - [ ] Apply `db/schema.sql` after the migrations to create the marketplace profile/provider/service tables and seed service categories.
