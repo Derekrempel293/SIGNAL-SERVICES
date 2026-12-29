@@ -1,6 +1,6 @@
 # STONE & SIGNAL — Cloudflare staging
 
-This is a separate staging target. The existing Vercel production deployment and the existing `stone-and-signal` Worker are not replaced by these steps.
+This is a separate staging target maintained on the `cloudflare-staging` Git branch. The existing Vercel production deployment and the existing `stone-and-signal` Worker are not targeted by staging deployments. Keep staging-only work on this branch: the pre-existing Cloudflare build trigger watches `main` and deploys to the original Worker.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ The workflow builds and deploys only the named `staging` Wrangler environment, t
 
 ## Deploy
 
-After adding all five GitHub secrets:
+After adding all five GitHub secrets, keep the source branch set to `cloudflare-staging` when running the workflow. Do not choose `main`.
 
 1. Open the repository's **Actions** tab.
 2. Select **Deploy Cloudflare staging**.

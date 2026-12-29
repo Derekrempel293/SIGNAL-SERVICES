@@ -2,7 +2,7 @@ name: Application CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, cloudflare-staging]
   pull_request:
     branches: [main]
 
