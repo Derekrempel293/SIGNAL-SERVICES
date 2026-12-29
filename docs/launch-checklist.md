@@ -8,6 +8,7 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 - [ ] Configure all production environment variables in Vercel; never paste secrets into source control.
 - [ ] Confirm the production Neon project, branch and database are the intended targets.
 - [ ] Review and apply the database migrations in the README in order.
+- [ ] Apply `db/schema.sql` after the migrations to create the marketplace profile/provider/service tables and seed service categories.
 - [x] Apply `005_allow_bundle_checkout_sessions.sql` to the development Neon branch; the non-unique checkout-session index was verified there on 2026-12-28.
 - [ ] Apply and verify `005_allow_bundle_checkout_sessions.sql` on the intended production Neon branch before enabling multi-listing purchases in production.
 - [ ] Confirm the Neon Auth callback/origin configuration matches the final custom domain.
