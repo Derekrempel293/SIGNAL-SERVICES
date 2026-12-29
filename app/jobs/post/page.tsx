@@ -1,4 +1,5 @@
 "use client";
+import { BrandLogo } from "../../components/brand-logo";
 import { FormEvent, useState } from "react";
 
 export default function PostJobPage() {
@@ -14,7 +15,7 @@ export default function PostJobPage() {
    window.location.assign(result.url);
   } catch(error) { setStatus("error"); setMessage(error instanceof Error?error.message:"Please try again later."); }
  }
- return <main><nav className="nav wrap"><a className="brand brandLockup" href="/"><img src="/signal-services-mark.svg" alt=""/><span className="brandWords">SIGNAL <b>SERVICES</b></span></a><div className="navlinks"><a href="/jobs">Browse jobs</a><a href="/services">Services</a><a href="/account">Account</a></div></nav>
+ return <main><nav className="nav wrap"><BrandLogo /><div className="navlinks"><a href="/jobs">Browse jobs</a><a href="/services">Services</a><a href="/account">Account</a></div></nav>
  <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">EMPLOYER TOOLS</div><h1>Post a local job.<br/><em>Find your people.</em></h1><p>Share a daily shift or a weekly opportunity with workers in your community.</p></div></section>
  <section className="wrap joinContent"><div className="joinIntro"><div className="eyebrow muted">NEW JOB LISTING</div><h2>Put good work <em>in motion.</em></h2><p>Be clear about the work, location, schedule and pay. Employers are responsible for lawful wages, workplace safety and all applicable employment obligations.</p><p className="jobBetaNote">Posting fee: CAD $15.00 per listing. Payment is securely processed by Stripe. Your listing is published after payment is verified.</p></div>
  <form className="joinForm" onSubmit={submit}>
