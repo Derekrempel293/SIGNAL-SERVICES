@@ -8,7 +8,7 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 - [ ] For the Cloudflare standby environment, configure these GitHub Actions repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `DATABASE_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SIGNAL_ADMIN_EMAIL`.
 - [ ] Configure the GitHub Actions repository variable `CLOUDFLARE_WORKER_URL` with the canonical HTTPS Worker/custom-domain origin.
 - [ ] Never paste secrets into source control, screenshots or chat.
-- [ ] Confirm the Cloudflare standby Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that the manual deployment workflow binds every required runtime secret. The feature-branch workflow includes this binding; it does not change the live Vercel production environment.
+- [ ] Confirm the Cloudflare standby Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that the manual deployment workflow binds every required runtime secret. The isolated staging workflow binds its separate staging credentials; it does not change the live Vercel production environment.
 - [ ] Confirm the production Neon project, branch and database are the intended targets.
 - [ ] Review and apply the database migrations in the README in order.
 - [ ] Apply `db/schema.sql` after the migrations to create the marketplace profile/provider/service tables and seed service categories.
