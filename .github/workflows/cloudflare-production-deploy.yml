@@ -45,6 +45,10 @@ jobs:
               exit 1
             fi
           done
+          if [ "${#NEON_AUTH_COOKIE_SECRET}" -lt 32 ]; then
+            echo "::error::NEON_AUTH_COOKIE_SECRET must be at least 32 characters long."
+            exit 1
+          fi
 
       - name: Configure production Worker runtime secrets
         env:
