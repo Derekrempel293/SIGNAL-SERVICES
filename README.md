@@ -84,7 +84,7 @@ This repository is configured for the OpenNext Cloudflare adapter and Cloudflare
 
 Connect this GitHub repository in Cloudflare Workers & Pages > Create application > Workers Builds only for the standby environment. Keep `main` as the source branch for the manually approved standby release; keep `feature/freelance-skills-marketplace` as a preview branch until it has been reviewed and tested. Configure the environment variables listed above for the standby environment. Do not put secrets in GitHub source files. Do not point the public domain at this Worker until the standby runbook's checks and an owner-approved traffic-switch plan are complete.
 
-The local Cloudflare preview command is `npm run preview`. A real Cloudflare deployment requires an authenticated Cloudflare account and configured Worker environment variables; the repository configuration alone does not deploy it.
+The isolated staging deployment is available as a manual GitHub Actions workflow (Deploy isolated Cloudflare staging). It targets `stone-and-signal-staging`, requires separate `STAGING_*` secrets and a Stripe test-mode key, and does not change production DNS or traffic. The local Cloudflare preview command is `npm run preview`. A real Cloudflare deployment requires an authenticated Cloudflare account and configured Worker environment variables; the repository configuration alone does not deploy it.
 
 ## Marketplace operating boundaries
 
