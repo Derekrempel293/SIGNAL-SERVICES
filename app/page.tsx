@@ -13,9 +13,8 @@ export default function Home() {
   return <main className="divisionHome">
     <header className="divisionHeader wrap"><BrandLogo /><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
     <section className="divisionIntro wrap"><div className="eyebrow">FIVE CONNECTED DIVISIONS</div><h1>One name.<br/><em>Five ways forward.</em></h1><p>Choose the experience that fits what you need. Each division has its own focus and identity, connected through the STONE &amp; SIGNAL network.</p></section>
-    <section className="futureCityHero wrap" aria-label="Futuristic Winnipeg skyline">
-      <div className="futureCityPhoto" role="img" aria-label="Canadian Museum for Human Rights and downtown Winnipeg skyline at night">
-        <img className="futureCityImg" src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Canadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night%2C_Manitoba%2C_Canada.jpg" alt="Futuristic Winnipeg-inspired city skyline at night" fetchPriority="high"/><div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Recognizable Winnipeg. Reimagined after dark.</p></div>
+    <section className="futureCityHero wrap" aria-label="Abstract Winnipeg-inspired city composition">
+      <div className="futureCityPhoto" role="img" aria-label="Abstract Winnipeg-inspired skyline formed from layered geometry and luminous architectural lines"><div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Winnipeg, translated into light, geometry and signal.</p></div>
         <div className="futureCityCoordinates">49°53′N&nbsp; 97°08′W <b>///</b> PRAIRIE CITY NETWORK</div>
       </div>
     </section>
