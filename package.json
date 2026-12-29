@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:cloudflare": "opennextjs-cloudflare build --env staging",
+    "preview:cloudflare": "opennextjs-cloudflare build --env staging && opennextjs-cloudflare preview --env staging",
+    "deploy:cloudflare:staging": "opennextjs-cloudflare build --env staging && opennextjs-cloudflare deploy --env staging"
   },
   "dependencies": {
     "next": "^16.0.0",
@@ -21,6 +24,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.7.0",
-    "@opennextjs/cloudflare": "^1.21.2"
+    "@opennextjs/cloudflare": "^1.21.2",
+    "wrangler": "^4.160.1"
   }
 }
