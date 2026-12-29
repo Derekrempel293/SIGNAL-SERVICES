@@ -32,6 +32,7 @@ export default async function JobsPage() {
       </nav>
 
       <section className="directoryHero jobsHero">
+        <img className="jobsHeroPhoto" src="https://mcp.runwayml.com/s/6c7560eb-dad7-417c-a1f6-444636016396?via=chatgpt&ref=e6HM9WAGF-" alt="" aria-hidden="true" fetchPriority="high" />
         <div className="wrap">
           <div className="eyebrow">EMPLOYERS &amp; STAFFING · WINNIPEG, MANITOBA</div>
           <h1>Find the people.<br /><em>Find the work.</em></h1>
@@ -51,6 +52,17 @@ export default async function JobsPage() {
         <div className="eyebrow muted">A CITY BUILT BY PEOPLE</div>
         <h2>Every shift moves<br /><em>Winnipeg forward.</em></h2>
         <p>From the trades and shop floors to hospitality, logistics and neighbourhood businesses, find opportunities that keep the city moving.</p>
+      </section>
+
+      <section className="jobsPhotoBand wrap" aria-label="Staffing and workforce in Winnipeg">
+        <figure className="jobsPhotoCard jobsPhotoCardWide">
+          <img src="https://mcp.runwayml.com/s/493de1da-c8c0-44bd-a934-d19ad19aa253?via=chatgpt&ref=e6HM9WAGF-" alt="Staffing consultants meeting a candidate in a modern Winnipeg office" loading="lazy" />
+          <figcaption><span>01 / PEOPLE &amp; OPPORTUNITY</span><strong>Good work starts with a conversation.</strong></figcaption>
+        </figure>
+        <figure className="jobsPhotoCard">
+          <img src="https://mcp.runwayml.com/s/198cc7d6-cd92-459f-b2f1-7964eae30344?via=chatgpt&ref=e6HM9WAGF-" alt="Skilled tradespeople arriving for a shift at a Winnipeg industrial facility" loading="lazy" />
+          <figcaption><span>02 / SKILLED WORKFORCE</span><strong>Built around the people who keep Winnipeg moving.</strong></figcaption>
+        </figure>
       </section>
 
       <section className="industryBand">
