@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth/server";
 import { isVerifiedAdmin } from "@/lib/auth/admin";
+import { readJsonObject } from "@/lib/read-json-object";
 
 export const runtime = "nodejs";
 
@@ -26,9 +27,14 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     return NextResponse.json({ error: "Invalid application ID." }, { status: 400 });
   }
 
-  let body: { status?: unknown };
-  try { body = await request.json(); }
-  catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const parsed = await readJsonObject(request, 2_000);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.reason === "too_large" ? "The request is too large." : "Invalid request." },
+      { status: parsed.reason === "too_large" ? 413 : 400 },
+    );
+  }
+  const body = parsed.body;
   if (typeof body.status !== "string" || !allowedStatuses.includes(body.status as typeof allowedStatuses[number])) {
     return NextResponse.json({ error: "Choose a valid application status." }, { status: 400 });
   }
