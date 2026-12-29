@@ -424,3 +424,70 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .futureLandmark:before{z-index:1!important;mix-blend-mode:normal!important}
 .futureLandmark:after{z-index:1!important}
 .futureLandmark>*:not(.landmarkImage){position:relative;z-index:2}
+
+
+/* STONE & SIGNAL — abstract visual direction (no photographic imagery) */
+.futureCityPhoto{
+  background:
+    radial-gradient(ellipse at 76% 42%,#ed741944 0%,transparent 23%),
+    radial-gradient(ellipse at 55% 80%,#7a4bff2b 0%,transparent 34%),
+    linear-gradient(125deg,#111923 0%,#25202d 48%,#101b25 100%) !important;
+}
+.futureCityPhoto:before{
+  z-index:1!important;opacity:1!important;mix-blend-mode:normal!important;
+  background:
+    repeating-linear-gradient(115deg,transparent 0 42px,#ffffff09 43px 44px,transparent 45px 82px),
+    linear-gradient(90deg,#090e18ed 0%,#101522a8 48%,#10152220 100%)!important;
+}
+.futureCityPhoto:after{
+  z-index:1!important;
+  background:
+    linear-gradient(135deg,transparent 0 38%,#ed74192a 38.2% 38.6%,transparent 38.8% 100%),
+    repeating-linear-gradient(0deg,#d5e6f009 0 1px,transparent 1px 6px),
+    radial-gradient(ellipse at 75% 45%,transparent 0 17%,#ed741920 17.2% 17.5%,transparent 17.7% 100%)!important;
+}
+.futureCityImg,.landmarkImage,.divisionCardImage,.divisionHeroVisual img,.directoryHeroPhoto img,
+.visualsMosaic img{display:none!important}
+.futureLandmark{background-image:none!important;isolation:isolate;overflow:hidden}
+.futureLandmark:before{
+  z-index:0!important;mix-blend-mode:normal!important;
+  background:
+    linear-gradient(145deg,transparent 0 42%,#ffffff0b 42.2% 42.7%,transparent 43% 100%),
+    repeating-linear-gradient(135deg,transparent 0 24px,#ffffff08 25px 26px,transparent 27px 52px),
+    radial-gradient(ellipse at 80% 15%,#ed741932,transparent 55%)!important;
+}
+.futureLandmark:after{
+  z-index:0!important;
+  background:linear-gradient(180deg,#11192355,#090d15e8)!important;
+}
+.futureLandmark>*:not(.landmarkImage){position:relative;z-index:2}
+.futureMuseum:before{background:radial-gradient(ellipse at 70% 22%,#ed741955,transparent 48%),linear-gradient(135deg,transparent 48%,#f4f0e822 49% 50%,transparent 51%)!important}
+.futureForks:before{background:repeating-linear-gradient(90deg,transparent 0 26px,#25e6ff18 27px 28px),linear-gradient(135deg,#25e6ff20,transparent 60%)!important}
+.futureRichardson:before{background:repeating-linear-gradient(90deg,transparent 0 18px,#c7bfb122 19px 21px),linear-gradient(135deg,#ed74192b,transparent 70%)!important}
+.futureArena:before{background:radial-gradient(ellipse at 50% 45%,#ed74193b 0 22%,transparent 23%),repeating-radial-gradient(ellipse at 50% 45%,transparent 0 34px,#ffffff13 35px 36px)!important}
+.futureTrueNorth:before{background:linear-gradient(110deg,transparent 0 25%,#25e6ff25 25.5% 26%,transparent 26.5% 58%,#ed741933 58.5% 59%,transparent 59.5%)!important}
+.future300:before{background:repeating-linear-gradient(90deg,transparent 0 30px,#c7bfb122 31px 33px),linear-gradient(135deg,#a78bfa2b,transparent 65%)!important}
+.futureImageNote{color:#aaa69e}
+.divisionCard{background-color:#151b23}
+.divisionCard:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8;
+  background:repeating-linear-gradient(135deg,transparent 0 42px,#ffffff0a 43px 44px,transparent 45px 84px),
+  radial-gradient(ellipse at 78% 20%,#ed741933,transparent 48%)}
+.staffingCard:before{background:repeating-linear-gradient(135deg,transparent 0 34px,#ed74191c 35px 37px,transparent 38px 70px),radial-gradient(ellipse at 82% 18%,#ed741944,transparent 48%)}
+.servicesCard:before{background:linear-gradient(135deg,transparent 0 38%,#aab4c522 38.5% 39%,transparent 39.5%),radial-gradient(ellipse at 80% 20%,#8795a733,transparent 52%)}
+.mediaCard:before{background:repeating-linear-gradient(0deg,transparent 0 28px,#328dff20 29px 30px,transparent 31px 58px),radial-gradient(ellipse at 78% 18%,#286bff55,transparent 52%)}
+.mobilityCard:before{background:linear-gradient(125deg,transparent 0 38%,#9af06c22 38.5% 39%,transparent 39.5%),radial-gradient(ellipse at 78% 18%,#35c98b44,transparent 52%)}
+.freelanceCard:before{background:repeating-radial-gradient(ellipse at 80% 20%,transparent 0 28px,#c9a6ff1c 29px 30px),radial-gradient(ellipse at 78% 18%,#8c58d744,transparent 52%)}
+.divisionCardShade{background:linear-gradient(90deg,#10151deF 0%,#10151dba 60%,#10151d66 100%)!important}
+.divisionCard>*:not(.divisionCardImage):not(.divisionCardShade){position:relative;z-index:2}
+.newDivisionHero{background-image:none!important}
+.newDivisionHero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(125deg,transparent 0 48px,#ffffff0a 49px 50px,transparent 51px 96px),radial-gradient(ellipse at 78% 30%,#ffffff13,transparent 48%)}
+.newDivisionHero:after{z-index:1}
+.directoryHero{background-image:none!important}
+.directoryHero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 82% 20%,#ed74192b,transparent 45%),repeating-linear-gradient(135deg,transparent 0 38px,#ffffff08 39px 40px,transparent 41px 78px)}
+.directoryHero:after{z-index:1}
+.visualsMosaic{position:relative}
+.visualsMosaic figure{background:linear-gradient(135deg,#202a36,#121923);border:1px solid #3a4655;overflow:hidden}
+.visualsMosaic figure:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 30px,#ffffff0b 31px 32px,transparent 33px 62px),radial-gradient(ellipse at 78% 20%,#ed741933,transparent 55%)}
+.visualsMosaic figcaption,.visualsMosaic .visualFeatureIndex{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){.divisionCard:before{transition:transform .6s ease}.divisionCard:hover:before{transform:scale(1.08)}}
