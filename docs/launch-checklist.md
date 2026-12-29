@@ -4,23 +4,24 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 
 ## Platform and infrastructure
 
-- [ ] Confirm the production Vercel project is linked to the intended GitHub repository and branch.
-- [ ] Configure all production environment variables in Vercel; never paste secrets into source control.
+- [ ] Confirm the Cloudflare Worker `stone-and-signal` is linked to the intended GitHub repository and production branch (`main`).
+- [ ] Configure the required GitHub Actions repository secrets and variables for the Cloudflare production workflow; never paste secrets into source control or chat.
+- [ ] Confirm the Cloudflare Worker runtime has the required bindings, including `SIGNAL_ADMIN_EMAIL`, and that deployment workflow binds every required runtime secret.
 - [ ] Confirm the production Neon project, branch and database are the intended targets.
 - [ ] Review and apply the database migrations in the README in order.
 - [ ] Apply `db/schema.sql` after the migrations to create the marketplace profile/provider/service tables and seed service categories.
 - [x] Apply `005_allow_bundle_checkout_sessions.sql` to the development Neon branch; the non-unique checkout-session index was verified there on 2026-12-28.
 - [ ] Apply and verify `005_allow_bundle_checkout_sessions.sql` on the intended production Neon branch before enabling multi-listing purchases in production.
-- [ ] Confirm the Neon Auth callback/origin configuration matches the final custom domain.
-- [ ] Confirm the admin email environment variable is correct and the admin account can sign in.
+- [ ] Confirm the Neon Auth callback/origin configuration matches the final Cloudflare Worker/custom domain.
+- [ ] Configure `SIGNAL_ADMIN_EMAIL` as a protected Worker runtime secret/setting and confirm the admin account can sign in.
 - [ ] Verify backup, restore and access-control arrangements for the database.
 
 ## Stripe and payments
 
-- [ ] Add the production Stripe secret key to Vercel as a server-side environment variable.
+- [ ] Add the production Stripe secret key as the GitHub Actions `STRIPE_SECRET_KEY` secret; verify the deployment workflow binds it as a Worker runtime secret.
 - [ ] Register `https://YOUR_DOMAIN/api/stripe/webhook` in Stripe.
 - [ ] Subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
-- [ ] Store the webhook signing secret in Vercel as `STRIPE_WEBHOOK_SECRET`.
+- [ ] Store the webhook signing secret as the GitHub Actions `STRIPE_WEBHOOK_SECRET` secret; verify it is bound to the Worker runtime.
 - [ ] Test a single CAD $15 listing in Stripe test mode.
 - [ ] Test a multi-listing bundle in test mode and verify every listing is attached to the same checkout session.
 - [ ] Verify unpaid/cancelled checkout drafts never become public.
@@ -48,7 +49,7 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 
 ## Search and launch
 
-- [ ] Connect the final custom domain and set `NEXT_PUBLIC_SITE_URL` to its canonical HTTPS origin.
+- [ ] Connect the final Cloudflare custom domain and set the GitHub Actions `CLOUDFLARE_WORKER_URL` variable to its canonical HTTPS origin; confirm the deployment supplies `NEXT_PUBLIC_SITE_URL`.
 - [ ] Verify `/sitemap.xml` and `/robots.txt` on the production domain.
 - [ ] Verify page titles, descriptions, canonical URLs and social preview images.
 - [ ] Add the domain to Google Search Console and submit the sitemap.
