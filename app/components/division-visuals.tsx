@@ -37,7 +37,7 @@ export default function DivisionVisuals({
       </div>
       <div className="visualsMosaic">
         <figure className="visualFeature">
-          <div className="abstractVisual abstractVisualFeature" aria-hidden="true" />
+          <img src={featureImage} alt={featureAlt} loading="lazy" />
           <span className="visualFeatureIndex">FIELD / 01</span>
           <figcaption>
             <small>THE WORK, IN FOCUS</small>
@@ -46,7 +46,7 @@ export default function DivisionVisuals({
         </figure>
         {landmarks.slice(0, 3).map((landmark, index) => (
           <figure className={`visualLandmark visualLandmark-${index + 1}`} key={landmark.label}>
-            <div className={`abstractVisual abstractVisualLandmark abstractVisualLandmark-${index + 1}`} aria-hidden="true" />
+            <img src={landmark.src} alt={landmark.alt} loading="lazy" />
             <figcaption>
               <small>WINNIPEG / 0{index + 2}</small>
               <strong>{landmark.label}</strong>
