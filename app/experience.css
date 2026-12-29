@@ -79,3 +79,27 @@
  .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:none}
  .visualsFootnote{font-size:7px;letter-spacing:.1em}
 }
+
+/* Home division cards: asymmetrical, abstract image placement without abstracting the subject matter */
+.divisionChoicesFive{grid-template-columns:1.12fr .88fr;grid-template-rows:repeat(3,minmax(360px,auto));gap:18px;align-items:stretch}
+.divisionChoicesFive .divisionCard{min-height:440px;border:1px solid #ffffff35;box-shadow:0 22px 60px #0004}
+.divisionChoicesFive .divisionCard:nth-child(1){grid-column:1;grid-row:1;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.divisionChoicesFive .divisionCard:nth-child(2){grid-column:2;grid-row:1;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.divisionChoicesFive .divisionCard:nth-child(3){grid-column:1;grid-row:2;clip-path:polygon(0 0,100% 4%,100% 100%,0 100%)}
+.divisionChoicesFive .divisionCard:nth-child(4){grid-column:2;grid-row:2;clip-path:polygon(0 0,100% 0,100% 100%,4% 100%)}
+.divisionChoicesFive .divisionCard:nth-child(5){grid-column:1/3;grid-row:3;min-height:360px;clip-path:polygon(0 0,98% 0,100% 100%,2% 100%)}
+.divisionChoicesFive .divisionCard:after{content:"01";position:absolute;z-index:1;right:24px;top:14px;font:900 clamp(64px,10vw,126px)/1 Manrope,sans-serif;letter-spacing:-.09em;color:#ffffff18;pointer-events:none}
+.divisionChoicesFive .divisionCard:nth-child(2):after{content:"02"}
+.divisionChoicesFive .divisionCard:nth-child(3):after{content:"03"}
+.divisionChoicesFive .divisionCard:nth-child(4):after{content:"04"}
+.divisionChoicesFive .divisionCard:nth-child(5):after{content:"05"}
+.divisionChoicesFive .divisionCard .divisionEyebrow{max-width:70%;letter-spacing:.2em}
+.divisionChoicesFive .divisionCard h2{font-size:clamp(30px,4vw,48px);line-height:.98;letter-spacing:-.06em;max-width:540px}
+.divisionChoicesFive .divisionCard p{max-width:470px;line-height:1.8}
+.divisionChoicesFive .divisionPills{max-width:540px}
+.divisionChoicesFive .divisionCard small{letter-spacing:.16em}
+@media(max-width:760px){
+ .divisionChoicesFive{grid-template-columns:1fr;grid-template-rows:none;gap:14px}
+ .divisionChoicesFive .divisionCard,.divisionChoicesFive .divisionCard:nth-child(n){grid-column:1;grid-row:auto;min-height:390px;clip-path:none}
+ .divisionChoicesFive .divisionCard:last-child{min-height:390px}
+}
