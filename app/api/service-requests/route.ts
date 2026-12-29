@@ -1,19 +1,25 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { consumeSubmissionLimit, getRequestIp } from "@/lib/rate-limit";
+import { readJsonObject } from "@/lib/read-json-object";
 
 export const runtime = "nodejs";
 
-export async function POST(request: NextRequest) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > 16_000) return NextResponse.json({ error: "The request is too large." }, { status: 413 });
+function isValidDateOnly(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
 
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Please submit a valid form." }, { status: 400 });
+export async function POST(request: NextRequest) {
+  const parsed = await readJsonObject(request);
+  if (!parsed.ok) {
+    return NextResponse.json(
+      { error: parsed.reason === "too_large" ? "The request is too large." : "Please submit a valid form." },
+      { status: parsed.reason === "too_large" ? 413 : 400 },
+    );
   }
+  const body = parsed.body;
 
   if (typeof body.website === "string" && body.website.trim()) {
     return NextResponse.json({ ok: true });
@@ -32,12 +38,8 @@ export async function POST(request: NextRequest) {
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
       !category || category.length > 80 || !serviceArea || serviceArea.length > 120 ||
       title.length < 4 || title.length > 120 || details.length < 20 || details.length > 2500 ||
-      !consent || (preferredDate && !/^\d{4}-\d{2}-\d{2}$/.test(preferredDate))) {
+      !consent || (preferredDate && !isValidDateOnly(preferredDate))) {
     return NextResponse.json({ error: "Please check the required fields and try again." }, { status: 400 });
-  }
-
-  if (preferredDate && Number.isNaN(Date.parse(preferredDate))) {
-    return NextResponse.json({ error: "Please enter a valid preferred date." }, { status: 400 });
   }
 
   const connectionString = process.env.DATABASE_URL;
