@@ -27,7 +27,30 @@ export async function GET() {
 
   try {
     const sql = neon(databaseUrl);
-    await sql`SELECT 1`;
+    const schemaCheck = await sql`
+      SELECT count(*)::int AS missing_tables
+      FROM unnest(ARRAY[
+        'public.job_listings',
+        'public.job_applications',
+        'public.provider_applications',
+        'public.customer_service_requests',
+        'public.api_rate_limits',
+        'public.users',
+        'public.provider_profiles',
+        'public.service_categories',
+        'public.service_listings',
+        'public.service_requests',
+        'public.quotes',
+        'public.reviews'
+      ]::text[]) AS required(table_name)
+      WHERE to_regclass(required.table_name) IS NULL
+    `;
+    if (Number(schemaCheck[0]?.missing_tables ?? 1) !== 0) {
+      return NextResponse.json(
+        { status: "not_ready", service: "stone-and-signal", reason: "database_schema_incomplete" },
+        { status: 503, headers: { "Cache-Control": "no-store, max-age=0" } },
+      );
+    }
     return NextResponse.json(
       { status: "ready", service: "stone-and-signal" },
       { status: 200, headers: { "Cache-Control": "no-store, max-age=0" } },
