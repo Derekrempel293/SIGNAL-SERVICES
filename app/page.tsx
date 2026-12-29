@@ -16,6 +16,6 @@ export default function Home() {
     <section className="divisionChoices divisionChoicesFive wrap">
       {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><img className="divisionCardImage" src={d.image} alt={d.imageAlt} loading="lazy"/><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
     </section>
-    <footer className="divisionFooter wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
+    <footer className="divisionFooter wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
   </main>;
 }

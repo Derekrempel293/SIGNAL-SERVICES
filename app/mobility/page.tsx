@@ -57,6 +57,6 @@ export default function MobilityPage() {
 
     <section className="mobilityNotice"><b>EARLY ACCESS — ENQUIRIES ONLY</b><p>Live ride booking, driver dispatch, real-time tracking and confirmed fleet availability are not active yet. Passenger and delivery operations will only launch after applicable licensing, insurance, vehicle and driver requirements are verified.</p></section>
     <nav className="divisionCrossLinks"><span>Explore the STONE &amp; SIGNAL network</span><Link href="/jobs">Staffing</Link><Link href="/services">Services</Link><Link href="/media">Media</Link><Link href="/freelance">Freelance</Link></nav>
-    <footer className="divisionFooter wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
+    <footer className="divisionFooter wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
   </main>;
 }

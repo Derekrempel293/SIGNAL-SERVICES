@@ -38,6 +38,6 @@ export default function FreelancePage() {
     </section>
     <section className="freelanceJoinBand"><div><span className="freelanceEyebrow">YOUR SKILL HAS A PLACE HERE</span><h2>Make your next move<br/><em>your own.</em></h2><p>Apply to offer lessons, creative services, coaching or other skills. Approved public listings help customers discover what you do.</p></div><div className="newDivisionActions"><Link href="/join">Become a provider ↗</Link><Link href="/community">Explore community resources ↗</Link></div></section>
     <nav className="divisionCrossLinks"><span>Explore the STONE &amp; SIGNAL network</span><Link href="/jobs">Staffing</Link><Link href="/services">Services</Link><Link href="/media">Media</Link><Link href="/mobility">Mobility</Link><Link href="/community">Community</Link></nav>
-    <footer className="divisionFooter wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
+    <footer className="divisionFooter wrap"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
   </main>;
 }
