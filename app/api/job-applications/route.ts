@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
       INSERT INTO public.job_applications (job_id, applicant_name, applicant_email, applicant_phone, message)
       SELECT id, ${name}, ${email}, ${phone || null}, ${message}
       FROM public.job_listings
-      WHERE id = ${jobId}::uuid AND status = 'open'
+      WHERE id = ${jobId}::uuid AND status = 'open' AND payment_status = 'paid'
       ON CONFLICT (job_id, applicant_email) DO NOTHING
       RETURNING id
     `;
