@@ -1,0 +1,121 @@
+/* STONE & SIGNAL — editorial visual system */
+.brandCard{display:inline-flex;align-items:center;justify-content:center;width:clamp(190px,23vw,292px);max-width:100%;flex:0 0 auto;line-height:0;background:#050505;border:1px solid #ffffff24;box-shadow:0 10px 34px #0004;overflow:hidden}
+.brandCard img{display:block;width:100%;height:auto;object-fit:contain}
+.divisionHeader{min-height:118px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.newDivisionNav{min-height:122px!important}
+.nav{min-height:118px}
+.nav .brandCard{width:250px}
+.divisionHeader .brandCard{width:270px}
+.newDivisionNav .brandCard{width:260px}
+@media(max-width:700px){.brandCard{width:205px}.nav .brandCard,.divisionHeader .brandCard,.newDivisionNav .brandCard{width:190px}.divisionHeader{min-height:96px}.newDivisionNav{min-height:98px!important}.nav{min-height:96px}}
+
+.divisionVisuals{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:62px 0 76px;position:relative}
+.visualsHeading{display:flex;align-items:end;justify-content:space-between;gap:34px;margin-bottom:24px}
+.visualsEyebrow{display:block;font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--visual-accent)}
+.visualsHeading h2{font:800 clamp(30px,4.5vw,52px)/1.02 Manrope,sans-serif;letter-spacing:-.06em;margin:12px 0 0;color:var(--visual-text)}
+.visualsHeading p{max-width:380px;margin:0;color:var(--visual-muted);font-size:12px;line-height:1.85}
+.visualsMosaic{display:grid;grid-template-columns:1.2fr .82fr .82fr;grid-template-rows:220px 190px;gap:12px;position:relative}
+.visualsMosaic figure{margin:0;position:relative;overflow:hidden;isolation:isolate;background:var(--visual-panel);border:1px solid var(--visual-border);min-width:0}
+.visualsMosaic figure:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#03070a05 22%,#03070aab 100%)}
+.visualsMosaic figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.08);transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .35s}
+.visualsMosaic figure:hover img{transform:scale(1.055);filter:saturate(1.08) contrast(1.1)}
+.visualFeature{grid-column:1;grid-row:1/3;clip-path:polygon(0 0,96% 0,100% 100%,0 100%)}
+.visualFeature img{object-position:center}
+.visualFeatureIndex{position:absolute;z-index:2;top:17px;left:18px;padding:8px 10px;border:1px solid #ffffff55;background:#07101b8c;color:#fff;font-size:8px;font-weight:900;letter-spacing:.17em}
+.visualsMosaic figcaption{position:absolute;z-index:2;left:18px;right:16px;bottom:16px;display:grid;gap:5px;color:#fff}
+.visualsMosaic figcaption small{font-size:8px;font-weight:900;letter-spacing:.16em;color:var(--visual-accent)}
+.visualsMosaic figcaption strong{font:800 clamp(16px,2vw,23px)/1.08 Manrope,sans-serif;letter-spacing:-.035em}
+.visualsMosaic figcaption span{font-size:10px;color:#e4e9ed;line-height:1.5}
+.visualLandmark-1{grid-column:2;grid-row:1}
+.visualLandmark-2{grid-column:3;grid-row:1}
+.visualLandmark-3{grid-column:2/4;grid-row:2;clip-path:polygon(0 0,100% 0,100% 100%,3% 100%)}
+.visualsFootnote{display:flex;justify-content:space-between;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--visual-border);color:var(--visual-muted);font-size:8px;font-weight:800;letter-spacing:.16em}
+.visualTheme-staffing{--visual-accent:#f28a43;--visual-text:#f4eee6;--visual-muted:#a8a39c;--visual-panel:#171a1b;--visual-border:#4b3b2c}
+.visualTheme-services{--visual-accent:#718391;--visual-text:#26313a;--visual-muted:#64717b;--visual-panel:#cbd2d8;--visual-border:#aeb9c1}
+.visualTheme-media{--visual-accent:#53b8ff;--visual-text:#f4f7ff;--visual-muted:#b1c2df;--visual-panel:#12223d;--visual-border:#34517c}
+.visualTheme-mobility{--visual-accent:#9af06c;--visual-text:#f2fff9;--visual-muted:#a7c4b6;--visual-panel:#0c2925;--visual-border:#286452}
+.visualTheme-freelance{--visual-accent:#c9a6ff;--visual-text:#fbf6ff;--visual-muted:#c3b3d7;--visual-panel:#211638;--visual-border:#67428d}
+.visualTheme-services .visualsMosaic{grid-template-columns:.82fr 1.18fr .82fr}
+.visualTheme-services .visualFeature{grid-column:2;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.visualTheme-services .visualLandmark-1{grid-column:1;grid-row:1}
+.visualTheme-services .visualLandmark-2{grid-column:3;grid-row:1}
+.visualTheme-services .visualLandmark-3{grid-column:1/4;grid-row:2;clip-path:polygon(0 0,97% 0,100% 100%,0 100%)}
+.visualTheme-media .visualsMosaic{grid-template-columns:1.35fr .72fr .9fr;grid-template-rows:205px 205px}
+.visualTheme-media .visualFeature{grid-column:1/3;grid-row:1/3;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.visualTheme-media .visualLandmark-1{grid-column:3;grid-row:1}
+.visualTheme-media .visualLandmark-2{grid-column:3;grid-row:2}
+.visualTheme-media .visualLandmark-3{display:none}
+.visualTheme-mobility .visualsMosaic{grid-template-columns:.8fr 1.2fr .8fr;grid-template-rows:220px 190px}
+.visualTheme-mobility .visualFeature{grid-column:2;grid-row:1/3;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+.visualTheme-mobility .visualLandmark-1{grid-column:1;grid-row:1}
+.visualTheme-mobility .visualLandmark-2{grid-column:3;grid-row:1}
+.visualTheme-mobility .visualLandmark-3{grid-column:1/4;grid-row:2;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.visualTheme-freelance .visualsMosaic{grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:195px 215px}
+.visualTheme-freelance .visualFeature{grid-column:1/3;grid-row:1/3;clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}
+.visualTheme-freelance .visualLandmark-1{grid-column:3;grid-row:1}
+.visualTheme-freelance .visualLandmark-2{grid-column:3;grid-row:2}
+.visualTheme-freelance .visualLandmark-3{display:none}
+@media(max-width:760px){
+ .visualsHeading{display:block}.visualsHeading p{margin-top:14px;max-width:560px}
+ .visualsMosaic{grid-template-columns:1fr 1fr;grid-template-rows:300px 170px 170px}
+ .visualFeature{grid-column:1/3;grid-row:1;clip-path:none}
+ .visualLandmark-1{grid-column:1;grid-row:2}
+ .visualLandmark-2{grid-column:2;grid-row:2}
+ .visualLandmark-3{grid-column:1/3;grid-row:3;clip-path:none}
+ .visualTheme-services .visualFeature,.visualTheme-media .visualFeature,.visualTheme-mobility .visualFeature,.visualTheme-freelance .visualFeature{grid-column:1/3;grid-row:1;clip-path:none}
+ .visualTheme-services .visualLandmark-1,.visualTheme-media .visualLandmark-1,.visualTheme-mobility .visualLandmark-1,.visualTheme-freelance .visualLandmark-1{grid-column:1;grid-row:2}
+ .visualTheme-services .visualLandmark-2,.visualTheme-media .visualLandmark-2,.visualTheme-mobility .visualLandmark-2,.visualTheme-freelance .visualLandmark-2{grid-column:2;grid-row:2}
+ .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:none}
+ .visualTheme-services .visualLandmark-3,.visualTheme-mobility .visualLandmark-3{grid-column:1/3;grid-row:3}
+ .visualTheme-services .visualLandmark-3{clip-path:none}
+}
+@media(max-width:480px){
+ .divisionVisuals{width:calc(100% - 32px);padding:44px 0 54px}
+ .visualsMosaic{grid-template-columns:1fr;grid-template-rows:280px 165px 165px 165px}
+ .visualFeature,.visualTheme-services .visualFeature,.visualTheme-media .visualFeature,.visualTheme-mobility .visualFeature,.visualTheme-freelance .visualFeature{grid-column:1;grid-row:1}
+ .visualLandmark-1,.visualTheme-services .visualLandmark-1,.visualTheme-media .visualLandmark-1,.visualTheme-mobility .visualLandmark-1,.visualTheme-freelance .visualLandmark-1{grid-column:1;grid-row:2}
+ .visualLandmark-2,.visualTheme-services .visualLandmark-2,.visualTheme-media .visualLandmark-2,.visualTheme-mobility .visualLandmark-2,.visualTheme-freelance .visualLandmark-2{grid-column:1;grid-row:3}
+ .visualLandmark-3,.visualTheme-services .visualLandmark-3,.visualTheme-mobility .visualLandmark-3{grid-column:1;grid-row:4}
+ .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:none}
+ .visualsFootnote{font-size:7px;letter-spacing:.1em}
+}
+
+/* Home division cards: asymmetrical, abstract image placement without abstracting the subject matter */
+.divisionChoicesFive{grid-template-columns:1.12fr .88fr;grid-template-rows:repeat(3,minmax(360px,auto));gap:18px;align-items:stretch}
+.divisionChoicesFive .divisionCard{min-height:440px;border:1px solid #ffffff35;box-shadow:0 22px 60px #0004}
+.divisionChoicesFive .divisionCard:nth-child(1){grid-column:1;grid-row:1;clip-path:polygon(0 0,100% 0,96% 100%,0 100%)}
+.divisionChoicesFive .divisionCard:nth-child(2){grid-column:2;grid-row:1;clip-path:polygon(4% 0,100% 0,100% 100%,0 100%)}
+.divisionChoicesFive .divisionCard:nth-child(3){grid-column:1;grid-row:2;clip-path:polygon(0 0,100% 4%,100% 100%,0 100%)}
+.divisionChoicesFive .divisionCard:nth-child(4){grid-column:2;grid-row:2;clip-path:polygon(0 0,100% 0,100% 100%,4% 100%)}
+.divisionChoicesFive .divisionCard:nth-child(5){grid-column:1/3;grid-row:3;min-height:360px;clip-path:polygon(0 0,98% 0,100% 100%,2% 100%)}
+.divisionChoicesFive .divisionCard:after{content:"01";position:absolute;z-index:1;right:24px;top:14px;font:900 clamp(64px,10vw,126px)/1 Manrope,sans-serif;letter-spacing:-.09em;color:#ffffff18;pointer-events:none}
+.divisionChoicesFive .divisionCard:nth-child(2):after{content:"02"}
+.divisionChoicesFive .divisionCard:nth-child(3):after{content:"03"}
+.divisionChoicesFive .divisionCard:nth-child(4):after{content:"04"}
+.divisionChoicesFive .divisionCard:nth-child(5):after{content:"05"}
+.divisionChoicesFive .divisionCard .divisionEyebrow{max-width:70%;letter-spacing:.2em}
+.divisionChoicesFive .divisionCard h2{font-size:clamp(30px,4vw,48px);line-height:.98;letter-spacing:-.06em;max-width:540px}
+.divisionChoicesFive .divisionCard p{max-width:470px;line-height:1.8}
+.divisionChoicesFive .divisionPills{max-width:540px}
+.divisionChoicesFive .divisionCard small{letter-spacing:.16em}
+@media(max-width:760px){
+ .divisionChoicesFive{grid-template-columns:1fr;grid-template-rows:none;gap:14px}
+ .divisionChoicesFive .divisionCard,.divisionChoicesFive .divisionCard:nth-child(n){grid-column:1;grid-row:auto;min-height:390px;clip-path:none}
+ .divisionChoicesFive .divisionCard:last-child{min-height:390px}
+}
+
+/* Complete the image mosaics: every division keeps its third Winnipeg landmark visible */
+.visualTheme-services .visualsMosaic{grid-template-rows:220px 190px 145px}
+.visualTheme-services .visualLandmark-3{grid-column:1/4;grid-row:3}
+.visualTheme-media .visualsMosaic{grid-template-rows:205px 205px 145px}
+.visualTheme-media .visualLandmark-3{display:block;grid-column:1/4;grid-row:3}
+.visualTheme-mobility .visualsMosaic{grid-template-rows:220px 190px 145px}
+.visualTheme-mobility .visualLandmark-3{grid-column:1/4;grid-row:3}
+.visualTheme-freelance .visualsMosaic{grid-template-rows:195px 215px 145px}
+.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1/4;grid-row:3}
+@media(max-width:760px){
+ .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1/3;grid-row:3}
+}
+@media(max-width:480px){
+ .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1;grid-row:4}
+}

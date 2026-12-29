@@ -1,0 +1,34 @@
+import { neon } from "@neondatabase/serverless";
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth/server";
+
+export const runtime = "nodejs";
+
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { data } = await auth.getSession();
+  if (!data?.user?.email) return NextResponse.json({ error: "Sign in to manage applications." }, { status: 401 });
+  let body: { status?: unknown };
+  try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
+  const allowed = ["new", "reviewing", "accepted", "declined"];
+  if (typeof body.status !== "string" || !allowed.includes(body.status))
+    return NextResponse.json({ error: "Choose a valid application status." }, { status: 400 });
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) return NextResponse.json({ error: "Database unavailable." }, { status: 503 });
+  const { id } = await params;
+  try {
+    const sql = neon(connectionString);
+    const rows = await sql`
+      UPDATE public.job_applications a
+      SET status = ${body.status}
+      FROM public.job_listings j
+      WHERE a.id = ${id}::uuid AND j.id = a.job_id
+        AND lower(j.employer_email) = ${data.user.email.toLowerCase()}
+      RETURNING a.id
+    `;
+    if (!rows.length) return NextResponse.json({ error: "Application not found for this account." }, { status: 404 });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    console.error("Application status update failed:", error);
+    return NextResponse.json({ error: "Could not update this application." }, { status: 500 });
+  }
+}
