@@ -12,6 +12,13 @@ export default function Home() {
   return <main className="divisionHome">
     <header className="divisionHeader wrap"><a className="brand brandLockup" href="/"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
     <section className="divisionIntro wrap"><div className="eyebrow">FIVE CONNECTED DIVISIONS</div><h1>One name.<br/><em>Five ways forward.</em></h1><p>Choose the experience that fits what you need. Each division has its own focus and identity, connected through the STONE &amp; SIGNAL network.</p></section>
+    <section className="futureCityHero wrap" aria-label="Futuristic Winnipeg skyline">
+      <div className="futureCityPhoto" role="img" aria-label="Canadian Museum for Human Rights and downtown Winnipeg skyline at night">
+        <div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Recognizable Winnipeg. Reimagined after dark.</p></div>
+        <div className="futureCityCoordinates">49°53′N&nbsp; 97°08′W <b>///</b> PRAIRIE CITY NETWORK</div>
+      </div>
+      <div className="futurePhotoCredit">Original Winnipeg night photograph by Ethan Sahagun · <a href="https://commons.wikimedia.org/wiki/File:Canadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night,_Manitoba,_Canada.jpg" target="_blank" rel="noreferrer">CC BY 4.0 · Wikimedia Commons</a>. Cinematic colour treatment added for STONE &amp; SIGNAL.</div>
+    </section>
     <section className="winnipegFuture wrap" aria-labelledby="winnipeg-future-title">
       <div className="futureSectionHead">
         <div><div className="eyebrow">THE CITY WE CALL HOME · REIMAGINED</div><h2 id="winnipeg-future-title">Winnipeg, <em>after dark.</em></h2></div>
@@ -25,7 +32,7 @@ export default function Home() {
         <article className="futureLandmark futureTrueNorth" style={{backgroundImage:"url(https://www.pcl.com/content/dam/pcl-projects/project-main-photos/TrueNorthSquare_Winnipeg_BuildingsMajor_Main-77.jpg)"}}><span>05 / THE NEW CORE</span><h3>True North Square</h3><small>Reflective towers and a high-tech public plaza.</small></article>
         <article className="futureLandmark future300" style={{backgroundImage:"url(https://arwebstore.blob.core.windows.net/livingat300main-ca/2025/01/Anthony-Urso-300-Main-59-1024x767.jpg)"}}><span>06 / THE TOWER</span><h3>300 Main</h3><small>A modern vertical landmark on Main Street.</small></article>
       </div>
-      <p className="futureImageNote">Landmark reference photography is used here as a starting point. The final art direction is to AI-transform these real Winnipeg scenes with futuristic architecture, people, vehicles, lighting and city details.</p>
+      <p className="futureImageNote">Winnipeg landmarks, photographed in the real city and presented through a cinematic, neon-lit future-city lens.</p>
     </section>
     <section className="divisionChoices divisionChoicesFive wrap">
       {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
