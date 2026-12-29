@@ -40,6 +40,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
       FROM public.job_listings j
       WHERE a.id = ${id}::uuid AND j.id = a.job_id
         AND lower(j.employer_email) = ${data.user.email.toLowerCase()}
+        AND j.payment_status = 'paid'
       RETURNING a.id
     `;
     if (!rows.length) return NextResponse.json({ error: "Application not found for this account." }, { status: 404 });
