@@ -41,7 +41,8 @@ export async function GET() {
         'public.service_listings',
         'public.service_requests',
         'public.quotes',
-        'public.reviews'
+        'public.reviews',
+        'neon_auth."user"'
       ]::text[]) AS required(table_name)
       WHERE to_regclass(required.table_name) IS NULL
     `;
