@@ -12,8 +12,8 @@ This is an operational checklist, not legal advice or confirmation of regulatory
 - [ ] Confirm the production Neon project, branch and database are the intended targets.
 - [ ] Review and apply the database migrations in the README in order.
 - [ ] Apply `db/schema.sql` after the migrations to create the marketplace profile/provider/service tables and seed service categories.
-- [x] Apply `005_allow_bundle_checkout_sessions.sql` to the development Neon branch; the non-unique checkout-session index was verified there on 2026-12-28.
-- [ ] Apply and verify `005_allow_bundle_checkout_sessions.sql` on the intended production Neon branch before enabling multi-listing purchases in production.
+- [x] Apply the bundle-checkout index change to the development Neon branch; the non-unique checkout-session index was verified there on 2026-12-28. The migration file is now named `007_allow_bundle_checkout_sessions.sql` after reconciling shared migration numbering.
+- [ ] Apply and verify `005_job_marketplace_indexes.sql`, `006_stripe_webhook_events.sql`, and `007_allow_bundle_checkout_sessions.sql` on the intended database before enabling the updated webhook and multi-listing purchases.
 - [ ] Confirm the Neon Auth callback/origin configuration matches the final Cloudflare Worker/custom domain.
 - [ ] Configure `SIGNAL_ADMIN_EMAIL` as a protected Worker runtime secret/setting and confirm the admin account can sign in.
 - [ ] Verify backup, restore and access-control arrangements for the database.
