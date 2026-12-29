@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://signal-services-marketplace.vercel.app";
+const siteUrl = "https://stone-and-signal.vercel.app";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/jobs", "/services", "/media", "/mobility", "/freelance"];
   return routes.map((route) => ({
