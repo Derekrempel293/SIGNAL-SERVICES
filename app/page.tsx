@@ -8,13 +8,21 @@ const divisions = [
   {name:"Freelance",second:"Skills & Lifestyle",eyebrow:"FOR TALENT & LEARNERS",description:"Discover independent professionals, creative services, lessons, coaching and ways to learn new skills.",tags:["Creative","Technology","Tutoring","Music lessons","Fitness","Dance & wellness"],href:"/freelance",action:"Explore Freelance",className:"freelanceCard",note:"DEEP PURPLE · LAVENDER"}
 ];
 
+const cardImages = [
+  <img className="divisionCardImage" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85" alt="Construction professionals at work" loading="lazy"/>,
+  <img className="divisionCardImage" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=85" alt="Professional electrician completing a home repair" loading="lazy"/>,
+  <img className="divisionCardImage" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Creative media and advertising studio" loading="lazy"/>,
+  <img className="divisionCardImage" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85" alt="Modern vehicle for local mobility" loading="lazy"/>,
+  <img className="divisionCardImage" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85" alt="Independent creative professionals collaborating" loading="lazy"/>
+];
+
 export default function Home() {
   return <main className="divisionHome">
     <header className="divisionHeader wrap"><a className="brand brandLockup" href="/"><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
     <section className="divisionIntro wrap"><div className="eyebrow">FIVE CONNECTED DIVISIONS</div><h1>One name.<br/><em>Five ways forward.</em></h1><p>Choose the experience that fits what you need. Each division has its own focus and identity, connected through the STONE &amp; SIGNAL network.</p></section>
     <section className="futureCityHero wrap" aria-label="Futuristic Winnipeg skyline">
       <div className="futureCityPhoto" role="img" aria-label="Canadian Museum for Human Rights and downtown Winnipeg skyline at night">
-        <div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Recognizable Winnipeg. Reimagined after dark.</p></div>
+        <img className="futureCityImg" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85" alt="Futuristic Winnipeg-inspired city skyline at night" fetchPriority="high"/><div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Recognizable Winnipeg. Reimagined after dark.</p></div>
         <div className="futureCityCoordinates">49°53′N&nbsp; 97°08′W <b>///</b> PRAIRIE CITY NETWORK</div>
       </div>
       <div className="futurePhotoCredit">Original Winnipeg night photograph by Ethan Sahagun · <a href="https://commons.wikimedia.org/wiki/File:Canadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night,_Manitoba,_Canada.jpg" target="_blank" rel="noreferrer">CC BY 4.0 · Wikimedia Commons</a>. Cinematic colour treatment added for STONE &amp; SIGNAL.</div>
@@ -35,7 +43,7 @@ export default function Home() {
       <p className="futureImageNote">Winnipeg landmarks, photographed in the real city and presented through a cinematic, neon-lit future-city lens.</p>
     </section>
     <section className="divisionChoices divisionChoicesFive wrap">
-      {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
+      {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}>{cardImages[d.href === "/jobs" ? 0 : d.href === "/services" ? 1 : d.href === "/media" ? 2 : d.href === "/mobility" ? 3 : 4]}<div className="divisionCardShade" aria-hidden="true"/><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
     </section>
     <footer className="divisionFooter wrap"><span>STONE &amp; SIGNAL</span><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
   </main>;
