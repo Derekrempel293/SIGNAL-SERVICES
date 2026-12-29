@@ -44,8 +44,22 @@ function isValidDateOnly(value: string) {
 export async function POST(request: NextRequest) {
   const connectionString = process.env.DATABASE_URL;
   const stripeSecret = process.env.STRIPE_SECRET_KEY;
-  if (!connectionString || !stripeSecret)
+  const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!connectionString || !stripeSecret || !configuredSiteUrl)
     return NextResponse.json({ error: "Online checkout is being configured. Please try again later." }, { status: 503 });
+
+  let checkoutOrigin: string;
+  try {
+    const siteUrl = new URL(configuredSiteUrl);
+    if (!["http:", "https:"].includes(siteUrl.protocol) ||
+        (process.env.NODE_ENV === "production" && siteUrl.protocol !== "https:") ||
+        siteUrl.username || siteUrl.password) {
+      throw new Error("Invalid canonical site URL.");
+    }
+    checkoutOrigin = siteUrl.origin;
+  } catch {
+    return NextResponse.json({ error: "Online checkout is being configured. Please try again later." }, { status: 503 });
+  }
   let body: Record<string, unknown>;
   try {
     const rawBody = await readRequestBody(request);
@@ -94,7 +108,7 @@ export async function POST(request: NextRequest) {
     draftIds.push(...inserted.map(row=>String(row.id)));
     if (draftIds.length !== postingCount) throw new Error("Could not prepare all listing drafts.");
     const stripe = new Stripe(stripeSecret);
-    const origin = new URL(request.url).origin;
+    const origin = checkoutOrigin;
     const totalCents = PRICE_PER_LISTING_CENTS * postingCount;
     const session = await stripe.checkout.sessions.create({
       mode: "payment", currency: "cad",

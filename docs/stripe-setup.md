@@ -4,8 +4,9 @@ The employer posting flow uses Stripe-hosted Checkout. The server creates CAD ch
 
 ## Required configuration
 
-In Vercel, set these server-side environment variables for the production environment:
+In Vercel, set these environment variables for the production environment. `NEXT_PUBLIC_SITE_URL` must be the canonical HTTPS origin for the site; checkout return URLs are built from this value, never from the incoming request host.
 
+- `NEXT_PUBLIC_SITE_URL`
 - `STRIPE_SECRET_KEY`
 - `STRIPE_WEBHOOK_SECRET`
 
