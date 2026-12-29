@@ -23,9 +23,9 @@ Set these in the Vercel project for the environments that will be used:
 | `NEON_AUTH_COOKIE_SECRET` | Signs/encrypts the app's auth cookie state | Added as a sensitive Vercel variable |
 | `STRIPE_SECRET_KEY` | Creates the CAD $15 checkout session | Still required |
 | `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures | Still required |
-| `SIGNAL_ADMIN_EMAIL` | Restricts the admin workspace | Set if the admin workspace is to be used |
+| `SIGNAL_ADMIN_EMAIL` | Restricts the admin workspace | Set if the admin workspace is to be used |\n| `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, sitemap, robots and checkout return URLs | Must be explicitly correct for each environment |
 
-The canonical public origin is read from `NEXT_PUBLIC_SITE_URL`; it falls back to `https://stone-and-signal.vercel.app` when unset. Set it explicitly for every deployment environment.
+The canonical public origin is read from `NEXT_PUBLIC_SITE_URL`; set it explicitly for every deployment environment. **Production SEO issue to resolve:** the currently observed production homepage canonical/Open Graph URL and production sitemap point to `https://stone-and-signal.vercel.app`, which currently returns 404. The active `https://signal-services-marketplace.vercel.app` host responds. Confirm the intended canonical hostname (for example, the approved brand domain) before changing production configuration. Do not assume the broken Vercel alias is canonical.
 
 Never commit real values to Git. Use Vercel's encrypted/sensitive environment-variable storage.
 
