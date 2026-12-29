@@ -343,3 +343,22 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .freelanceTheme .newDivisionTiles article{background:#211638;border-color:#54366f}
 .freelanceTheme .newDivisionSections>h2 em{color:#c9a6ff}
 @media(max-width:700px){.newDivisionHero{padding-top:62px;padding-bottom:58px}.newDivisionTiles{grid-template-columns:1fr}.newDivisionSections{padding-top:48px}.divisionCrossLinks span{width:100%}}
+
+
+/* Futuristic Winnipeg landmark showcase — real city references with cinematic cyberpunk treatment */
+.winnipegFuture{padding:26px 0 74px}
+.futureSectionHead{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:22px}
+.futureSectionHead .eyebrow{color:#ed8a47}
+.futureSectionHead h2{font:800 clamp(30px,4.5vw,48px)/1.05 Manrope,sans-serif;letter-spacing:-.05em;margin:12px 0 0;color:#f4f0e8}
+.futureSectionHead h2 em{font-style:normal;color:#ed792b}
+.futureSectionHead>p{max-width:370px;color:#aaa69e;font-size:12px;line-height:1.8;margin:0}
+.futureLandmarkGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.futureLandmark{position:relative;isolation:isolate;overflow:hidden;min-height:225px;padding:20px;display:flex;flex-direction:column;justify-content:end;background-color:#171d25;background-size:cover;background-position:center;color:#fff;border:1px solid #3d4652}
+.futureLandmark:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06101a30 0%,#06101a55 40%,#070b12ed 100%),linear-gradient(125deg,#11d9ff25,#b51dff20 48%,#ff6b1a35);mix-blend-mode:screen}
+.futureLandmark:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#07111c66,#090b13a8);box-shadow:inset 0 0 55px #02050b}
+.futureLandmark span{font-size:9px;letter-spacing:.17em;font-weight:800;color:#ffad6b}
+.futureLandmark h3{font:800 clamp(19px,2.4vw,27px)/1.05 Manrope,sans-serif;letter-spacing:-.04em;margin:10px 0 6px}
+.futureLandmark small{font-size:11px;line-height:1.55;color:#d2d9e2}
+.futureImageNote{font-size:10px;line-height:1.7;color:#898f99;margin:13px 0 0}
+@media(max-width:760px){.futureSectionHead{display:block}.futureSectionHead>p{margin-top:14px}.futureLandmarkGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.futureLandmark{min-height:190px;padding:15px}}
+@media(max-width:460px){.futureLandmarkGrid{grid-template-columns:1fr}.futureLandmark{min-height:205px}}
