@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./experience.css";
 
-const siteUrl = "https://stone-and-signal.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://stone-and-signal.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

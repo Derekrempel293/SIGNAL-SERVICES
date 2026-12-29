@@ -25,7 +25,7 @@ Set these in the Vercel project for the environments that will be used:
 | `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures | Still required |
 | `SIGNAL_ADMIN_EMAIL` | Restricts the admin workspace | Set if the admin workspace is to be used |
 
-The canonical public origin is currently hardcoded as `https://stone-and-signal.vercel.app` in the app metadata, robots and sitemap files.
+The canonical public origin is read from `NEXT_PUBLIC_SITE_URL`; it falls back to `https://stone-and-signal.vercel.app` when unset. Set it explicitly for every deployment environment.
 
 Never commit real values to Git. Use Vercel's encrypted/sensitive environment-variable storage.
 

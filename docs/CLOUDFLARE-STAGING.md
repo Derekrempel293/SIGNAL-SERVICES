@@ -39,7 +39,7 @@ A dry run validates packaging only. It does not prove that remote authentication
 7. Deploy with `npm run deploy:cloudflare:staging`.
 8. Verify sign-up, sign-in, session persistence, public pages, API validation, job posting, applications, and test checkout against the isolated staging database.
 
-## Required staging secrets
+## Required staging configuration\n\nSet the non-secret build variable `NEXT_PUBLIC_SITE_URL` to `https://stone-and-signal-staging.derekrempel293.workers.dev` for staging builds. The app uses this value for metadata, canonical URLs, robots and sitemap output.\n\n## Required staging secrets
 
 - `DATABASE_URL`
 - `NEON_AUTH_BASE_URL`
