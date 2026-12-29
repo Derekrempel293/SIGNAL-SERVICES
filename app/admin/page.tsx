@@ -51,7 +51,7 @@ export default async function AdminPage() {
           {applications.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Applicant</th><th>Business</th><th>Category / area</th><th>Status</th><th>Public profile</th><th>Received</th></tr></thead><tbody>{applications.map(row => <tr key={String(row.id)}><td><strong>{String(row.full_name)}</strong><small>{String(row.email)}</small></td><td>{String(row.business_name ?? "—")}</td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td><ProviderApplicationStatusControl id={String(row.id)} status={String(row.status) as "new" | "reviewing" | "approved" | "declined"} /></td><td><PublishProviderProfileButton id={String(row.id)} approved={row.status === "approved"} consented={row.public_listing_consent === true} existing={row.profile_exists === true} /></td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No provider applications have been received.</p>}
         </>}
       </section>
-      <footer className="wrap footer"><a className="brand brandLockup" href="/" aria-label="STONE & SIGNAL home"><img src="/signal-services-mark.svg" alt="" width="44" height="44"/><span className="brandWords">STONE <b>&amp; SIGNAL</b></span></a><p>Private operations workspace.</p><small>© {new Date().getFullYear()} Signal Services</small></footer>
+      <footer className="wrap footer"><p>Private operations workspace.</p><small>© {new Date().getFullYear()} Signal Services</small></footer>
     </main>
   );
 }
