@@ -64,28 +64,60 @@ export async function POST(request: NextRequest) {
     }
     try {
       const sql = neon(databaseUrl);
-      await sql`
-        UPDATE public.job_listings
-        SET payment_status = 'paid',
-            stripe_payment_intent_id = ${typeof session.payment_intent === "string" ? session.payment_intent : null},
-            status = CASE WHEN status = 'paused' THEN 'open' ELSE status END,
-            updated_at = now()
-        WHERE stripe_checkout_session_id = ${session.id}
-          AND lower(employer_email) = lower(${email})
-          AND payment_status = 'unpaid'
+      // Lock the complete bundle, record the Stripe event, and fulfill every
+      // matching unpaid listing in one atomic statement. Duplicate event IDs
+      // cannot fulfill twice; mismatched bundles are not recorded so Stripe
+      // can retry after the underlying data is repaired.
+      const result = await sql`
+        WITH matching_listings AS (
+          SELECT id
+          FROM public.job_listings
+          WHERE stripe_checkout_session_id = ${session.id}
+            AND lower(employer_email) = lower(${email})
+          FOR UPDATE
+        ),
+        paid_before AS (
+          SELECT count(*)::int AS paid_count
+          FROM public.job_listings
+          WHERE stripe_checkout_session_id = ${session.id}
+            AND lower(employer_email) = lower(${email})
+            AND payment_status = 'paid'
+        ),
+        recorded_event AS (
+          INSERT INTO public.stripe_webhook_events (event_id, event_type)
+          SELECT ${event.id}, ${event.type}
+          WHERE (SELECT count(*) FROM matching_listings) = ${count}
+          ON CONFLICT (event_id) DO NOTHING
+          RETURNING event_id
+        ),
+        updated_listings AS (
+          UPDATE public.job_listings
+          SET payment_status = 'paid',
+              stripe_payment_intent_id = ${typeof session.payment_intent === "string" ? session.payment_intent : null},
+              status = CASE WHEN status = 'paused' THEN 'open' ELSE status END,
+              updated_at = now()
+          WHERE id IN (SELECT id FROM matching_listings)
+            AND payment_status = 'unpaid'
+            AND EXISTS (SELECT 1 FROM recorded_event)
+          RETURNING id
+        )
+        SELECT
+          (SELECT count(*)::int FROM matching_listings) AS matched_count,
+          (SELECT count(*)::int FROM recorded_event) AS recorded_count,
+          (SELECT count(*)::int FROM updated_listings) AS updated_count,
+          (SELECT paid_count FROM paid_before) AS paid_before_count
       `;
-      // Verify in a separate statement so the count sees the committed update.
-      // Duplicate webhook deliveries leave already-paid (including intentionally paused) listings unchanged.
-      const verified = await sql`
-        SELECT count(*)::int AS paid_count
-        FROM public.job_listings
-        WHERE stripe_checkout_session_id = ${session.id}
-          AND lower(employer_email) = lower(${email})
-          AND payment_status = 'paid'
-      `;
-      const paidCount = Number(verified[0]?.paid_count ?? 0);
-      if (paidCount !== count) {
-        console.error("Paid listing bundle fulfillment count mismatch", { expected: count, paid: paidCount });
+      const matchedCount = Number(result[0]?.matched_count ?? 0);
+      const recordedCount = Number(result[0]?.recorded_count ?? 0);
+      const fulfilledCount = Number(result[0]?.paid_before_count ?? 0) +
+        Number(result[0]?.updated_count ?? 0);
+      if (matchedCount !== count || fulfilledCount !== count) {
+        console.error("Paid listing bundle fulfillment mismatch", {
+          expected: count,
+          matched: matchedCount,
+          fulfilled: fulfilledCount,
+          eventId: event.id,
+        });
         return NextResponse.json({ error: "Could not verify all paid listings." }, { status: 500 });
       }
     } catch (error) {
