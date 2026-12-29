@@ -382,3 +382,38 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .futureLandmark:hover{filter:saturate(1.12) contrast(1.12);border-color:#6edff4;transition:filter .25s ease,border-color .25s ease}
 .futureLandmark:before{background:linear-gradient(180deg,#06101a20 0%,#06101a45 36%,#070b12ed 100%),linear-gradient(125deg,#00d9ff35,#b51dff20 48%,#ff6b1a40 100%);mix-blend-mode:screen}
 @media(max-width:600px){.futureCityPhoto{min-height:350px;background-position:57% center}.futureCityCopy{left:20px;right:18px}.futureCityCopy h2{font-size:52px}.futureCityCoordinates{right:14px;bottom:13px;font-size:7px}}
+
+
+/* Reliable, visible photography layers for the five division landing cards */
+.futureCityPhoto{position:relative;isolation:isolate;overflow:hidden;background-image:none!important}
+.futureCityImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:0}
+.futureCityPhoto:before{z-index:1!important;background:linear-gradient(90deg,#050b16ed 0%,#08111bb8 34%,#08111b20 76%),linear-gradient(0deg,#050912c9,#05091200 65%),linear-gradient(120deg,#00d9ff28 0%,transparent 43%,#ff3b9d20 78%,#ff8b3028)!important;mix-blend-mode:normal!important}
+.futureCityPhoto:after{z-index:1!important}
+.futureCityCopy,.futureCityCoordinates{z-index:2}
+.divisionCard{position:relative;isolation:isolate;overflow:hidden}
+.divisionCardImage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.52;transition:transform .5s ease,opacity .3s ease}
+.divisionCard:hover .divisionCardImage{transform:scale(1.045);opacity:.68}
+.divisionCardShade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#07090bf0 0%,#07090bc9 52%,#07090b55 100%),linear-gradient(0deg,#07090bd9,transparent 80%);pointer-events:none}
+.divisionCard>*:not(.divisionCardImage):not(.divisionCardShade){position:relative;z-index:2}
+.servicesCard .divisionCardShade{background:linear-gradient(90deg,#27313bdc,#27313b99 70%,#27313b66),linear-gradient(0deg,#27313bd9,transparent 80%)}
+.mediaCard .divisionCardShade{background:linear-gradient(90deg,#09152de8,#09152d99 70%,#09152d55),linear-gradient(0deg,#09152ddd,transparent 80%)}
+.mobilityCard .divisionCardShade{background:linear-gradient(90deg,#071c18e8,#071c1899 70%,#071c1855),linear-gradient(0deg,#071c18dd,transparent 80%)}
+.freelanceCard .divisionCardShade{background:linear-gradient(90deg,#180f25e8,#180f2599 70%,#180f2555),linear-gradient(0deg,#180f25dd,transparent 80%)}
+.divisionCard{min-height:460px}
+@media(max-width:760px){.divisionCard{min-height:400px}}
+/* Full-bleed photography on the three newer division heroes */
+.newDivisionHero{position:relative;isolation:isolate;overflow:hidden}
+.divisionHeroVisual{position:absolute;inset:0;z-index:0}
+.divisionHeroVisual img{width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:.48}
+.newDivisionHero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#07101ef2 0%,#07101ec9 52%,#07101e62 100%),linear-gradient(0deg,#07101edb,transparent 80%);pointer-events:none}
+.newDivisionHero>*:not(.divisionHeroVisual){position:relative;z-index:2}
+.mobilityTheme .newDivisionHero:after{background:linear-gradient(90deg,#061b17f2 0%,#061b17c9 52%,#061b1762 100%),linear-gradient(0deg,#061b17db,transparent 80%)}
+.freelanceTheme .newDivisionHero:after{background:linear-gradient(90deg,#170d23f2 0%,#170d23c9 52%,#170d2362 100%),linear-gradient(0deg,#170d23db,transparent 80%)}
+/* Staffing and home-services directory hero photography */
+.directoryHero{position:relative;isolation:isolate;overflow:hidden}
+.directoryHeroPhoto{position:absolute;inset:0;z-index:0}
+.directoryHeroPhoto img{width:100%;height:100%;object-fit:cover;opacity:.38}
+.directoryHero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#080b0af2 0%,#080b0ad4 52%,#080b0a6b 100%);pointer-events:none}
+.directoryHero>.wrap{position:relative;z-index:2}
+.servicesMarketplace .directoryHero:after{background:linear-gradient(90deg,#26313af0 0%,#26313ad0 52%,#26313a70 100%)}
+.directoryHeroPhoto{display:block}
