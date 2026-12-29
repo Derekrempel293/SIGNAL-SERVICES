@@ -8,7 +8,37 @@ This is a separate staging target. The existing Vercel production deployment and
 - The default Wrangler target remains `stone-and-signal`.
 - The named Wrangler environment `staging` deploys as `stone-and-signal-staging`.
 - Staging uses its own Worker URL and self-reference binding.
-- No production DNS, Vercel configuration, or production Worker is changed by the staging build.
+- No production DNS, Vercel configuration, or production Worker is changed by the staging deployment workflow.
+
+## Staging database and authentication
+
+A separate Neon project named `signal-services-staging-db` has been provisioned in `aws-us-east-2`. The `staging` branch has the eight SQL migration files applied and a separate Better Auth integration. Email/password sign-in uses OTP verification, and the staging Worker origin is allowlisted.
+
+The staging database contains schema only; no production applicant, customer, or account records were copied.
+
+## Required GitHub Actions secrets
+
+Before the first remote deployment, add these repository secrets under **GitHub → Settings → Secrets and variables → Actions → New repository secret**:
+
+- `CLOUDFLARE_API_TOKEN`: API token with permission to edit Workers Scripts for this account.
+- `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
+- `STAGING_DATABASE_URL`: connection string from the `signal-services-staging-db` project's `staging` branch.
+- `STAGING_NEON_AUTH_BASE_URL`: base URL from that staging branch's Neon Auth configuration.
+- `STAGING_NEON_AUTH_COOKIE_SECRET`: generate a unique random value of at least 32 bytes; do not reuse production's secret.
+
+The workflow builds and deploys only the named `staging` Wrangler environment, then binds the three staging runtime secrets. It never targets the default production Worker.
+
+## Deploy
+
+After adding all five GitHub secrets:
+
+1. Open the repository's **Actions** tab.
+2. Select **Deploy Cloudflare staging**.
+3. Choose **Run workflow** on `main`.
+4. Wait for the deployment job to finish.
+5. Test `https://stone-and-signal-staging.derekrempel293.workers.dev`.
+
+The first deployment does not configure Stripe. Checkout should remain unavailable until separate Stripe test-mode credentials and a staging test webhook are configured. Never use live Stripe credentials for staging.
 
 ## Local checks
 
@@ -20,34 +50,11 @@ npm run build:cloudflare
 npx wrangler deploy --dry-run --env staging
 ```
 
-To preview locally in the Workers runtime:
-
-```bash
-npm run preview:cloudflare
-```
-
 A dry run validates packaging only. It does not prove that remote authentication, database access, payments, or email work.
 
-## Before a remote staging deployment
+## Required staging configuration
 
-1. Create an isolated Neon staging branch from the production schema. Do not use the production database for write tests.
-2. Obtain that branch's own `DATABASE_URL` and `NEON_AUTH_BASE_URL`.
-3. Add the staging origin to the staging branch's Neon Auth trusted domains.
-4. Create a staging-only `NEON_AUTH_COOKIE_SECRET`.
-5. Configure staging-only Stripe test credentials and a test webhook secret. Never use live Stripe credentials for staging.
-6. Add the values as Worker secrets to `stone-and-signal-staging` using Wrangler's secret workflow or the Cloudflare dashboard. Do not commit them or paste them into source files.
-7. Deploy with `npm run deploy:cloudflare:staging`.
-8. Verify sign-up, sign-in, session persistence, public pages, API validation, job posting, applications, and test checkout against the isolated staging database.
-
-## Required staging configuration\n\nSet the non-secret build variable `NEXT_PUBLIC_SITE_URL` to `https://stone-and-signal-staging.derekrempel293.workers.dev` for staging builds. The app uses this value for metadata, canonical URLs, robots and sitemap output.\n\n## Required staging secrets
-
-- `DATABASE_URL`
-- `NEON_AUTH_BASE_URL`
-- `NEON_AUTH_COOKIE_SECRET`
-- `STRIPE_SECRET_KEY` (test-mode key only)
-- `STRIPE_WEBHOOK_SECRET` (staging test webhook only)
-
-The application currently derives its canonical public URL from hardcoded Vercel metadata/robots/sitemap configuration. Before Cloudflare becomes the production host, make that origin environment-driven and verify canonical URLs, robots, sitemap, auth redirects, and Stripe webhook URLs.
+Set the non-secret build variable `NEXT_PUBLIC_SITE_URL` to `https://stone-and-signal-staging.derekrempel293.workers.dev` for staging builds. The app uses this value for metadata, canonical URLs, robots and sitemap output.
 
 ## Production cutover gate
 
