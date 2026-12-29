@@ -7,7 +7,7 @@ const PRICE_PER_LISTING_CENTS = 1500;
 const MAX_WEBHOOK_BODY_BYTES = 1_000_000;
 
 async function readWebhookPayload(request: NextRequest): Promise<string | null> {
-  if (!request.body) return null;
+  if (!request.body) return "";
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
   let totalBytes = 0;
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
   let event: Stripe.Event;
   try {
     const payload = await readWebhookPayload(request);
-    if (payload === null) return NextResponse.json({ error: "Webhook payload is too large or empty." }, { status: 413 });
+    if (payload === null) return NextResponse.json({ error: "Webhook payload is too large." }, { status: 413 });
     event = stripe.webhooks.constructEvent(payload, signature, webhookSecret);
   }
   catch (error) {
