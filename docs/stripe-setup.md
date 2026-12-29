@@ -4,13 +4,18 @@ The employer posting flow uses Stripe-hosted Checkout. The server creates CAD ch
 
 ## Required configuration
 
-For the planned Cloudflare standby deployment (Vercel remains the current primary production host), configure `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as GitHub Actions repository secrets. The deployment workflow must bind them as Worker runtime secrets. Set `NEXT_PUBLIC_SITE_URL` from the canonical HTTPS origin (the workflow currently reads `CLOUDFLARE_WORKER_URL` as a repository variable). `NEXT_PUBLIC_SITE_URL` must be the canonical HTTPS origin for the site; checkout return URLs are built from this value, never from the incoming request host.
+Vercel remains the current primary production host. Cloudflare's `staging` Worker is an isolated test target, not a production cutover.
 
-- `NEXT_PUBLIC_SITE_URL`
-- `STRIPE_SECRET_KEY`
-- `STRIPE_WEBHOOK_SECRET`
+For isolated staging, configure these GitHub Actions repository secrets:
 
-Do not expose either value in browser code, public environment variables, GitHub commits, screenshots or chat.
+- `STAGING_STRIPE_SECRET_KEY` — Stripe test-mode secret key beginning with `sk_test_`.
+- `STAGING_STRIPE_WEBHOOK_SECRET` — signing secret from the staging test-mode webhook, beginning with `whsec_`.
+
+The staging deployment also requires the isolated Neon and Cloudflare secrets documented in [Cloudflare staging](./CLOUDFLARE-STAGING.md). The workflow sets `NEXT_PUBLIC_SITE_URL` to the staging Worker URL. It does not use a `CLOUDFLARE_WORKER_URL` repository variable.
+
+For production, configure `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and the approved `NEXT_PUBLIC_SITE_URL` in the Vercel production environment. Do not add live Stripe keys to GitHub staging secrets. The production canonical hostname currently needs owner confirmation; see the launch checklist before changing production settings.
+
+Do not expose either Stripe secret in browser code, public environment variables, GitHub commits, screenshots or chat.
 
 ## Webhook endpoint
 
