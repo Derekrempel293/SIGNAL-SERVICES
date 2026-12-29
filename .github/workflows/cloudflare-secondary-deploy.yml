@@ -9,7 +9,7 @@ on:
         description: "Deploy the tested build to the production Cloudflare Worker (requires Cloudflare GitHub secrets)"
         required: true
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
