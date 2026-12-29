@@ -12,7 +12,20 @@ export const dynamic = "force-dynamic";
 type Job = { id: string; title: string; status: string; created_at: string; location: string; application_count: number };
 type Application = { id: string; job_title: string; applicant_name: string; applicant_email: string; applicant_phone: string | null; message: string; status: string; created_at: string };
 
+function SetupNotice() {
+  return (
+    <main className="employerWorkspace">
+      <nav className="nav wrap"><BrandLogo /><div className="navlinks"><Link href="/jobs">Browse jobs</Link></div></nav>
+      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">EMPLOYER WORKSPACE</div><h1>Your hiring<br /><em>dashboard.</em></h1><p>Employer accounts are being connected. Your job listings and applications will be available here once secure sign-in is configured.</p></div></section>
+      <section className="wrap adminContent"><div className="emptyState"><h3>Employer sign-in is being configured.</h3><p>You can still prepare a listing. Secure checkout will become available when payment and account services are connected.</p><Link className="button primary" href="/jobs/post">Prepare a job listing ↗</Link></div></section>
+    </main>
+  );
+}
+
 export default async function EmployerPage() {
+  const authConfigured = Boolean(process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_COOKIE_SECRET);
+  if (!authConfigured) return <SetupNotice />;
+
   const { data } = await auth.getSession();
   if (!data?.user?.email) redirect("/auth/sign-in");
 
