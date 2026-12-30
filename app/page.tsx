@@ -8,13 +8,20 @@ const divisions = [
   {name:"Mobility",second:"& Delivery",eyebrow:"FOR RIDERS, DRIVERS & MOVERS",description:"A future-ready hub for passenger rides, local deliveries and vehicle-sized moving services.",tags:["Passenger rides","Packages","Furniture","Cargo vans","Moving trucks","Scheduled trips"],href:"/mobility",action:"Explore Mobility",className:"mobilityCard",note:"EMERALD · LIME · CHARCOAL"},
   {name:"Freelance",second:"Skills & Lifestyle",eyebrow:"FOR TALENT & LEARNERS",description:"Discover independent professionals, creative services, lessons, coaching and ways to learn new skills.",tags:["Creative","Technology","Tutoring","Music lessons","Fitness","Dance & wellness"],href:"/freelance",action:"Explore Freelance",className:"freelanceCard",note:"DEEP PURPLE · LAVENDER"}
 ];
+const divisionImages: Record<string,string> = {
+  staffingCard: "https://mcp.runwayml.com/s/198cc7d6-cd92-459f-b2f1-7964eae30344?via=chatgpt&ref=e6HM9WAGF-",
+  servicesCard: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=85",
+  mediaCard: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+  mobilityCard: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85",
+  freelanceCard: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
+};
 
 export default function Home() {
   return <main className="divisionHome">
     <header className="divisionHeader wrap"><BrandLogo /><span className="divisionTag">WINNIPEG · LOCAL CONNECTIONS</span></header>
     <section className="divisionIntro wrap"><div className="eyebrow">FIVE CONNECTED DIVISIONS</div><h1>One name.<br/><em>Five ways forward.</em></h1><p>Choose the experience that fits what you need. Each division has its own focus and identity, connected through the STONE &amp; SIGNAL network.</p></section>
     <section className="futureCityHero wrap" aria-label="Abstract Winnipeg-inspired city composition">
-      <div className="futureCityPhoto" role="img" aria-label="Abstract Winnipeg-inspired skyline formed from layered geometry and luminous architectural lines"><div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Winnipeg, translated into light, geometry and signal.</p></div>
+      <div className="futureCityPhoto"><img className="futureCityImg" src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Canadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night%2C_Manitoba%2C_Canada.jpg" alt="Canadian Museum for Human Rights and downtown Winnipeg skyline at night" fetchPriority="high"/><div className="futureCityCopy"><span>WINNIPEG · MANITOBA · THE FUTURE</span><h2>A city with<br/><em>a signal.</em></h2><p>Winnipeg, translated into light, geometry and signal.</p></div>
         <div className="futureCityCoordinates">49°53′N&nbsp; 97°08′W <b>///</b> PRAIRIE CITY NETWORK</div>
       </div>
     </section>
@@ -24,17 +31,17 @@ export default function Home() {
         <p>A Winnipeg-inspired visual language built from architectural rhythm, abstract silhouettes, light and spatial geometry.</p>
       </div>
       <div className="futureLandmarkGrid">
-        <article className="futureLandmark futureMuseum"><span>01 / THE LANDMARK</span><h3>Canadian Museum<br/>for Human Rights</h3><small>Glass, light and a beacon above the river.</small></article>
-        <article className="futureLandmark futureForks"><span>02 / THE MEETING PLACE</span><h3>The Forks</h3><small>Market tower, rail heritage and the riverfront.</small></article>
-        <article className="futureLandmark futureRichardson"><span>03 / THE DOWNTOWN ICON</span><h3>Richardson Building</h3><small>The unmistakable Portage & Main profile.</small></article>
-        <article className="futureLandmark futureArena"><span>04 / THE ARENA DISTRICT</span><h3>Canada Life Centre</h3><small>Game-night energy, reimagined for the future.</small></article>
-        <article className="futureLandmark futureTrueNorth"><span>05 / THE NEW CORE</span><h3>True North Square</h3><small>Reflective towers and a high-tech public plaza.</small></article>
-        <article className="futureLandmark future300"><span>06 / THE TOWER</span><h3>300 Main</h3><small>A modern vertical landmark on Main Street.</small></article>
+        <article className="futureLandmark futureMuseum"><img className="landmarkImage" src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Canadian_Museum_for_Human_Rights_and_downtown_Winnipeg_skyline_at_night%2C_Manitoba%2C_Canada.jpg" alt="Canadian Museum for Human Rights in Winnipeg" loading="lazy"/><span>01 / THE LANDMARK</span><h3>Canadian Museum<br/>for Human Rights</h3><small>Glass, light and a beacon above the river.</small></article>
+        <article className="futureLandmark futureForks"><img className="landmarkImage" src="https://winnipegarchitecture.ca/wp-content/uploads/2025/05/forks42-scaled.jpg" alt="The Forks riverfront in Winnipeg" loading="lazy"/><span>02 / THE MEETING PLACE</span><h3>The Forks</h3><small>Market tower, rail heritage and the riverfront.</small></article>
+        <article className="futureLandmark futureRichardson"><img className="landmarkImage" src="https://www.mhs.mb.ca/docs/sites/images/richardsonbuilding2.jpg" alt="Richardson Building at Portage and Main in Winnipeg" loading="lazy"/><span>03 / THE DOWNTOWN ICON</span><h3>Richardson Building</h3><small>The unmistakable Portage & Main profile.</small></article>
+        <article className="futureLandmark futureArena"><img className="landmarkImage" src="https://s3.amazonaws.com/cnp-production-assets/assets/venues/1173/parkmobilemain.png" alt="Canada Life Centre in downtown Winnipeg" loading="lazy"/><span>04 / THE ARENA DISTRICT</span><h3>Canada Life Centre</h3><small>Game-night energy, reimagined for the future.</small></article>
+        <article className="futureLandmark futureTrueNorth"><img className="landmarkImage" src="https://www.pcl.com/content/dam/pcl-projects/project-main-photos/TrueNorthSquare_Winnipeg_BuildingsMajor_Main-77.jpg" alt="True North Square in Winnipeg" loading="lazy"/><span>05 / THE NEW CORE</span><h3>True North Square</h3><small>Reflective towers and a high-tech public plaza.</small></article>
+        <article className="futureLandmark future300"><img className="landmarkImage" src="https://arwebstore.blob.core.windows.net/livingat300main-ca/2025/01/Anthony-Urso-300-Main-59-1024x767.jpg" alt="300 Main tower in Winnipeg" loading="lazy"/><span>06 / THE TOWER</span><h3>300 Main</h3><small>A modern vertical landmark on Main Street.</small></article>
       </div>
       <p className="futureImageNote">Six abstract architectural studies inspired by Winnipeg’s skyline, riverfront, downtown grid and civic landmarks.</p>
     </section>
     <section className="divisionChoices divisionChoicesFive wrap">
-      {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><div className="divisionCardImage" aria-hidden="true"/><div className="divisionCardShade" aria-hidden="true"/><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
+      {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><img className="divisionCardImage" src={divisionImages[d.className]} alt="" aria-hidden="true" loading="lazy"/><div className="divisionCardShade" aria-hidden="true"/><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
     </section>
     <footer className="divisionFooter wrap"><span>WINNIPEG · MANITOBA</span><span>Local connections. Work that gets done.</span><span className="homeLegalLinks"><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><span>© {new Date().getFullYear()}</span></span></footer>
   </main>;
