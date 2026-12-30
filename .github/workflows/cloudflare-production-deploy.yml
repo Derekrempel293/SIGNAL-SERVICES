@@ -120,7 +120,7 @@ jobs:
       - name: Verify production homepage and division routes
         run: |
           set -euo pipefail
-          for route in / /jobs /services /media /mobility /freelance; do
+          for route in / /jobs /services /media /mobility /freelance /terms /privacy; do
             echo "Checking ${route}"
             curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors \
               "${WORKER_URL%/}${route}" >/dev/null
