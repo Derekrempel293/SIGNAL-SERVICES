@@ -446,8 +446,7 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
     repeating-linear-gradient(0deg,#d5e6f009 0 1px,transparent 1px 6px),
     radial-gradient(ellipse at 75% 45%,transparent 0 17%,#ed741920 17.2% 17.5%,transparent 17.7% 100%)!important;
 }
-.futureCityImg,.landmarkImage,.divisionCardImage,.divisionHeroVisual img,.directoryHeroPhoto img,
-.visualsMosaic img{display:none!important}
+/* Keep authored photography visible; overlays below provide the dark editorial treatment. */
 .futureLandmark{background-image:none!important;isolation:isolate;overflow:hidden}
 .futureLandmark:before{
   z-index:0!important;mix-blend-mode:normal!important;
