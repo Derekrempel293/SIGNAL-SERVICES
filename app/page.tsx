@@ -36,6 +36,6 @@ export default function Home() {
     <section className="divisionChoices divisionChoicesFive wrap">
       {divisions.map(d=><article className={`divisionCard ${d.className}`} key={d.href}><div className="divisionCardImage" aria-hidden="true"/><div className="divisionCardShade" aria-hidden="true"/><div className="divisionEyebrow">{d.eyebrow}</div><h2>{d.name}<br/><em>{d.second}</em></h2><p>{d.description}</p><div className="divisionPills">{d.tags.map(x=><span key={x}>{x}</span>)}</div><Link className="divisionButton" href={d.href}>{d.action} <b>↗</b></Link><small>{d.note}</small></article>)}
     </section>
-    <footer className="divisionFooter wrap"><span>WINNIPEG · MANITOBA</span><span>Local connections. Work that gets done.</span><span>© {new Date().getFullYear()}</span></footer>
+    <footer className="divisionFooter wrap"><span>WINNIPEG · MANITOBA</span><span>Local connections. Work that gets done.</span><span className="homeLegalLinks"><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><span>© {new Date().getFullYear()}</span></span></footer>
   </main>;
 }
