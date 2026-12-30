@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
       duplicate: Number(result[0]?.recorded ?? 0) === 0,
     });
   } catch (error) {
-    console.error("Unable to fulfill paid Signal Services listing:", error);
+    console.error("Unable to fulfill paid STONE & SIGNAL listing:", error);
     return NextResponse.json({ error: "Could not record payment." }, { status: 500 });
   }
 }

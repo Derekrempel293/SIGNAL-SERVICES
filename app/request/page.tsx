@@ -41,8 +41,8 @@ export default function RequestPage() {
 
   return (
     <main>
-      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Browse services</a><a href="/account">Account</a><a className="navcta" href="/join">Join as a provider</a></div></nav>
-      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">TELL US WHAT YOU NEED</div><h1>Describe the job.<br/><em>Find your help.</em></h1><p>Share a few details about the service you need. This sends a request to Signal Services for review; it is not yet a confirmed booking or a guarantee that a provider is available.</p></div></section>
+      <nav className="nav wrap"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><div className="navlinks"><a href="/">Home</a><a href="/services">Browse services</a><a href="/account">Account</a><a className="navcta" href="/join">Join as a provider</a></div></nav>
+      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">TELL US WHAT YOU NEED</div><h1>Describe the job.<br/><em>Find your help.</em></h1><p>Share a few details about the service you need. This sends a request to STONE & SIGNAL for review; it is not yet a confirmed booking or a guarantee that a provider is available.</p></div></section>
       <section className="wrap joinContent">
         <div className="joinIntro"><div className="eyebrow muted">CUSTOMER REQUEST</div><h2>Start with the <em>details.</em></h2><p>Include the type of work, your general area and your preferred timing. Do not include payment card details, passwords or other sensitive information.</p></div>
         <form className="joinForm" onSubmit={submit} key={`${prefill.category}-${prefill.title}-${prefill.area}`}>
@@ -51,13 +51,13 @@ export default function RequestPage() {
           <label>Brief job title<input name="title" required minLength={4} maxLength={120} placeholder="e.g. Repair a leaking kitchen faucet" defaultValue={prefill.title} /></label>
           <label>Describe what you need<textarea name="details" required minLength={20} maxLength={2500} rows={5} placeholder="Describe the work, approximate size and any useful details." /></label>
           <label>Preferred date (optional)<input name="preferredDate" type="date" /></label>
-          <label className="consent"><input type="checkbox" name="consent" value="yes" required /> I agree that Signal Services may use these details to review my request and contact me about possible next steps.</label>
+          <label className="consent"><input type="checkbox" name="consent" value="yes" required /> I agree that STONE & SIGNAL may use these details to review my request and contact me about possible next steps.</label>
           <label className="honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
           <button className="button primary" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send service request"} <span>↗</span></button>
           {message ? <p className={status === "success" ? "formMessage success" : "formMessage error"} role="status">{message}</p> : null}
         </form>
       </section>
-      <footer className="wrap footer"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><p>Local connections. Work that gets done.</p><small>© {new Date().getFullYear()} Signal Services</small></footer>
+      <footer className="wrap footer"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><p>Local connections. Work that gets done.</p><small>© {new Date().getFullYear()} STONE & SIGNAL</small></footer>
     </main>
   );
 }

@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
           currency: "cad",
           unit_amount: 1500,
           product_data: {
-            name: "Signal Services — Job Listing",
+            name: "STONE & SIGNAL — Job Listing",
             description: "One employer job listing. CAD $15.00.",
           },
         },

@@ -26,7 +26,7 @@ export default async function AdminPage() {
 
   return (
     <main>
-      <nav className="nav wrap"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><div className="navlinks"><a href="/account">My account</a><SignOutButton /></div></nav>
+      <nav className="nav wrap"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><div className="navlinks"><a href="/account">My account</a><SignOutButton /></div></nav>
       <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">RESTRICTED WORKSPACE</div><h1>Signal <em>admin.</em></h1><p>Private operations view. Only the configured administrator account can see these submissions.</p></div></section>
       <section className="wrap adminContent">
         {dataError ? <div className="emptyState"><h3>Database setup still required.</h3><p>Check the Neon intake migrations before the submissions appear here.</p></div> : <>
@@ -36,7 +36,7 @@ export default async function AdminPage() {
           {applications.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Applicant</th><th>Business</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{applications.map(row => <tr key={String(row.id)}><td><strong>{String(row.full_name)}</strong><small>{String(row.email)}</small></td><td>{String(row.business_name ?? "—")}</td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td>{String(row.status)}</td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No provider applications have been received.</p>}
         </>}
       </section>
-      <footer className="wrap footer"><a className="brand" href="/">SIGNAL<span> SERVICES</span></a><p>Private operations workspace.</p><small>© {new Date().getFullYear()} Signal Services</small></footer>
+      <footer className="wrap footer"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><p>Private operations workspace.</p><small>© {new Date().getFullYear()} STONE & SIGNAL</small></footer>
     </main>
   );
 }
