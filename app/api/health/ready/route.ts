@@ -9,8 +9,6 @@ const requiredEnvironment = [
   "NEON_AUTH_BASE_URL",
   "NEON_AUTH_COOKIE_SECRET",
   "SIGNAL_ADMIN_EMAIL",
-  "STRIPE_SECRET_KEY",
-  "STRIPE_WEBHOOK_SECRET",
   "NEXT_PUBLIC_SITE_URL",
 ] as const;
 
