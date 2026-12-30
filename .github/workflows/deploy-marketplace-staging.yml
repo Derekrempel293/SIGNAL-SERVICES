@@ -43,7 +43,7 @@ jobs:
           set -euo pipefail
           missing=()
           invalid=()
-          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID STAGING_DATABASE_URL STAGING_NEON_AUTH_BASE_URL STAGING_NEON_AUTH_COOKIE_SECRET STAGING_SIGNAL_ADMIN_EMAIL STAGING_STRIPE_SECRET_KEY STAGING_STRIPE_WEBHOOK_SECRET; do
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID STAGING_DATABASE_URL STAGING_NEON_AUTH_BASE_URL STAGING_NEON_AUTH_COOKIE_SECRET STAGING_SIGNAL_ADMIN_EMAIL; do
             if [ -z "${!name:-}" ]; then missing+=("$name"); fi
           done
           [[ "${CLOUDFLARE_ACCOUNT_ID:-}" =~ ^[a-fA-F0-9]{32}$ ]] || invalid+=(CLOUDFLARE_ACCOUNT_ID)
@@ -54,8 +54,12 @@ jobs:
           cookie_secret="${STAGING_NEON_AUTH_COOKIE_SECRET:-}"
           [[ ${#cookie_secret} -ge 32 ]] || invalid+=(STAGING_NEON_AUTH_COOKIE_SECRET)
           [[ "${STAGING_SIGNAL_ADMIN_EMAIL:-}" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]] || invalid+=(STAGING_SIGNAL_ADMIN_EMAIL)
-          [[ "${STAGING_STRIPE_SECRET_KEY:-}" == sk_test_* ]] || invalid+=(STAGING_STRIPE_SECRET_KEY)
-          [[ "${STAGING_STRIPE_WEBHOOK_SECRET:-}" == whsec_* ]] || invalid+=(STAGING_STRIPE_WEBHOOK_SECRET)
+          if [[ -n "${STAGING_STRIPE_SECRET_KEY:-}" || -n "${STAGING_STRIPE_WEBHOOK_SECRET:-}" ]]; then
+            [[ "${STAGING_STRIPE_SECRET_KEY:-}" == sk_test_* ]] || invalid+=(STAGING_STRIPE_SECRET_KEY)
+            [[ "${STAGING_STRIPE_WEBHOOK_SECRET:-}" == whsec_* ]] || invalid+=(STAGING_STRIPE_WEBHOOK_SECRET)
+          else
+            echo "::warning::Stripe test credentials are absent; staging deploys with checkout disabled."
+          fi
           if (( ${#missing[@]} > 0 || ${#invalid[@]} > 0 )); then
             printf 'Missing secrets: %s\n' "${missing[*]:-none}"
             printf 'Invalid formats: %s\n' "${invalid[*]:-none}"
@@ -97,8 +101,13 @@ jobs:
           printf '%s' "$STAGING_NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --env staging
           printf '%s' "$STAGING_NEON_AUTH_COOKIE_SECRET" | npx wrangler secret put NEON_AUTH_COOKIE_SECRET --env staging
           printf '%s' "$STAGING_SIGNAL_ADMIN_EMAIL" | npx wrangler secret put SIGNAL_ADMIN_EMAIL --env staging
-          printf '%s' "$STAGING_STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --env staging
-          printf '%s' "$STAGING_STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --env staging
+          if [[ -n "$STAGING_STRIPE_SECRET_KEY" && -n "$STAGING_STRIPE_WEBHOOK_SECRET" ]]; then
+            printf '%s' "$STAGING_STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --env staging
+            printf '%s' "$STAGING_STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --env staging
+            echo "Stripe test secrets configured for staging."
+          else
+            echo "::warning::Stripe checkout remains disabled in staging until both test secrets are added."
+          fi
 
       - name: Publish final staging Worker version
         run: npx wrangler deploy --env staging
@@ -106,9 +115,11 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      - name: Verify staging application and readiness
+      - name: Verify staging application and database readiness
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors https://stone-and-signal-staging.derekrempel293.workers.dev/ >/dev/null
-          curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors https://stone-and-signal-staging.derekrempel293.workers.dev/api/health/ready >/dev/null
-          echo "Staging application and database readiness passed. Production Worker, DNS and database were not changed."
+          base="https://stone-and-signal-staging.derekrempel293.workers.dev"
+          for route in / /jobs /services /media /mobility /freelance /api/health/ready; do
+            curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors "$base$route" >/dev/null
+          done
+          echo "Staging pages and database readiness passed. Stripe checkout is independently optional."
