@@ -8,6 +8,11 @@ export const runtime = "nodejs";
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (!origin || origin !== request.nextUrl.origin) {
+    return NextResponse.json({ error: "Request origin could not be verified." }, { status: 403 });
+  }
+
   const parsed = await readLimitedJson(request, 8_000);
   if (!parsed.ok) {
     const tooLarge = parsed.reason === "too_large";
