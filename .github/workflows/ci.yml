@@ -29,10 +29,20 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Check TypeScript
+        run: npm run typecheck
+        env:
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.workers.dev
+          NEON_AUTH_BASE_URL: https://example.neonauth.invalid
+          NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
+          DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+          STRIPE_SECRET_KEY: sk_test_ci_placeholder
+          STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+
       - name: Build Next.js application for Cloudflare staging
         run: npm run build:cloudflare
         env:
-          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.derekrempel293.workers.dev
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.workers.dev
           NEON_AUTH_BASE_URL: https://example.neonauth.invalid
           NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
           DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
@@ -42,7 +52,7 @@ jobs:
       - name: Validate Cloudflare Worker package without deploying
         run: npx wrangler deploy --dry-run --env staging
         env:
-          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.derekrempel293.workers.dev
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal-staging.workers.dev
           NEON_AUTH_BASE_URL: https://example.neonauth.invalid
           NEON_AUTH_COOKIE_SECRET: ci-only-placeholder-secret-not-for-production-123456789
           DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
