@@ -27,7 +27,7 @@ export default async function AdminPage() {
   return (
     <main>
       <nav className="nav wrap"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><div className="navlinks"><a href="/account">My account</a><SignOutButton /></div></nav>
-      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">RESTRICTED WORKSPACE</div><h1>Signal <em>admin.</em></h1><p>Private operations view. Only the configured administrator account can see these submissions.</p></div></section>
+      <section className="directoryHero"><div className="wrap"><div className="eyebrow muted">RESTRICTED WORKSPACE</div><h1>STONE &amp; SIGNAL <em>admin.</em></h1><p>Private operations view. Only the configured administrator account can see these submissions.</p></div></section>
       <section className="wrap adminContent">
         {dataError ? <div className="emptyState"><h3>Database setup still required.</h3><p>Check the Neon intake migrations before the submissions appear here.</p></div> : <>
           <div className="adminSectionHead"><h2>Customer requests</h2><span>{requests.length} recent</span></div>
