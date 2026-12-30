@@ -60,7 +60,7 @@ export default async function JobsPage() {
           <figcaption><span>01 / PEOPLE &amp; OPPORTUNITY</span><strong>Good work starts with a conversation.</strong></figcaption>
         </figure>
         <figure className="jobsPhotoCard">
-          <img src="https://mcp.runwayml.com/s/198cc7d6-cd92-459f-b2f1-7964eae30344?via=chatgpt&ref=e6HM9WAGF-" alt="Skilled tradespeople arriving for a shift at a Winnipeg industrial facility" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85" alt="Skilled tradespeople arriving for a shift at a Winnipeg industrial facility" loading="lazy" />
           <figcaption><span>02 / SKILLED WORKFORCE</span><strong>Built around the people who keep Winnipeg moving.</strong></figcaption>
         </figure>
       </section>
