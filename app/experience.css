@@ -155,3 +155,5 @@
 .newDivisionActions a{display:inline-flex;align-items:center;gap:20px;padding:14px 18px;background:var(--division-accent,#b8ef75);color:#111b17;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.02em}
 .newDivisionActions span{max-width:420px;color:inherit;opacity:.78;font-size:10px;line-height:1.6}
 .mediaTheme{--division-accent:#53b8ff}.mobilityTheme{--division-accent:#9af06c}.freelanceTheme{--division-accent:#c9a6ff}
+
+.homePhotoCredits,.visualPhotoCredits{font-size:10px;line-height:1.7;color:#9ca3af;opacity:.9}.homePhotoCredits a,.visualPhotoCredits a{color:inherit;text-decoration:underline;text-underline-offset:3px}.homePhotoCredits{grid-column:1/-1;margin:12px 0 0;max-width:1000px}
