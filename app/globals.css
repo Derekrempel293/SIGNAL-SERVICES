@@ -639,3 +639,11 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .jobsPhotoCard figcaption span{font-size:9px;letter-spacing:.18em;color:#f0a06a}
 .jobsPhotoCard figcaption strong{font-size:clamp(19px,2.3vw,28px);line-height:1.12;max-width:440px;font-weight:600}
 @media(max-width:680px){.jobsPhotoBand{grid-template-columns:1fr;padding-bottom:54px}.jobsPhotoCard,.jobsPhotoCardWide{min-height:290px}.jobsHeroPhoto{object-position:58% center}.jobsHero:before{background:linear-gradient(90deg,rgba(10,14,19,.94),rgba(10,14,19,.52)),linear-gradient(0deg,rgba(10,14,19,.35),transparent)}}
+
+
+/* Admin intake moderation controls */
+.adminIntakeActions{display:flex;align-items:center;gap:8px;min-width:150px}
+.adminIntakeActions select{max-width:150px;padding:8px 28px 8px 10px;border:1px solid #626b70;border-radius:4px;background:#20272b;color:#f4f1ea;font:inherit;font-size:11px;text-transform:capitalize}
+.adminIntakeActions select:disabled{opacity:.6;cursor:wait}
+.adminIntakeActions small{font-size:10px;color:#f2a16b;white-space:normal}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
