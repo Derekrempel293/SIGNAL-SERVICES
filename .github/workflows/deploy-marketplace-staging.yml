@@ -18,7 +18,7 @@ jobs:
       - name: Check out the reviewed integration candidate
         uses: actions/checkout@v4
         with:
-          ref: integration/marketplace-mainline-20261229
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
