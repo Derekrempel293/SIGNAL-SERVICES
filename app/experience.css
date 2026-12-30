@@ -145,3 +145,8 @@
 .legalFooter>div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em}
 .legalFooter a{color:#d8e4d9;text-decoration:none}
 @media(max-width:600px){.legalNav{min-height:88px}.legalHero{padding:54px 0}.legalContent{padding-top:38px}.legalContent .legalLead{font-size:15px}}
+
+.homeLegalLinks{display:inline-flex;align-items:center;gap:14px}
+.homeLegalLinks a{color:inherit;text-decoration:none;font-size:10px;letter-spacing:.08em}
+.homeLegalLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.homeLegalLinks{width:100%;justify-content:space-between}}
