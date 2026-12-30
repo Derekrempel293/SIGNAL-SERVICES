@@ -48,6 +48,25 @@ jobs:
           done
           echo "Required deployment credentials are present. Neon Auth cookie secret is managed directly in the Cloudflare Worker."
 
+      - name: Validate Stripe secret pairing
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+        run: |
+          if [ -n "$STRIPE_SECRET_KEY" ] && [ -z "$STRIPE_WEBHOOK_SECRET" ]; then
+            echo "::error::STRIPE_SECRET_KEY is set but STRIPE_WEBHOOK_SECRET is missing."
+            exit 1
+          fi
+          if [ -z "$STRIPE_SECRET_KEY" ] && [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
+            echo "::error::STRIPE_WEBHOOK_SECRET is set but STRIPE_SECRET_KEY is missing."
+            exit 1
+          fi
+          if [ -z "$STRIPE_SECRET_KEY" ]; then
+            echo "::warning::Stripe is not configured yet; the site will deploy with paid listing checkout unavailable."
+          else
+            echo "Both Stripe secrets are present."
+          fi
+
       - name: Configure production Worker runtime secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -68,10 +87,27 @@ jobs:
             echo "::warning::Stripe secrets are not both configured. Deploying the site with payments unavailable until both are added."
           fi
 
-      - name: Build and deploy the OpenNext Cloudflare Worker
+      - name: Build the OpenNext Cloudflare Worker
+        run: npx @opennextjs/cloudflare build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://stone-and-signal.derekrempel293.workers.dev
+          NEON_AUTH_BASE_URL: ${{ secrets.NEON_AUTH_BASE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Verify generated Worker and static assets
         run: |
-          npx @opennextjs/cloudflare build
-          npx @opennextjs/cloudflare deploy
+          set -euo pipefail
+          test -s .open-next/worker.js
+          test -d .open-next/assets
+          asset_count="$(find .open-next/assets -type f | wc -l | tr -d ' ')"
+          if [ "$asset_count" -lt 1 ]; then
+            echo "::error::OpenNext produced no static assets."
+            exit 1
+          fi
+          echo "OpenNext output verified: Worker bundle exists and $asset_count static asset files were generated."
+
+      - name: Deploy the verified Worker build
+        run: npx @opennextjs/cloudflare deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
