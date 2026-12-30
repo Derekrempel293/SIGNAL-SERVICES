@@ -28,7 +28,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Validate production configuration
         env:
@@ -37,6 +37,7 @@ jobs:
           WORKER_URL: https://stone-and-signal.derekrempel293.workers.dev
           NEON_AUTH_BASE_URL: ${{ secrets.NEON_AUTH_BASE_URL }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SIGNAL_ADMIN_EMAIL: ${{ secrets.SIGNAL_ADMIN_EMAIL }}
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
         run: |
@@ -46,6 +47,10 @@ jobs:
               exit 1
             fi
           done
+          if [ -n "$SIGNAL_ADMIN_EMAIL" ] && ! [[ "$SIGNAL_ADMIN_EMAIL" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]]; then
+            echo "::error::SIGNAL_ADMIN_EMAIL must be a valid email address."
+            exit 1
+          fi
           echo "Required deployment credentials are present. Neon Auth cookie secret is managed directly in the Cloudflare Worker."
 
       - name: Validate Stripe secret pairing
@@ -79,6 +84,12 @@ jobs:
           printf '%s' "$NEON_AUTH_BASE_URL" | npx wrangler secret put NEON_AUTH_BASE_URL --name stone-and-signal
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL --name stone-and-signal
           echo "Neon Auth cookie secret remains securely managed in the Cloudflare Worker."
+          if [ -n "$SIGNAL_ADMIN_EMAIL" ]; then
+            printf '%s' "$SIGNAL_ADMIN_EMAIL" | npx wrangler secret put SIGNAL_ADMIN_EMAIL --name stone-and-signal
+            echo "Admin access email configured."
+          else
+            echo "::warning::SIGNAL_ADMIN_EMAIL is absent; the admin workspace remains disabled."
+          fi
           if [ -n "$STRIPE_SECRET_KEY" ] && [ -n "$STRIPE_WEBHOOK_SECRET" ]; then
             printf '%s' "$STRIPE_SECRET_KEY" | npx wrangler secret put STRIPE_SECRET_KEY --name stone-and-signal
             printf '%s' "$STRIPE_WEBHOOK_SECRET" | npx wrangler secret put STRIPE_WEBHOOK_SECRET --name stone-and-signal
