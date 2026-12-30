@@ -8,7 +8,6 @@ const requiredEnvironment = [
   "DATABASE_URL",
   "NEON_AUTH_BASE_URL",
   "NEON_AUTH_COOKIE_SECRET",
-  "SIGNAL_ADMIN_EMAIL",
 ] as const;
 
 export async function GET() {
