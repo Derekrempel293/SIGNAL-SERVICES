@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
 import SignOutButton from "@/app/account/sign-out-button";
+import IntakeActions from "./intake-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +32,9 @@ export default async function AdminPage() {
       <section className="wrap adminContent">
         {dataError ? <div className="emptyState"><h3>Database setup still required.</h3><p>Check the Neon intake migrations before the submissions appear here.</p></div> : <>
           <div className="adminSectionHead"><h2>Customer requests</h2><span>{requests.length} recent</span></div>
-          {requests.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Job</th><th>Customer</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{requests.map(row => <tr key={String(row.id)}><td><strong>{String(row.title)}</strong></td><td>{String(row.customer_name)}<small>{String(row.customer_email)}</small></td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td>{String(row.status)}</td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No customer requests have been received.</p>}
+          {requests.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Job</th><th>Customer</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{requests.map(row => <tr key={String(row.id)}><td><strong>{String(row.title)}</strong></td><td>{String(row.customer_name)}<small>{String(row.customer_email)}</small></td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td><IntakeActions id={String(row.id)} type="customer" status={String(row.status)} /></td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No customer requests have been received.</p>}
           <div className="adminSectionHead"><h2>Provider applications</h2><span>{applications.length} recent</span></div>
-          {applications.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Applicant</th><th>Business</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{applications.map(row => <tr key={String(row.id)}><td><strong>{String(row.full_name)}</strong><small>{String(row.email)}</small></td><td>{String(row.business_name ?? "—")}</td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td>{String(row.status)}</td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No provider applications have been received.</p>}
+          {applications.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Applicant</th><th>Business</th><th>Category / area</th><th>Status</th><th>Received</th></tr></thead><tbody>{applications.map(row => <tr key={String(row.id)}><td><strong>{String(row.full_name)}</strong><small>{String(row.email)}</small></td><td>{String(row.business_name ?? "—")}</td><td>{String(row.category)}<small>{String(row.service_area)}</small></td><td><IntakeActions id={String(row.id)} type="provider" status={String(row.status)} /></td><td>{new Date(String(row.created_at)).toLocaleDateString("en-CA")}</td></tr>)}</tbody></table></div> : <p className="requestNotice">No provider applications have been received.</p>}
         </>}
       </section>
       <footer className="wrap footer"><a className="brand" href="/">STONE <span>&amp; SIGNAL</span></a><p>Private operations workspace.</p><small>© {new Date().getFullYear()} STONE & SIGNAL</small></footer>
