@@ -647,3 +647,6 @@ h1 em,h2 em{color:#ed7419}.lead{color:#d0cbc2}
 .adminIntakeActions select:disabled{opacity:.6;cursor:wait}
 .adminIntakeActions small{font-size:10px;color:#f2a16b;white-space:normal}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Keep intake descriptions readable in the horizontally scrollable admin tables. */
+.adminTable td.adminDetails{white-space:normal;min-width:260px;max-width:420px;line-height:1.65;color:#4e5b52;overflow-wrap:anywhere}
