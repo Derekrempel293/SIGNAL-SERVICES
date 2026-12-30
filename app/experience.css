@@ -119,3 +119,29 @@
 @media(max-width:480px){
  .visualTheme-media .visualLandmark-3,.visualTheme-freelance .visualLandmark-3{display:block;grid-column:1;grid-row:4}
 }
+
+
+/* Legal and trust pages */
+.legalPage{background:#f7f8f4;color:#17251f;min-height:100vh}
+.legalNav{min-height:110px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.legalNav>a:last-child{font-size:12px;font-weight:700;color:#25352d;text-decoration:none}
+.legalHero{background:#17251f;color:#fff;padding:74px 0 66px}
+.legalHero .eyebrow{color:#b8ef75}
+.legalHero h1{font-size:clamp(48px,7vw,76px);line-height:1;margin:20px 0 14px}
+.legalHero h1 em{color:#b8ef75;font-style:normal}
+.legalHero p{max-width:640px;color:#c4cec7;font-size:15px;line-height:1.8}
+.legalHero small{display:block;margin-top:22px;color:#a8b5ab;font-size:11px;letter-spacing:.08em}
+.legalContent{max-width:850px;padding-top:54px;padding-bottom:76px}
+.legalContent .legalLead{font-size:17px;line-height:1.85;color:#33433a;margin:0 0 34px}
+.legalContent h2{font:800 22px/1.25 Manrope,sans-serif;letter-spacing:-.035em;margin:34px 0 10px;color:#1c2b23}
+.legalContent p,.legalContent li{font-size:14px;line-height:1.9;color:#58665d}
+.legalContent ul{padding-left:22px}
+.legalContent li{padding:3px 0}
+.legalContent a{color:#385e35;text-decoration:underline;text-underline-offset:3px}
+.legalNotice{margin-top:38px;padding:18px 20px;background:#eaf0e5;border-left:3px solid #789a62;font-size:12px!important}
+.legalBottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid #dfe6dc}
+.legalBottom a{font-size:12px;font-weight:700}
+.legalFooter{background:#17251f;color:#c4cec7;padding:25px 0}
+.legalFooter>div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em}
+.legalFooter a{color:#d8e4d9;text-decoration:none}
+@media(max-width:600px){.legalNav{min-height:88px}.legalHero{padding:54px 0}.legalContent{padding-top:38px}.legalContent .legalLead{font-size:15px}}
